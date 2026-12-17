@@ -1,0 +1,11 @@
+# Python / Virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Runtime outputs & OS files
+AGENT QTKD2/outputs/
+.DS_Store
+*.bak

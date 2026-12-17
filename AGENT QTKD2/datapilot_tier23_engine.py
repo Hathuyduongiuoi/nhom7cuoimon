@@ -234,6 +234,19 @@ def run_milp_schedule_optimizer(params: Optional[Dict[str, Any]] = None) -> Dict
     turnaround_min = int(p.get("turnaround_min", 20))
     max_shows_movie_day = int(p.get("max_shows_per_movie_day", 8))
     allow_partner_rightsize = bool(p.get("allow_partner_rightsize", True))
+    objective_mode = str(p.get("objective_mode") or "maximize_revenue").strip().lower()
+    if objective_mode not in ("maximize_revenue", "maximize_profit", "maximize_occupancy", "multi_objective"):
+        objective_mode = "maximize_revenue"
+    # Optional cost parameters for Contribution Profit / Multi-objective mode
+    has_explicit_cost = ("variable_cost_ratio_pct" in p) or ("fixed_cost_per_show_vnd" in p)
+    var_cost_ratio = max(0.0, min(0.95, float(p.get("variable_cost_ratio_pct", 45.0)) / 100.0))
+    fixed_cost_show = max(0.0, float(p.get("fixed_cost_per_show_vnd", 450000.0)))
+    # Multi-objective weights (normalized to sum = 1.0)
+    w_rev_raw = max(0.0, float(p.get("w_revenue", 0.5)))
+    w_prof_raw = max(0.0, float(p.get("w_profit", 0.3)))
+    w_occ_raw = max(0.0, float(p.get("w_occupancy", 0.2)))
+    w_sum = max(1e-9, w_rev_raw + w_prof_raw + w_occ_raw)
+    w_rev, w_prof, w_occ = round(w_rev_raw / w_sum, 4), round(w_prof_raw / w_sum, 4), round(w_occ_raw / w_sum, 4)
     t0 = time.perf_counter()
 
     if not C02_SCHED_PATH.exists():
@@ -349,20 +362,36 @@ def run_milp_schedule_optimizer(params: Optional[Dict[str, Any]] = None) -> Dict
     n_shows = len(shows)
     n_vars = n_shows * n_scr
 
-    # Build objective coefficients c (minimize -expected_revenue)
+    # Build objective coefficients c according to selected objective_mode
     c = np.zeros(n_vars, dtype=float)
     orig_rev_total = 0.0
+    orig_profit_total = 0.0
     orig_tk_total = 0.0
+    orig_seats_total = 0.0
     for i, sh in enumerate(shows):
         orig_tk = min(float(sh["orig_seats"]), sh["orig_model_tk"])
         orig_rev = orig_tk * (sh["asp"] + fb_per_tk)
+        orig_prof = orig_rev * (1.0 - var_cost_ratio) - fixed_cost_show * (sh["orig_seats"] / 150.0)
         orig_tk_total += orig_tk
+        orig_seats_total += float(sh["orig_seats"])
         orig_rev_total += orig_rev
+        orig_profit_total += orig_prof
         for s_idx, cap in enumerate(seats_vec):
             exp_tk = _pred_tickets_for_room(sh, cap)
             exp_rev = exp_tk * (sh["asp"] + fb_per_tk)
-            util_bonus = (exp_tk / cap) * 1500.0
-            c[i * n_scr + s_idx] = -(exp_rev + util_bonus)
+            exp_occ = exp_tk / max(1.0, float(cap))
+            exp_prof = exp_rev * (1.0 - var_cost_ratio) - fixed_cost_show * (cap / 150.0)
+            if objective_mode == "maximize_profit":
+                obj_val_i = exp_prof
+            elif objective_mode == "maximize_occupancy":
+                obj_val_i = exp_occ * 1e6 + exp_tk * 100.0
+            elif objective_mode == "multi_objective":
+                # Scale-normalized weighted sum (revenue in VND, profit in VND, occupancy scaled to avg show rev)
+                obj_val_i = w_rev * exp_rev + w_prof * exp_prof + w_occ * (exp_occ * 2.5e6)
+            else:
+                util_bonus = exp_occ * 1500.0
+                obj_val_i = exp_rev + util_bonus
+            c[i * n_scr + s_idx] = -obj_val_i
 
     # Constraints:
     # (1) Every show i assigned to exactly 1 screen: sum_s x[i, s] == 1
@@ -421,16 +450,21 @@ def run_milp_schedule_optimizer(params: Optional[Dict[str, Any]] = None) -> Dict
     res = milp(c=c, integrality=integrality, bounds=bounds, constraints=constraints)
     solve_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
-    if not res.success or res.x is None:
+    if not res.success or res.x is None or res.status != 0:
         return {
             "ok": False,
-            "error": f"Bộ giải MILP không tìm thấy nghiệm khả thi với turnaround = {turnaround_min} phút (status={res.status}). Hãy giảm thời gian dọn phòng về 15–20 phút.",
+            "optimization_succeeded": False,
+            "solver_status": "INFEASIBLE" if res.status == 2 else f"FAILED_STATUS_{res.status}",
+            "objective_mode": objective_mode,
+            "error": f"Bộ giải MILP không tìm thấy nghiệm tối ưu khả thi với turnaround = {turnaround_min} phút (status={res.status}). Không tuyên bố tối ưu thành công.",
             "solve_ms": solve_ms,
         }
 
     sol = np.round(res.x).astype(int).reshape((n_shows, n_scr))
     opt_rev_total = 0.0
+    opt_profit_total = 0.0
     opt_tk_total = 0.0
+    opt_seats_total = 0.0
     reassigned = 0
     schedule_preview = []
     room_stats_orig: Dict[str, Dict[str, float]] = {s["screen_id"]: {"shows": 0, "seats": s["seats"], "tk": 0.0} for s in screens}
@@ -443,10 +477,13 @@ def run_milp_schedule_optimizer(params: Optional[Dict[str, Any]] = None) -> Dict
         cap = scr["seats"]
         opt_tk = _pred_tickets_for_room(sh, cap)
         opt_rev = opt_tk * (sh["asp"] + fb_per_tk)
+        opt_prof = opt_rev * (1.0 - var_cost_ratio) - fixed_cost_show * (cap / 150.0)
         orig_tk = min(float(sh["orig_seats"]), sh["orig_model_tk"])
         orig_rev = orig_tk * (sh["asp"] + fb_per_tk)
         opt_tk_total += opt_tk
+        opt_seats_total += float(cap)
         opt_rev_total += opt_rev
+        opt_profit_total += opt_prof
         changed = scr["screen_id"] != sh["orig_screen_id"]
         if changed:
             reassigned += 1
@@ -541,6 +578,17 @@ def run_milp_schedule_optimizer(params: Optional[Dict[str, Any]] = None) -> Dict
 
     delta_rev = opt_rev_total - orig_rev_total
     delta_pct = round(delta_rev / max(1.0, orig_rev_total) * 100, 2)
+    delta_profit = opt_profit_total - orig_profit_total
+    orig_occ_avg = round(orig_tk_total / max(1.0, orig_seats_total) * 100.0, 2)
+    opt_occ_avg = round(opt_tk_total / max(1.0, opt_seats_total) * 100.0, 2)
+    opt_succeeded = bool(res.success and res.status == 0 and total_violations == 0)
+
+    obj_labels = {
+        "maximize_revenue": "Maximize Revenue — Tối ưu Doanh thu kỳ vọng (Vé + F&B)",
+        "maximize_profit": f"Maximize Contribution Profit — Tối ưu Lợi nhuận đóng góp (chi phí biến đổi {var_cost_ratio*100:.1f}%, cố định {fixed_cost_show:,.0f}đ/suất" + (" · người dùng nhập)" if has_explicit_cost else " · tham số mô phỏng)"),
+        "maximize_occupancy": "Maximize Occupancy — Tối ưu Tỷ lệ lấp đầy ghế trung bình",
+        "multi_objective": f"Multi-Objective Optimization — Trọng số chuẩn hóa (Revenue={w_rev}, Profit={w_prof}, Occupancy={w_occ})",
+    }
 
     action = _register_action_if_missing("ACT-MILP-C02", {
         "title": "Áp dụng Lịch chiếu Tối ưu MILP 1 tuần tại Galaxy Tân Bình (C02)",
@@ -552,20 +600,52 @@ def run_milp_schedule_optimizer(params: Optional[Dict[str, Any]] = None) -> Dict
         "expected_impact": f"+{delta_rev/1e6:,.2f} triệu VNĐ/tuần (+{delta_pct}%) — [Nhãn Mô phỏng, chờ kiểm chứng thí điểm]",
         "conditions": "Chưa có dữ liệu chi phí phòng nên tối ưu Doanh thu kỳ vọng; áp dụng thí điểm 1 tuần có đối chứng và giữ nguyên suất đối tác.",
     })
-    _log_v5("Optimization Agent (MILP HiGHS)", "MILP Optimization", "C02", f"Giải MILP {n_shows} suất trong {solve_ms}ms · +{delta_pct}% DT kỳ vọng · {total_violations} vi phạm")
+    _log_v5("Optimization Agent (MILP HiGHS)", "MILP Optimization", "C02", f"Giải MILP ({objective_mode}) {n_shows} suất trong {solve_ms}ms · +{delta_pct}% DT · {total_violations} vi phạm")
 
     return {
-        "ok": True,
+        "ok": opt_succeeded,
+        "optimization_succeeded": opt_succeeded,
+        "solver_status": "OPTIMAL" if opt_succeeded else "CONSTRAINTS_VIOLATED",
+        "objective_mode": objective_mode,
+        "objective_value": round(float(-res.fun), 2) if res.fun is not None else round(opt_rev_total, 2),
         "cinema_id": "C02",
         "cinema_name": "Galaxy Tân Bình (C02)",
         "solver": "SciPy HiGHS MILP (Binary x_{m,r,t} ∈ {0,1})",
         "solve_ms": solve_ms,
-        "objective_label": "Tối ưu Doanh thu kỳ vọng (Vé + F&B) — Chưa có dữ liệu chi phí phòng chiếu nên KHÔNG gọi là tối đa hóa lợi nhuận",
+        "objective_label": obj_labels.get(objective_mode, obj_labels["maximize_revenue"]),
+        "input_parameters": {
+            "est_fb_per_ticket_vnd": fb_per_tk,
+            "turnaround_min": turnaround_min,
+            "max_shows_per_movie_day": max_shows_movie_day,
+            "allow_partner_rightsize": allow_partner_rightsize,
+            "objective_mode": objective_mode,
+            "variable_cost_ratio_pct": round(var_cost_ratio * 100.0, 2),
+            "fixed_cost_per_show_vnd": fixed_cost_show,
+            "weights": {"w_revenue": w_rev, "w_profit": w_prof, "w_occupancy": w_occ},
+        },
+        "decision_variables": {"symbol": "x_{i,r} ∈ {0, 1}", "total_binary_vars": n_vars, "shows": n_shows, "screens": n_scr},
+        "objective_function": {"mode": objective_mode, "label": obj_labels.get(objective_mode), "objective_value": round(float(-res.fun), 2) if res.fun is not None else 0.0},
+        "feasibility_validation": {"feasible": opt_succeeded, "total_violations": total_violations, "constraints_checked": len(constraints_audit)},
+        "baseline_comparison": {
+            "orig_expected_rev_m": round(orig_rev_total / 1e6, 2),
+            "opt_expected_rev_m": round(opt_rev_total / 1e6, 2),
+            "orig_profit_m": round(orig_profit_total / 1e6, 2),
+            "opt_profit_m": round(opt_profit_total / 1e6, 2),
+            "orig_occ_pct": orig_occ_avg,
+            "opt_occ_pct": opt_occ_avg,
+        },
+        "expected_improvement": {
+            "delta_rev_m": round(delta_rev / 1e6, 2),
+            "delta_rev_pct": delta_pct,
+            "delta_profit_m": round(delta_profit / 1e6, 2),
+            "delta_occ_pp": round(opt_occ_avg - orig_occ_avg, 2),
+        },
         "params": {
             "est_fb_per_ticket_vnd": fb_per_tk,
             "turnaround_min": turnaround_min,
             "max_shows_per_movie_day": max_shows_movie_day,
             "allow_partner_rightsize": allow_partner_rightsize,
+            "objective_mode": objective_mode,
         },
         "input_validation": {
             "raw_shows": len(raw_rows),

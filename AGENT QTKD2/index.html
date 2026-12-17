@@ -2469,7 +2469,7 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
         <div id="uniAskQuestionsWrap" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;"></div>
 
         <label style="display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px;">Ghi chú hoặc yêu cầu chỉnh sửa thêm cho Agent (không bắt buộc)
-          <input id="uniAskExtraNote" class="dpx-input" style="width:100%;margin-top:4px;" placeholder="VD: Bỏ qua dự báo, tập trung phân tích kênh PARTNER và xuất báo cáo A4...">
+          <input id="uniAskExtraNote" class="dpx-input" style="width:100%;margin-top:4px;" placeholder="VD: Tập trung phân tích theo cụm rạp / nhóm sản phẩm và xuất báo cáo A4...">
         </label>
 
         <div id="uniAskRunStatus" style="display:none;padding:9px 12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8;font-size:12.5px;margin-bottom:10px;"></div>
@@ -2735,7 +2735,7 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
 
 
 <!-- ====================================================================== -->
-<!-- LỚP 1: CORPORATE WEBSITE (TRANG GIỚI THIỆU DOANH NGHIỆP THÀNH CÔNG)     -->
+<!-- LỚP 1: CORPORATE / OVERVIEW CONTAINER                                   -->
 <!-- ====================================================================== -->
 <div class="app-layer" id="layer-corporate"></div>
 
@@ -2755,55 +2755,142 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
         <button class="sb-collapse-btn" id="sbCollapseBtn" onclick="toggleSidebarCollapse()" title="Thu gọn / Mở rộng menu trái">«</button>
       </div>
 
-      <nav class="bi-nav">
-        <button class="bi-nav-btn bdw-task-btn active" data-sec="home" data-group="home" onclick="goWs('home')" title="Trang chủ: Nạp dữ liệu doanh nghiệp & thiết lập mục tiêu phân tích">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-          <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Trang chủ</span></span>
-        </button>
+      <nav class="bi-nav" aria-label="Điều hướng 5 phân hệ nền tảng">
+        <!-- 1. PROJECT MANAGEMENT -->
+        <div class="dp-nav-group" data-area="pm">
+          <button type="button" class="dp-nav-group-hdr" onclick="DP_UI.toggleNavGroup(this)" aria-expanded="true">
+            <span>1. PROJECT MANAGEMENT</span><span class="dp-nav-chev">▾</span>
+          </button>
+          <div class="dp-nav-group-items">
+            <button class="bi-nav-btn bdw-task-btn active" data-sec="home" data-group="pm" onclick="goWs('home')" title="Dashboard tổng quan: Nạp dữ liệu My Data hoặc mở Demo Galaxy Cinema">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Dashboard tổng quan</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="projects" data-group="pm" onclick="goWs('projects'); if(typeof loadMyProjectsList==='function') loadMyProjectsList();" title="Danh sách dự án & Quản lý Dataset tách biệt theo Project ID">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Dự án &amp; Dataset</span></span>
+              <span class="bi-nav-badge" id="navProjCountBadge" style="display:none;">0</span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="history" data-group="pm" onclick="goWs('history')" title="Project History: Lịch sử phiên phân tích & quyết định đã lưu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Project History</span></span>
+            </button>
+          </div>
+        </div>
 
-        <div class="bi-nav-lbl">1. DỮ LIỆU &amp; VẤN ĐỀ</div>
+        <!-- 2. DATA WORKSPACE -->
+        <div class="dp-nav-group" data-area="data">
+          <button type="button" class="dp-nav-group-hdr" onclick="DP_UI.toggleNavGroup(this)" aria-expanded="true">
+            <span>2. DATA WORKSPACE</span><span class="dp-nav-chev">▾</span>
+          </button>
+          <div class="dp-nav-group-items">
+            <button class="bi-nav-btn bdw-task-btn" data-sec="data" data-group="data" onclick="goWs('data')" title="Upload dữ liệu CSV / Excel / JSON & Data Preview">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Upload &amp; Preview</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="discovery" data-group="data" onclick="goWs('discovery')" title="Schema Detection, ERD & Data Profiling">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Schema &amp; Profiling</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="agent" data-group="data" onclick="goWs('agent')" title="Data Quality Center & Data Preparation (HITL Gate 2 + Undo)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Quality &amp; Chuẩn bị</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="universal" data-group="data" onclick="goWs('universal')" title="Dataset Versioning & Studio BA/BI 11 Phân hệ">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Versioning &amp; Studio</span></span>
+            </button>
+          </div>
+        </div>
 
-        <button class="bi-nav-btn bdw-task-btn" data-sec="data" data-group="data" onclick="goWs('data')" title="Bước 1: Sàng lọc chất lượng dữ liệu 6 chiều, nhận diện kiểu biến & làm sạch có Undo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-          <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Sàng lọc Dữ liệu</span></span>
-          <span class="bi-nav-badge" id="navProjCountBadge" style="display:none;">0</span>
-        </button>
+        <!-- 3. ANALYTICS WORKSPACE -->
+        <div class="dp-nav-group" data-area="analytics">
+          <button type="button" class="dp-nav-group-hdr" onclick="DP_UI.toggleNavGroup(this)" aria-expanded="true">
+            <span>3. ANALYTICS WORKSPACE</span><span class="dp-nav-chev">▾</span>
+          </button>
+          <div class="dp-nav-group-items">
+            <button class="bi-nav-btn bdw-task-btn" data-sec="opsdash" data-group="analytics" onclick="goWs('opsdash')" title="KPI Dashboard & Đối soát Python/SQL">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">KPI Dashboard</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="eda-studio" data-group="analytics" onclick="goWs('eda-studio')" title="Exploratory Data Analysis (Đa biến & Ngoại lệ)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">EDA &amp; Khám phá</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="kpi-diag" data-group="analytics" onclick="goWs('kpi-diag')" title="Variance Analysis & Cây phân rã KPI">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Variance &amp; KPI Tree</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="problems" data-group="analytics" onclick="goWs('problems')" title="Root Cause Analysis: Chẩn đoán điểm nghẽn & nguyên nhân gốc rễ">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Root Cause Analysis</span></span>
+              <span class="bi-nav-badge" id="navBadgeProblems" style="background:#D97706;display:none;">0</span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="assistant" data-group="analytics" onclick="goWs('assistant')" title="Evidence-first AI Agent: Hỏi đáp nghiệp vụ kèm bằng chứng Python/SQL">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">AI Agent</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="rcahub" data-group="analytics" onclick="goWs('rcahub')" title="Evidence Explorer: Truy xuất bằng chứng kiểm chứng">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.25 16.25L15 18"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Evidence Explorer</span></span>
+            </button>
+          </div>
+        </div>
 
-        <button class="bi-nav-btn bdw-task-btn" data-sec="problems" data-group="problems" onclick="goWs('problems')" title="Bước 2: Chẩn đoán điểm nghẽn, nguyên nhân gốc rễ, ngoại lệ & giới hạn dữ liệu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Đọc Vấn đề</span></span>
-          <span class="bi-nav-badge" id="navBadgeProblems" style="background:#D97706;display:none;">0</span>
-        </button>
+        <!-- 4. DECISION INTELLIGENCE -->
+        <div class="dp-nav-group" data-area="decision">
+          <button type="button" class="dp-nav-group-hdr" onclick="DP_UI.toggleNavGroup(this)" aria-expanded="true">
+            <span>4. DECISION INTELLIGENCE</span><span class="dp-nav-chev">▾</span>
+          </button>
+          <div class="dp-nav-group-items">
+            <button class="bi-nav-btn bdw-task-btn" data-sec="forecast" data-group="decision" onclick="goWs('forecast')" title="Forecast Engine: Baseline, Backtest & Khoảng tin cậy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Forecast</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="compare" data-group="decision" onclick="goWs('compare')" title="What-if Simulation & Scenario Comparison A/B/C">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">What-if &amp; Scenarios</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="tier23" data-group="decision" onclick="goWs('tier23')" title="MILP Optimization (SciPy HiGHS), Dynamic Pricing & Causal DiD">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">MILP Optimization</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="operations" data-group="decision" onclick="goWs('operations')" title="Decision Approval & Action Measurement Ledger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Approval &amp; Ledger</span></span>
+              <span class="bi-nav-badge" id="navBadgeHitl" style="background:#DC2626;display:none;">0</span>
+            </button>
+          </div>
+        </div>
 
-        <div class="bi-nav-lbl">2. PHÂN TÍCH &amp; MÔ HÌNH</div>
-
-        <button class="bi-nav-btn bdw-task-btn" data-sec="opsdash" data-group="analytics" onclick="goWs('opsdash')" title="Bước 3: Phân tích chuyên sâu, biểu đồ tương tác & phân rã KPI theo dữ liệu của bạn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Phân tích</span></span>
-        </button>
-
-        <button class="bi-nav-btn bdw-task-btn" data-sec="forecast" data-group="forecast" onclick="goWs('forecast')" title="Bước 4: Dự báo xu hướng & Mô phỏng kịch bản What-If trên dữ liệu thực tế">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-          <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Dự báo</span></span>
-        </button>
-
-        <button class="bi-nav-btn bdw-task-btn" data-sec="assistant" data-group="assistant" onclick="goWs('assistant')" title="Bước 5: AI Trợ lý hỏi đáp trực tiếp trên dữ liệu của bạn kèm 4 cấp kiểm chứng">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">AI Agent</span></span>
-        </button>
-
-        <div class="bi-nav-lbl">3. RA QUYẾT ĐỊNH</div>
-
-        <button class="bi-nav-btn bdw-task-btn" data-sec="operations" data-group="operations" onclick="goWs('operations')" title="Bước 6: Đề xuất phương án hành động, phê duyệt & theo dõi KPI thực thi">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Điều hành</span></span>
-          <span class="bi-nav-badge" id="navBadgeHitl" style="background:#DC2626;display:none;">0</span>
-        </button>
-
-        <button class="bi-nav-btn bdw-task-btn" data-sec="report" data-group="report" onclick="goWs('report')" title="Bước 7: Tổng hợp báo cáo điều hành & xuất Excel / PDF / Word theo yêu cầu doanh nghiệp">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Báo cáo</span></span>
-        </button>
+        <!-- 5. MANAGEMENT & GOVERNANCE -->
+        <div class="dp-nav-group" data-area="governance">
+          <button type="button" class="dp-nav-group-hdr" onclick="DP_UI.toggleNavGroup(this)" aria-expanded="true">
+            <span>5. MANAGEMENT &amp; GOVERNANCE</span><span class="dp-nav-chev">▾</span>
+          </button>
+          <div class="dp-nav-group-items">
+            <button class="bi-nav-btn bdw-task-btn" data-sec="report" data-group="governance" onclick="goWs('report')" title="Report Studio: Xuất DOCX / PDF / XLSX theo phiên phân tích">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Report Studio</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="governance" data-group="governance" onclick="goWs('governance')" title="Audit Log & Bàn giao IT">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Audit Log &amp; Bàn giao</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="qa" data-group="governance" onclick="goWs('qa')" title="Agent Evaluation & Test Lab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Agent Evaluation</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="quality" data-group="governance" onclick="goWs('quality')" title="System Monitoring & Kiểm định 9 Lớp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">System Monitoring</span></span>
+            </button>
+            <button class="bi-nav-btn bdw-task-btn" data-sec="admin" data-group="governance" onclick="goWs('admin'); if(typeof loadAdminPortal==='function') loadAdminPortal();" title="User & Role Management (RBAC) & Cài đặt hệ thống">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">User &amp; Role (RBAC)</span></span>
+            </button>
+          </div>
+        </div>
 
         <!-- Hidden compatibility anchors for legacy badge/sidebar helpers -->
         <div style="display:none;" aria-hidden="true">
@@ -2817,22 +2904,18 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
 
       <div class="bi-sidebar-foot" style="display:flex;flex-direction:column;gap:5px;">
         <details class="v57-sb-more" id="v57SbMore">
-          <summary title="Mở rộng: Studio BA/BI (L1), AI Ops L2–L3 và Quản trị IT">
-            <span style="font-size:14px;line-height:1;">⋯</span>
-            <span class="v57-sb-more-txt">Nâng cao &amp; Quản trị IT</span>
+          <summary title="Phối ghép nhanh: Studio L1, Chế độ L1–L3 & Cài đặt">
+            <span style="font-size:14px;line-height:1;">⚙</span>
+            <span class="v57-sb-more-txt">Cài đặt &amp; Lối tắt</span>
           </summary>
           <div class="v57-sb-more-list">
-            <button class="bi-nav-btn bdw-task-btn" data-sec="universal" data-group="universal" onclick="goWs('universal')" title="Cấp độ 1: Nền tảng BA/BI Đa dữ liệu 11 Phân hệ & Knowledge Base 15 phương pháp">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Studio BA/BI</span></span>
-            </button>
-            <button class="bi-nav-btn bdw-task-btn" data-sec="tier23" data-group="tier23" onclick="goWs('tier23')" title="Cấp độ 2 & 3: MILP HiGHS, Dynamic Pricing, Causal DiD, Hybrid RAG+Text-to-SQL & Guardrails">
+            <button class="bi-nav-btn bdw-task-btn" data-sec="proactive" data-group="governance" onclick="goWs('proactive')" title="Chế độ Chuyên gia (L1–L3)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">AI Ops L2–L3</span></span>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Chế độ L1–L3</span></span>
             </button>
-            <button class="bi-nav-btn bdw-task-btn" data-sec="governance" data-group="settings" onclick="goWs('governance')" style="margin:0;" title="Quản trị Hệ thống, Nhật ký Kiểm toán & Tài liệu Kỹ thuật">
+            <button class="bi-nav-btn bdw-task-btn" data-sec="settings" data-group="governance" onclick="goWs('settings')" style="margin:0;" title="Cài đặt chung & Ngưỡng kiểm định">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
-              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Quản trị IT</span></span>
+              <span class="bdw-nav-copy nav-txt"><span class="bdw-nav-title">Cài đặt hệ thống</span></span>
             </button>
           </div>
         </details>
@@ -2873,10 +2956,23 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
           </details>
         </div>
       </header>
+      <!-- Enterprise Context Bar: Breadcrumb + Mode Isolation Badge + 9-Stage Pipeline -->
+      <div class="dp-ctx-bar" id="dpCtxBar" aria-label="Ngữ cảnh phiên phân tích">
+        <nav class="dp-breadcrumb" id="dpBreadcrumb" aria-label="Breadcrumb">
+          <button type="button" class="dp-bc-link" onclick="goWs('home')">DataPilot AI</button>
+          <span>›</span><span>1. Project Management</span><span>›</span><span class="dp-bc-cur">Dashboard tổng quan</span>
+        </nav>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="dp-mode-badge is-empty" id="dpModeSwitch" title="Phân tách hoàn toàn dữ liệu giữa Demo Mode (Galaxy Cinema) và My Data Mode (Doanh nghiệp)">⚪ Chưa chọn nguồn dữ liệu</span>
+          <button type="button" class="dp-pager-btn" id="dpModeQuickDemoBtn" onclick="dpActivateDe08Mode()" title="Mở Demo Galaxy Cinema (GLX-OPS-DA-08)">🎬 Demo Galaxy</button>
+          <button type="button" class="dp-pager-btn" id="dpModeQuickMyBtn" onclick="dpResetToEmptyHome()" title="Chuyển sang My Data Mode để tải dữ liệu doanh nghiệp">🏢 My Data</button>
+        </div>
+      </div>
+      <div class="dp-pipeline9" id="dpPipeline9Bar" aria-label="Quy trình 9 bước Decision Intelligence"></div>
       <!-- Contextual Plain-Language Sub-Navigation Bar (appears only for multi-tab business areas) -->
       <div class="bdw-subnav" id="bdwSubNav" aria-label="Chuyển nhanh trong khu vực"></div>
       <!-- Thin global progress indicator -->
-      <div class="saas-slim-progress" aria-label="Tiến độ quy trình" style="display:none;">
+      <div class="saas-slim-progress" aria-label="Tiến độ quy trình">
         <div class="ws-progress-fill" id="wsProgressFill" style="width:14%;"></div>
       </div>
       <!-- Hidden compatibility anchors so legacy helper calls never throw -->
@@ -3857,6 +3953,24 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
             <!-- Panel Kiểm thử Nghiệm thu 30 Câu hỏi (chạy 2 lần độc lập) -->
             <div id="bdwAst30Wrap" style="display:none;" class="bdw-card"></div>
 
+            <!-- PHASE 6: EVIDENCE-FIRST AI AGENT (6 ROLES · 10 STEPS · FACT / HYPOTHESIS / RECOMMENDATION) -->
+            <div class="bdw-card" id="dpEvAgentCard">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <div>
+                  <strong style="font-size:14.5px;color:#0F294A;">Evidence-first AI Agent (6 Vai trò · Quy trình 10 bước · Tách bạch FACT / HYPOTHESIS / RECOMMENDATION)</strong>
+                  <div style="font-size:12px;color:#64748B;">Chạy trực tiếp trên Python &amp; SQLite thực tế của Project hiện tại (Demo Galaxy Cinema hoặc My Data Mode) — cấm tuyệt đối LLM tự bịa KPI.</div>
+                </div>
+                <span class="dq-pill ok" id="dpEvAgentRoleBadge">Data · KPI · RCA · Forecast · Decision · Report</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <input id="dpEvAgentInp" class="dpx-input" style="flex:1;min-width:240px;" value="Chẩn đoán nguyên nhân biến động KPI và đánh giá độ tin cậy dữ liệu" onkeydown="if(event.key==='Enter')dpRunEvidenceFirstAgent()" />
+                <button class="btn btn-primary btn-sm" onclick="dpRunEvidenceFirstAgent()">⚡ Chạy Evidence-first Agent</button>
+              </div>
+              <div id="dpEvAgentResult">
+                <div class="dp-state-box is-empty"><div class="dp-state-ico">🧠</div><div class="dp-state-body"><div class="dp-state-title">Sẵn sàng phân tích theo chuẩn Evidence-first</div><div>Nhập câu hỏi nghiệp vụ và bấm <strong>Chạy Evidence-first Agent</strong> để xem quy trình 10 bước, kết quả đối soát Python/SQLite và phân tách rõ FACT · HYPOTHESIS · RECOMMENDATION.</div></div></div>
+              </div>
+            </div>
+
             <!-- Progressive Disclosure: Kiến trúc Agent, Hợp đồng 6 phần, Skills & 4 Cấp độ Kiểm chứng -->
             <details class="v35-disclosure">
               <summary>🛡 Kiến trúc 8 bước, Hợp đồng Phản hồi 6 phần, Danh sách Skills &amp; 4 Cấp độ Kiểm chứng Agent</summary>
@@ -3977,6 +4091,26 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
               </div>
               <div id="bdwDecideCards">Đang tải danh sách đề xuất chờ phê duyệt...</div>
             </div>
+
+            <!-- PHASE 8: CLOSED-LOOP DECISION & ACTION MEASUREMENT LEDGER -->
+            <div class="dq-card" id="dpClosedLoopLedgerCard" style="margin-top:14px;">
+              <div class="dq-card-hdr">
+                <div>
+                  <h2 class="dq-card-title">Closed-Loop Decision &amp; Action Measurement Ledger (11 Trường chuẩn)</h2>
+                  <p class="dq-card-sub">Khép kín vòng đời: AI Recommendation → Human Approval → Action Assignment → Execution → Actual Measurement → Expected vs Actual Evaluation.</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="dpLoadDecisionLedger()">↻ Làm mới Ledger</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px;background:#F8FAFC;padding:10px;border-radius:10px;border:1px solid #E2E8F0;">
+                <input id="dpDecRecInp" class="dpx-input" placeholder="Khuyến nghị hành động..." style="grid-column:span 2;">
+                <input id="dpDecExpValInp" type="number" class="dpx-input" placeholder="Expected KPI (số)">
+                <input id="dpDecOwnerInp" class="dpx-input" placeholder="Action Owner">
+                <input id="dpDecDueInp" type="date" class="dpx-input" title="Due Date">
+                <input id="dpDecRiskInp" class="dpx-input" placeholder="Rủi ro chính">
+                <button class="btn btn-primary btn-sm" onclick="dpCreateDecisionLedger()">+ Ghi nhận Quyết định</button>
+              </div>
+              <div id="dpDecisionLedgerBox"></div>
+            </div>
           </div>
         </section>
 
@@ -4014,6 +4148,25 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
               </div>
             </div>
             <div id="bdwCmpResult" class="bdw-card">Đang tải dữ liệu so sánh...</div>
+          </div>
+
+          <!-- PHASE 7: ENTERPRISE WHAT-IF SIMULATION (SCENARIO A/B/C + SENSITIVITY + BENEFIT/COST/RISK) -->
+          <div class="bdw-wrap" style="margin-top:14px;">
+            <div class="dq-card" id="dpWhatIfEnterpriseCard">
+              <div class="dq-card-hdr">
+                <div>
+                  <h2 class="dq-card-title">What-if Simulation — Scenario A / B / C &amp; Sensitivity Analysis</h2>
+                  <p class="dq-card-sub">Tính toán trực tiếp trên dữ liệu dự án hiện tại: giả định Giá / Sản lượng / Chi phí, Expected Benefit, Implementation Cost, Risk &amp; Ma trận Độ nhạy 2 chiều.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <label style="font-size:11.5px;color:#475569;">Tỷ lệ chi phí (%): <input id="dpWiCostRatio" type="number" class="dpx-input" value="55" min="5" max="95" style="width:68px;padding:4px 6px;"></label>
+                  <button class="btn btn-primary btn-sm" onclick="dpRunWhatIfEnterprise()">▶ Chạy Mô phỏng A/B/C</button>
+                </div>
+              </div>
+              <div id="dpWhatIfEnterpriseOut">
+                <div class="dp-state-box is-empty"><div class="dp-state-ico">🎛️</div><div class="dp-state-body"><div class="dp-state-title">Sẵn sàng mô phỏng What-if A/B/C</div><div>Nhấn <strong>Chạy Mô phỏng A/B/C</strong> để tính tác động KPI, ROI và Ma trận Độ nhạy trên dữ liệu thực tế.</div></div></div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -4106,6 +4259,25 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
             </div>
             <div id="v35ForecastRoot">Đang tải dữ liệu đánh giá mô hình Dự báo Q4/2025...</div>
           </div>
+
+          <!-- PHASE 7: ENTERPRISE FORECAST ENGINE (BASELINE vs MODELS · WALK-FORWARD · PI · REGISTRY · DRIFT) -->
+          <div class="bdw-wrap" style="margin-top:14px;">
+            <div class="dq-card" id="dpForecastEnterpriseCard">
+              <div class="dq-card-hdr">
+                <div>
+                  <h2 class="dq-card-title">Enterprise Forecast Engine — Backtesting, Prediction Interval &amp; Drift Monitoring</h2>
+                  <p class="dq-card-sub">So sánh trực tiếp 4 mô hình (Naive Baseline · MA-3 · Holt Linear · OLS) bằng Time-based 80/20 Split + Walk-Forward Backtest (MAE, RMSE, MASE, MAPE), khoảng tin cậy 80%/95% và Model Registry.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <label style="font-size:11.5px;color:#475569;">Chân trời (kỳ): <input id="dpFcHorizon" type="number" class="dpx-input" value="7" min="1" max="30" style="width:62px;padding:4px 6px;"></label>
+                  <button class="btn btn-primary btn-sm" onclick="dpRunForecastEnterprise()">📈 Chạy Backtest &amp; Dự báo</button>
+                </div>
+              </div>
+              <div id="dpForecastEnterpriseOut">
+                <div class="dp-state-box is-empty"><div class="dp-state-ico">📈</div><div class="dp-state-body"><div class="dp-state-title">Sẵn sàng chạy Walk-Forward Forecast</div><div>Nhấn <strong>Chạy Backtest &amp; Dự báo</strong> để so sánh với Baseline, đo Drift và đăng ký mô hình vào Model Registry.</div></div></div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- ==================== STUDIO DA301 #1: EDA STUDIO ĐA DỮ LIỆU (6 GIAI ĐOẠN) ==================== -->
@@ -4146,6 +4318,23 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
               </div>
             </div>
             <div id="v35KpiDiagRoot">Đang chuẩn bị KPI Tree &amp; Diagnostic Studio...</div>
+
+            <!-- PHASE 6: STANDARDIZED BI KPI ENGINE (11 ATTRIBUTES · CALCULATION INSPECTOR · PVM · PYTHON/SQLITE RECON) -->
+            <div class="dq-card" id="dpBiStandardCard">
+              <div class="dq-card-hdr">
+                <div>
+                  <h2 class="dq-card-title">Standardized BI KPI Engine &amp; Calculation Inspector (Đối soát Python vs SQLite3)</h2>
+                  <p class="dq-card-sub">Chuẩn hóa đủ 11 thuộc tính KPI, so sánh Actual vs Target / Previous Period, Variance, Trend, Price-Volume-Mix (PVM) và mở Calculation Inspector truy xuất công thức &amp; SQL thật.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <span class="dq-pill blue" id="dpBiReconBadge">Đối soát SQLite: —</span>
+                  <button class="btn btn-primary btn-sm" onclick="dpLoadStandardBiEngine(true)">↻ Tính &amp; Đối soát KPI</button>
+                </div>
+              </div>
+              <div id="dpBiKpiGrid" class="dq-kpi-grid" style="margin-bottom:12px;"></div>
+              <div id="dpBiInspectorBox" style="display:none;margin-bottom:12px;border:1px solid #93C5FD;background:#EFF6FF;border-radius:10px;padding:12px 14px;"></div>
+              <div id="dpBiPvmVarianceBox"></div>
+            </div>
           </div>
         </section>
 
@@ -4265,6 +4454,29 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
             </div>
 
             <div id="v5ModBody">Đang khởi động Trung tâm Tự động hóa Quyết định &amp; Enterprise AI (DataPilot AI v5.0)...</div>
+
+            <!-- PHASE 7: MULTI-OBJECTIVE MILP OPTIMIZATION (SCIPY HIGHS — GALAXY CINEMA C02) -->
+            <div class="dq-card" id="dpMilpMultiObjCard" style="margin-top:14px;">
+              <div class="dq-card-hdr">
+                <div>
+                  <h2 class="dq-card-title">MILP Multi-Objective Optimizer — SciPy HiGHS (Galaxy Cinema C02)</h2>
+                  <p class="dq-card-sub">Chọn hàm mục tiêu tối ưu lịch chiếu (Revenue / Contribution Profit / Occupancy / Multi-Objective có trọng số), kiểm chứng khả thi (Feasibility) và so sánh Baseline.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <select id="dpMilpObjMode" class="dpx-input" style="font-size:12px;padding:5px 8px;">
+                    <option value="maximize_revenue">Maximize Revenue (Doanh thu)</option>
+                    <option value="maximize_profit">Maximize Contribution Profit (Lợi nhuận đóng góp)</option>
+                    <option value="maximize_occupancy">Maximize Occupancy (Tỷ lệ lấp đầy)</option>
+                    <option value="multi_objective">Multi-Objective (Trọng số 50/30/20)</option>
+                  </select>
+                  <input id="dpMilpTurnaround" type="number" class="dpx-input" value="20" min="10" max="45" style="width:72px;padding:4px 6px;" title="Thời gian chuyển phòng (phút)">
+                  <button class="btn btn-primary btn-sm" onclick="dpRunMilpMultiObjective()">⚡ Giải MILP HiGHS</button>
+                </div>
+              </div>
+              <div id="dpMilpMultiObjOut">
+                <div class="dp-state-box is-empty"><div class="dp-state-ico">⚡</div><div class="dp-state-body"><div class="dp-state-title">SciPy HiGHS MILP sẵn sàng</div><div>Chọn mục tiêu tối ưu và bấm <strong>Giải MILP HiGHS</strong> để xem Objective Value, Solver Status, Runtime, Constraint Audit &amp; Baseline Comparison.</div></div></div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -4283,8 +4495,13 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
               </div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-              <input id="projSearchInp" class="dpx-input" placeholder="Tìm dự án theo tên hoặc yêu cầu..." oninput="loadMyProjectsList()" style="flex:1;min-width:220px;">
-              <select id="projDomainFilter" class="dpx-input" onchange="loadMyProjectsList()">
+              <input id="projSearchInp" class="dpx-input" placeholder="Tìm dự án theo tên, mã Project ID hoặc yêu cầu..." oninput="DP_UI.projPage=1;loadMyProjectsList()" style="flex:1;min-width:220px;">
+              <select id="projModeFilter" class="dpx-input" onchange="DP_UI.projPage=1;loadMyProjectsList()">
+                <option value="all">Tất cả chế độ (Demo &amp; My Data)</option>
+                <option value="mydata">Chỉ My Data Mode</option>
+                <option value="demo">Chỉ Demo Mode (Galaxy Cinema)</option>
+              </select>
+              <select id="projDomainFilter" class="dpx-input" onchange="DP_UI.projPage=1;loadMyProjectsList()">
                 <option value="all">Tất cả lĩnh vực</option>
                 <option value="academic_stats">Thống kê / Học thuật</option>
                 <option value="sales">Bán hàng</option>
@@ -4296,6 +4513,7 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
               </select>
             </div>
             <div id="myProjectsGrid" class="uni-proj-grid"></div>
+            <div id="myProjectsPager" class="dp-pager" style="display:none;"></div>
           </div>
         </section>
 
@@ -4638,8 +4856,8 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
           <div class="card" style="border-top:4px solid #0D9488;">
             <div class="card-hdr">
               <div>
-                <h2 class="card-title" style="font-size:18px;">TỔNG HỢP TOÀN BỘ KẾT QUẢ PHÂN TÍCH — ĐỀ 09 (NHÓM 7 — LỚP QTKD2)</h2>
-                <p class="card-sub">Bức tranh 1 trang đầy đủ: Dữ liệu &amp; Đối soát • 06 KPI &amp; SQLite • 03 Cú sốc Q3–Q4 • 03 Phân khúc • 03 Insight • 02 Hành động đủ 4 mục • Kiểm thử &amp; Tải nhanh</p>
+                <h2 class="card-title" style="font-size:18px;">TỔNG HỢP KẾT QUẢ PHÂN TÍCH — DATAPILOT AI</h2>
+                <p class="card-sub">Bức tranh 1 trang đầy đủ: Dữ liệu &amp; Đối soát • Hệ thống KPI &amp; SQLite • Phân rã biến động • Insight &amp; Hành động • Kiểm thử</p>
               </div>
               <div class="btn-row">
                 <button class="btn btn-secondary btn-sm" onclick="window.print()">In trang tổng hợp</button>
@@ -4663,7 +4881,7 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
             <!-- 3. Nguyên nhân Q3->Q4 & 3 Phân khúc -->
             <div class="grid-2" style="margin-bottom:16px;">
               <div>
-                <h3 style="font-size:14px;color:var(--navy);margin:0 0 8px;">2. Tâm điểm Sụt giảm LNG Q3 → Q4 (-126,02 tỷ VNĐ)</h3>
+                <h3 style="font-size:14px;color:var(--navy);margin:0 0 8px;">2. Tâm điểm Biến động theo Chiều phân rã</h3>
                 <div class="tbl-wrap">
                   <table id="sumShockTbl">
                     <thead><tr><th>Chiều phân rã</th><th>Nhóm tâm điểm</th><th class="num">ΔLNG (tỷ)</th><th class="num">Tỷ trọng</th></tr></thead>
@@ -4675,7 +4893,7 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
                 <h3 style="font-size:14px;color:var(--navy);margin:0 0 8px;">3. So sánh 03 Phân khúc Khách hàng &amp; Kiểm định</h3>
                 <div class="tbl-wrap">
                   <table id="sumSegTbl">
-                    <thead><tr><th>Phân khúc</th><th class="num">Đơn HT</th><th class="num">LNG (tỷ)</th><th class="num">cycle_days</th><th class="num">CK TB</th></tr></thead>
+                    <thead><tr><th>Phân khúc</th><th class="num">Đơn HT</th><th class="num">LNG (tỷ)</th><th class="num">Chỉ số phụ</th><th class="num">CK TB</th></tr></thead>
                     <tbody></tbody>
                   </table>
                 </div>
@@ -4690,8 +4908,8 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
             <!-- 5. Kiểm thử & Phân công -->
             <div class="grid-2">
               <div class="ins-cell">
-                <strong>5. Kiểm chứng Hệ thống (8/8 Tests PASS)</strong>
-                <div>• Đối soát dữ liệu: <code>48.480 = 45.120 + 2.880 + 480 (Δ = 0)</code>; Anti-Fan-out <code>events</code>.<br/>• Đối chiếu SQLite 3: <strong>6/6 KPI diff = 0</strong>; HITL Gate 2: <code>5,94% &gt; 5,0%</code>.<br/>• Kiểm thử sống: <strong>T07</strong> (Replay 2× thêm +0, <code>2026-01 = NA</code>) &amp; <strong>T08</strong> (Chặn HTTP 422 thiếu <code>unit_price</code>, giữ SHA-256).</div>
+                <strong>5. Kiểm chứng Hệ thống (Automated Verification)</strong>
+                <div>• Đối soát dữ liệu: <code>Raw = Clean + Quarantine + Duplicates (Δ = 0)</code>; Anti-Fan-out.<br/>• Đối chiếu SQLite 3: <strong>diff = 0</strong>; HITL Gate 2: ngưỡng cảnh báo <code>5,0%</code>.<br/>• Kiểm thử tự động: Idempotency Replay &amp; Schema Circuit Breaker (HTTP 422).</div>
               </div>
               <div class="ins-cell">
                 <strong>6. Chuẩn Minh bạch &amp; Kiểm chứng Hệ thống</strong>
@@ -5038,7 +5256,7 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
             <div class="btn-row" style="margin-bottom:10px;">
               <span style="font-size:12px;font-weight:700;color:var(--text-sub);">2. Lọc nhanh:</span>
               <select id="expFilterCol" class="inp" style="min-width:150px;"></select>
-              <input id="expFilterVal" class="inp" style="min-width:190px;" placeholder="Nhập giá trị lọc (vd: COMPLETED, PARTNER)..." oninput="renderInteractiveTable()" />
+              <input id="expFilterVal" class="inp" style="min-width:190px;" placeholder="Nhập giá trị lọc (vd: COMPLETED, 2D)..." oninput="renderInteractiveTable()" />
               <button class="btn btn-secondary btn-sm" onclick="document.getElementById('expFilterVal').value='';renderInteractiveTable()">Xóa lọc</button>
               <span class="pill status-running" id="expScopeBadge">Đang chọn: 0 cột • 0 dòng</span>
             </div>
@@ -5177,6 +5395,32 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
                   </div>
                 </div>
               </div>
+            </div>
+
+            <!-- 5. PHASE 5: ENTERPRISE 4-TIER DATA QUALITY INTELLIGENCE & FITNESS FOR PURPOSE -->
+            <div class="dq-card" id="dqEnterprise4TierCard">
+              <div class="dq-card-hdr">
+                <div>
+                  <h2 class="dq-card-title">Data Quality Intelligence — 4 Tầng Kiểm định &amp; Data Fitness for Purpose</h2>
+                  <p class="dq-card-sub">Kiểm định thực tế 4 tầng (Structural · Logical · Statistical · Stability), đánh giá mức sẵn sàng theo 4 mục tiêu phân tích và phê duyệt HITL không tự xóa outlier.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <span class="dq-pill blue" id="dq4tScoreBadge">DQI 4 Tầng: —</span>
+                  <button class="btn btn-primary btn-sm" onclick="dpLoadEnterpriseQuality4Tier(true)">↻ Chạy kiểm định 4 Tầng</button>
+                </div>
+              </div>
+              <div id="dq4tSummaryGrid" class="dq-kpi-grid" style="margin-bottom:12px;"></div>
+              <div id="dq4tFitnessBox" style="margin-bottom:14px;"></div>
+              <details class="v35-disclosure" open>
+                <summary>📋 Chi tiết 4 Tầng kiểm định (Error Report · Warning Report · Data Lineage · Recommended Actions)</summary>
+                <div class="v35-disclosure-body" id="dq4tDetailsBox">
+                  <div class="dp-state-box is-empty"><div class="dp-state-ico">🛡️</div><div class="dp-state-body"><div class="dp-state-title">Sẵn sàng kiểm định 4 tầng</div><div>Nhấn <strong>Chạy kiểm định 4 Tầng</strong> để đánh giá Structural, Logical, Statistical, Stability &amp; Fitness for Purpose trên dữ liệu hiện tại.</div></div></div>
+                </div>
+              </details>
+              <details class="v35-disclosure" style="margin-top:10px;">
+                <summary>🔒 Bản ghi Quarantine &amp; Outlier chờ phê duyệt HITL Gate 2 (Không tự động xóa dữ liệu gốc)</summary>
+                <div class="v35-disclosure-body" id="dq4tQuarantineBox"></div>
+              </details>
             </div>
           </div>
         </section>
@@ -5446,24 +5690,24 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
           </div>
         </section>
 
-        <!-- ==================== WS 5: CYCLE DAYS ANALYTICS ==================== -->
+        <!-- ==================== WS 5: SEGMENT & OUTLIER ANALYTICS ==================== -->
         <section class="bi-view" id="ws-cycledays">
           <div class="grid-3" style="margin-bottom:16px;">
-            <div class="kpi-card"><div class="kpi-label">cycle_days Trung bình</div><div class="kpi-val">20,49<span class="kpi-unit">ngày</span></div><div class="kpi-desc">Ổn định xuyên suốt 12 tháng năm 2025.</div></div>
-            <div class="kpi-card"><div class="kpi-label">Tương quan vs Chiết khấu</div><div class="kpi-val">-0,0066<span class="kpi-unit">Spearman ρ</span></div><div class="kpi-desc">p = 0,1897 → Độc lập (giảm giá không giúp chốt nhanh).</div></div>
-            <div class="kpi-card"><div class="kpi-label">Khác biệt 3 Phân khúc (H2)</div><div class="kpi-val">0,2404<span class="kpi-unit">Kruskal p</span></div><div class="kpi-desc">Bác bỏ H2 — PRIORITY chưa có SLA xử lý nhanh riêng.</div></div>
+            <div class="kpi-card"><div class="kpi-label">Thời gian xử lý TB</div><div class="kpi-val" id="cdAvgVal">—<span class="kpi-unit">kỳ/ngày</span></div><div class="kpi-desc">Tính trực tiếp từ dữ liệu phiên hiện tại.</div></div>
+            <div class="kpi-card"><div class="kpi-label">Tương quan Spearman ρ</div><div class="kpi-val" id="cdRhoVal">—<span class="kpi-unit">Spearman ρ</span></div><div class="kpi-desc">Kiểm định tương quan biến mục tiêu theo dữ liệu thực tế.</div></div>
+            <div class="kpi-card"><div class="kpi-label">Kiểm định đa nhóm</div><div class="kpi-val" id="cdKwVal">—<span class="kpi-unit">Kruskal p</span></div><div class="kpi-desc">Đánh giá khác biệt giữa các phân khúc.</div></div>
           </div>
           <div class="grid-2">
-            <div class="card"><div class="card-hdr"><h2 class="card-title">Diễn biến cycle_days vs Chiết khấu 12 Tháng</h2></div><div class="chart-takeaway"><strong>Đọc nhanh:</strong> Chiết khấu tăng vọt ở Quý IV nhưng số ngày xử lý đơn (<code>cycle_days</code>) vẫn đi ngang quanh <strong>20,5 ngày</strong> → Giảm giá không giúp chốt đơn nhanh hơn.</div><div class="canvas-box"><canvas id="cycleDaysTrendChart"></canvas></div><button class="explain-toggle" onclick="toggleExplain('expCycleTrend', this)"><span>Giải thích biểu đồ: Vì sao vẽ song song cycle_days và Chiết khấu • Cách tính</span><span>▾</span></button><div class="explain-body open" id="expCycleTrend"><div class="explain-edit" contenteditable="true"><strong>• Vì sao dùng biểu đồ 2 trục (Dual-Axis Line):</strong> Kiểm chứng trực quan giả thuyết H1 — liệu tăng mạnh chiết khấu ở Quý IV có làm đường <code>cycle_days</code> đi xuống hay không.<br/><strong>• Công thức &amp; Kiểm định:</strong> Tính trung bình <code>cycle_days</code> và <code>discount_rate</code> theo tháng trên tập <code>COMPLETED</code>; kiểm định Mann-Whitney U (chiết khấu Q4 vs Q3: <code>p = 7,49×10^-255</code>, <code>cycle_days</code>: <code>p = 0,7406</code>) và tương quan thứ hạng Spearman <code>ρ = -0,0066</code>.<br/><strong>• Kết luận:</strong> Đường chiết khấu dựng đứng từ T10 nhưng đường <code>cycle_days</code> vẫn đi ngang ~20,5 ngày → Tăng chiết khấu KHÔNG rút ngắn thời gian xử lý.</div><div class="btn-row" style="margin-top:7px;"><button class="btn btn-secondary btn-sm" onclick="pushExplainToReport('Diễn biến cycle_days vs Chiết khấu', 'expCycleTrend')">+ Đưa ghi chú này vào Báo cáo</button></div></div></div>
-            <div class="card"><div class="card-hdr"><h2 class="card-title">Phân tán cycle_days vs discount_rate (220 DPI)</h2></div><img id="cdChart4Img" src="" style="width:100%;border-radius:8px;border:1px solid var(--border);cursor:zoom-in;" onclick="openLightbox(this.src)"  alt="Biểu đồ phân tích dữ liệu DataPilot AI" loading="lazy" decoding="async" /></div>
+            <div class="card"><div class="card-hdr"><h2 class="card-title">Xu hướng Chỉ số Vận hành theo Thời gian</h2></div><div class="chart-takeaway"><strong>Đọc nhanh:</strong> Biểu đồ hiển thị số liệu thực tế từ tập dữ liệu phiên phân tích hiện tại.</div><div class="canvas-box"><canvas id="cycleDaysTrendChart"></canvas></div><button class="explain-toggle" onclick="toggleExplain('expCycleTrend', this)"><span>Giải thích biểu đồ • Cách tính</span><span>▾</span></button><div class="explain-body open" id="expCycleTrend"><div class="explain-edit" contenteditable="true"><strong>• Phương pháp:</strong> Tổng hợp theo kỳ thời gian trên tập hợp lệ; kiểm định tương quan Spearman và khác biệt nhóm.<br/><strong>• Lưu ý:</strong> Không suy diễn nhân quả nếu thiếu thiết kế đối chứng.</div><div class="btn-row" style="margin-top:7px;"><button class="btn btn-secondary btn-sm" onclick="pushExplainToReport('Xu hướng Chỉ số Vận hành', 'expCycleTrend')">+ Đưa ghi chú này vào Báo cáo</button></div></div></div>
+            <div class="card"><div class="card-hdr"><h2 class="card-title">Biểu đồ Tương quan (220 DPI)</h2></div><img id="cdChart4Img" src="" style="width:100%;border-radius:8px;border:1px solid var(--border);cursor:zoom-in;" onclick="openLightbox(this.src)"  alt="Biểu đồ phân tích dữ liệu DataPilot AI" loading="lazy" decoding="async" /></div>
           </div>
           <div class="card">
-            <div class="card-hdr"><h2 class="card-title">So sánh cycle_days &amp; Hiệu quả 03 Phân khúc Khách hàng</h2></div>
-            <div class="tbl-wrap"><table id="cdSegTbl"><thead><tr><th>Phân khúc</th><th class="num">Đơn HT</th><th class="num">DT (tỷ)</th><th class="num">LNG (tỷ)</th><th class="num">Biên</th><th class="num">cycle_days TB</th><th class="num">CK TB</th></tr></thead><tbody></tbody></table></div>
+            <div class="card-hdr"><h2 class="card-title">So sánh Hiệu quả theo Phân khúc</h2></div>
+            <div class="tbl-wrap"><table id="cdSegTbl"><thead><tr><th>Phân khúc</th><th class="num">Đơn HT</th><th class="num">DT (tỷ)</th><th class="num">LNG (tỷ)</th><th class="num">Biên</th><th class="num">Chỉ số TB</th><th class="num">CK TB</th></tr></thead><tbody></tbody></table></div>
           </div>
           <div class="card">
-            <div class="card-hdr"><div><h2 class="card-title">Đơn hàng Dự án B2B Quy mô lớn (Thanh tra Ngoại lai Tukey)</h2><p class="card-sub">1.329 đơn vượt ngưỡng 458,37 tr VNĐ (đóng góp 14,19% DT) — Giữ nguyên 100% vì hợp lệ</p></div></div>
-            <div class="tbl-wrap"><table id="cdOutliersTbl"><thead><tr><th>Mã giao dịch</th><th>Nhóm SP</th><th>Chi nhánh</th><th class="num">Số lượng</th><th class="num">Doanh thu</th><th>Quyết định</th></tr></thead><tbody></tbody></table></div>
+            <div class="card-hdr"><div><h2 class="card-title">Danh sách Ngoại lai Hợp lệ (Tukey / IQR)</h2><p class="card-sub">Giữ nguyên các bản ghi ngoại lai hợp lệ và gắn nhãn điều tra theo quy trình HITL</p></div></div>
+            <div class="tbl-wrap"><table id="cdOutliersTbl"><thead><tr><th>Mã giao dịch</th><th>Nhóm SP</th><th>Đơn vị</th><th class="num">Số lượng</th><th class="num">Doanh thu</th><th>Quyết định</th></tr></thead><tbody></tbody></table></div>
           </div>
         </section>
 
@@ -5478,23 +5722,22 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
               <button class="btn btn-primary btn-sm" style="background:#7C3AED;" onclick="runRecommendedWorkflow()">▶ Chạy Workflow Đề xuất</button>
             </div>
             <div class="btn-row" style="margin-top:10px;">
-              <input id="recGoalInp" class="inp" style="flex:1;min-width:240px;" value="Tìm nguyên nhân lợi nhuận gộp Q4 giảm và đề xuất giải pháp chiết khấu / cycle_days" oninput="updateSmartSkillRec()" />
+              <input id="recGoalInp" class="inp" style="flex:1;min-width:240px;" value="Tìm nguyên nhân biến động KPI và đề xuất giải pháp cải thiện hiệu suất" oninput="updateSmartSkillRec()" />
               <button class="btn btn-secondary btn-sm" onclick="updateSmartSkillRec()">Phân tích đề xuất</button>
             </div>
             <div class="skill-chain" id="smartSkillChain"></div>
             <div id="smartSkillReason" style="font-size:12.4px;color:var(--text-sub);"></div>
           </div>
           <div class="card">
-            <div class="card-hdr"><div><h2 class="card-title">Business Data Assistant — Hỏi đáp Dữ liệu AI An toàn</h2><p class="card-sub">Truy vấn trực tiếp trên dữ liệu đã xử lý • Không thực thi SQL tự do • Không tự bịa số liệu hay dự báo</p></div></div>
+            <div class="card-hdr"><div><h2 class="card-title">Business Data Assistant — Hỏi đáp Dữ liệu AI An toàn</h2><p class="card-sub">Truy vấn trực tiếp trên dữ liệu đã xử lý • Không thực thi SQL tự do • Không tự bịa số liệu</p></div></div>
             <div class="btn-row" style="margin-bottom:10px;">
-              <button class="q-chip" onclick="askBusinessAI('Chi nhánh nào có LNG thấp nhất?')">Chi nhánh nào có LNG thấp nhất?</button>
-              <button class="q-chip" onclick="askBusinessAI('Vì sao LNG Q4 giảm?')">Vì sao LNG Q4 giảm?</button>
-              <button class="q-chip" onclick="askBusinessAI('Nhóm sản phẩm nào đóng góp giảm nhiều nhất?')">Nhóm SP giảm nhiều nhất?</button>
-              <button class="q-chip" onclick="askBusinessAI('Phân khúc nào có cycle_days cao?')">Phân khúc nào có cycle_days cao?</button>
-              <button class="q-chip" onclick="askBusinessAI('Những giao dịch nào cần chú ý?')">Giao dịch cần chú ý?</button>
+              <button class="q-chip" onclick="askBusinessAI('Rạp / đơn vị nào có hiệu suất thấp nhất?')">Đơn vị nào thấp nhất?</button>
+              <button class="q-chip" onclick="askBusinessAI('Vì sao doanh thu / lấp đầy giảm?')">Vì sao KPI giảm?</button>
+              <button class="q-chip" onclick="askBusinessAI('Nhóm sản phẩm / thể loại nào đóng góp lớn nhất?')">Nhóm đóng góp lớn nhất?</button>
+              <button class="q-chip" onclick="askBusinessAI('Những giao dịch / suất chiếu nào cần chú ý?')">Bản ghi cần chú ý?</button>
               <button class="q-chip" onclick="askBusinessAI('KPI nào đang có dấu hiệu bất thường?')">KPI bất thường?</button>
             </div>
-            <div class="chat-box" id="aiChatBox"><div class="chat-msg ai">Xin chào! Hãy chọn câu hỏi gợi ý hoặc nhập câu hỏi về doanh thu, lợi nhuận gộp, 30 chi nhánh, phân khúc khách hàng hoặc <code>cycle_days</code>.</div></div>
+            <div class="chat-box" id="aiChatBox"><div class="chat-msg ai">Xin chào! Hãy chọn câu hỏi gợi ý hoặc nhập câu hỏi về dữ liệu đang phân tích (Galaxy Cinema Đề 08 hoặc My Data).</div></div>
             <div class="btn-row">
               <input class="inp" id="aiQuestionInput" style="flex:1;" placeholder="Nhập câu hỏi kinh doanh..." onkeydown="if(event.key==='Enter')askBusinessAI()" />
               <button class="btn btn-teal" onclick="askBusinessAI()">Hỏi AI →</button>
@@ -5844,6 +6087,25 @@ body.v60-has-dock .v56-cop-pop { bottom: 120px; }
             </div>
             </div>
             <div id="repPaneFull" style="display:none;"><div class="a4-preview" id="repFullOrigHtml" style="max-height:720px;"></div></div>
+          </div>
+
+          <!-- PHASE 8: STANDARDIZED 12-PART ENTERPRISE REPORT STUDIO (LIVE SESSION DATA · DOCX / XLSX / PDF) -->
+          <div class="dq-card" id="dpReport12EnterpriseCard" style="margin-top:14px;">
+            <div class="dq-card-hdr">
+              <div>
+                <h2 class="dq-card-title">Enterprise Report Studio — Chuẩn 12 Phần (Số liệu Động từ Phiên hiện tại)</h2>
+                <p class="dq-card-sub">1. Executive Summary · 2. Business Context · 3. Data Quality · 4. KPI Overview · 5. Performance · 6. Root Cause · 7. Forecast · 8. Scenarios · 9. Recommendations · 10. Risk · 11. Action Plan · 12. Appendix &amp; Evidence.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-secondary btn-sm" onclick="dpLoadReport12Enterprise()">↻ Tạo / Đồng bộ 12 phần</button>
+                <button class="btn btn-primary btn-sm" onclick="dpDownloadEnterpriseReport('docx')">⬇ Xuất Word (.docx)</button>
+                <button class="btn btn-teal btn-sm" onclick="dpDownloadEnterpriseReport('xlsx')">⬇ Xuất Excel (.xlsx)</button>
+                <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨 In / PDF</button>
+              </div>
+            </div>
+            <div id="dpReport12EnterpriseBox">
+              <div class="dp-state-box is-empty"><div class="dp-state-ico">📄</div><div class="dp-state-body"><div class="dp-state-title">Sẵn sàng sinh Báo cáo Chuẩn 12 Phần</div><div>Nhấn <strong>Tạo / Đồng bộ 12 phần</strong> để tổng hợp số liệu thật từ phiên phân tích hiện tại và xuất file DOCX / XLSX.</div></div></div>
+            </div>
           </div>
           </div>
         </section>
@@ -7295,9 +7557,6 @@ function toggleDarkMode() {
 }
 
 /* ==================== DATA INGESTION & HITL ==================== */
-async function runDe09Quick() { if (typeof dpActivateDe08Mode === 'function') dpActivateDe08Mode(); return null; }
-
-async function inspectDe09Files() { return null; }
 
 async function handleCsvFiles(fileList) {
   const arr = Array.from(fileList || []);
@@ -7478,15 +7737,17 @@ function renderAllInOneSummary(data) {
   const shBody = document.querySelector('#sumShockTbl tbody');
   if (shBody) {
     const tc = (diag.by_channel || [])[0], tp = (diag.by_category || [])[0], tr = (diag.by_region || [])[0];
-    const tb = (diag.top5_branches || [])[0], best = diag.u014_record || diag.best_branch;
+    const tb = (diag.top5_branches || [])[0], best = diag.best_branch;
     const rows = [
-      ['Kênh bán hàng', tc ? tc.group + ' (Chiết khấu tăng mạnh)' : 'PARTNER', tc?.dgp_b ?? -95.07, tc?.share_dgp_pct ?? 75.44],
-      ['Vùng miền', tr ? tr.group + ' (Giá vốn tăng)' : 'NAM', tr?.dgp_b ?? -52.50, tr?.share_dgp_pct ?? 41.66],
-      ['Nhóm sản phẩm', tp ? tp.group + ' (Sản lượng giảm)' : 'PRINTER', tp?.dgp_b ?? -47.19, tp?.share_dgp_pct ?? 37.45],
-      ['Chi nhánh giảm nhất', tb?.group || 'U002', tb?.dgp_b ?? -8.17, tb?.share_dgp_pct ?? 6.48],
-      ['Điểm sáng duy nhất', best?.group || 'U014', best?.dgp_b ?? 0.52, best?.share_dgp_pct ?? -0.41],
-    ];
-    shBody.innerHTML = rows.map(([d, g, v, s]) => `<tr><td>${esc(d)}</td><td><strong>${esc(g)}</strong></td><td class="num" style="font-weight:700;color:${v >= 0 ? 'var(--ok-fg)' : 'var(--err-fg)'};">${v >= 0 ? '+' : ''}${fmt(v, 2)}</td><td class="num">${fmt(s, 2)}%</td></tr>`).join('');
+      tc ? ['Chiều phân tích #1', tc.group, tc.dgp_b ?? 0, tc.share_dgp_pct ?? 0] : null,
+      tr ? ['Khu vực / Cụm', tr.group, tr.dgp_b ?? 0, tr.share_dgp_pct ?? 0] : null,
+      tp ? ['Nhóm sản phẩm / Loại', tp.group, tp.dgp_b ?? 0, tp.share_dgp_pct ?? 0] : null,
+      tb ? ['Đơn vị biến động sâu nhất', tb.group, tb.dgp_b ?? 0, tb.share_dgp_pct ?? 0] : null,
+      best ? ['Đơn vị tăng trưởng tốt nhất', best.group, best.dgp_b ?? 0, best.share_dgp_pct ?? 0] : null,
+    ].filter(Boolean);
+    shBody.innerHTML = rows.length
+      ? rows.map(([d, g, v, s]) => `<tr><td>${esc(d)}</td><td><strong>${esc(g)}</strong></td><td class="num" style="font-weight:700;color:${v >= 0 ? 'var(--ok-fg)' : 'var(--err-fg)'};">${v >= 0 ? '+' : ''}${fmt(v, 2)}</td><td class="num">${fmt(s, 2)}%</td></tr>`).join('')
+      : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">Chưa có dữ liệu phân rã trong phiên này.</td></tr>';
   }
 
   const sBody = document.querySelector('#sumSegTbl tbody');
@@ -7523,14 +7784,14 @@ function renderSignatureDashboardBlocks(data) {
   const gpB = (fy.gross_profit ?? fy.gross_profit_vnd ?? 0) / 1e9;
 
   const cards8 = [
-    { key: 'raw', lbl: 'Tổng bản ghi đầu vào', val: fmt(rec.raw_rows ?? rec.raw_total), sub: 'source_A: 24.000 | source_B: 24.480' },
-    { key: 'clean', lbl: 'Dữ liệu sạch (Clean)', val: fmt(rec.clean_rows), sub: `Chất lượng sạch: ${rec.clean_pct ?? 93.07}%` },
-    { key: 'quar', lbl: 'Dữ liệu cách ly (Quarantine)', val: `${fmt(rec.quarantine_rows)} (${rec.quarantine_pct ?? 5.94}%)`, sub: 'Vượt ngưỡng 5,0% → HITL Gate 2', warn: true },
-    { key: 'dup', lbl: 'Dữ liệu trùng lặp (Duplicates)', val: fmt(rec.duplicate_rows), sub: `Đối soát Δ = ${rec.delta ?? 0} | Xung đột: 0` },
-    { key: 'rev', lbl: 'Tổng Doanh thu', val: `${fmt(revB, 2)} tỷ`, sub: `LNG: ${fmt(gpB, 2)} tỷ (${fmt(fy.gross_margin_pct, 2)}%)` },
-    { key: 'tx', lbl: 'Giao dịch hoàn tất', val: fmt(fy.completed_orders), sub: `Trên tổng ${fmt(fy.total_orders)} giao dịch sạch` },
-    { key: 'cr', lbl: 'Completion Rate', val: `${fmt(fy.completion_rate_pct, 2)}%`, sub: `Hủy: ${fmt(fy.cancelled_orders)} | Trả: ${fmt(fy.returned_orders)}` },
-    { key: 'sql', lbl: 'Đối chiếu SQLite 3', val: sqPass ? '6/6 PASS' : 'CHECK', sub: 'Đối chiếu độc lập diff = 0', ok: true },
+    { key: 'raw', lbl: 'Tổng bản ghi đầu vào', val: fmt(rec.raw_rows ?? rec.raw_total ?? 0), sub: 'Dữ liệu đầu vào chưa chỉnh sửa' },
+    { key: 'clean', lbl: 'Dữ liệu sạch (Clean)', val: fmt(rec.clean_rows ?? 0), sub: `Chất lượng sạch: ${rec.clean_pct ?? 0}%` },
+    { key: 'quar', lbl: 'Dữ liệu cách ly (Quarantine)', val: `${fmt(rec.quarantine_rows ?? 0)} (${rec.quarantine_pct ?? 0}%)`, sub: 'Ngưỡng HITL Gate 2: 5,0%', warn: (rec.quarantine_pct ?? 0) > 5 },
+    { key: 'dup', lbl: 'Dữ liệu trùng lặp (Duplicates)', val: fmt(rec.duplicate_rows ?? 0), sub: `Đối soát Δ = ${rec.delta ?? 0}` },
+    { key: 'rev', lbl: 'Tổng Doanh thu', val: `${fmt(revB, 2)} tỷ`, sub: `LNG: ${fmt(gpB, 2)} tỷ (${fmt(fy.gross_margin_pct ?? 0, 2)}%)` },
+    { key: 'tx', lbl: 'Giao dịch hoàn tất', val: fmt(fy.completed_orders ?? 0), sub: `Trên tổng ${fmt(fy.total_orders ?? 0)} giao dịch sạch` },
+    { key: 'cr', lbl: 'Completion Rate', val: `${fmt(fy.completion_rate_pct ?? 0, 2)}%`, sub: `Hủy: ${fmt(fy.cancelled_orders ?? 0)} | Trả: ${fmt(fy.returned_orders ?? 0)}` },
+    { key: 'sql', lbl: 'Đối chiếu SQLite 3', val: sqPass ? 'PASS' : 'CHECK', sub: 'Đối chiếu độc lập diff = 0', ok: true },
   ];
   const p8 = document.getElementById('proofCards8');
   if (p8) {
@@ -7544,15 +7805,15 @@ function renderSignatureDashboardBlocks(data) {
     `).join('');
   }
 
-  const tc = (diag.by_channel || [])[0], tp = (diag.by_category || [])[0], tr = (diag.by_region || [])[0], best = diag.u014_record || diag.best_branch;
+  const tc = (diag.by_channel || [])[0], tp = (diag.by_category || [])[0], tr = (diag.by_region || [])[0], best = diag.best_branch;
   const dgpB = ((q4.gross_profit ?? q4.gross_profit_vnd ?? 0) - (q3.gross_profit ?? q3.gross_profit_vnd ?? 0)) / 1e9;
   const sh4 = document.getElementById('diagShock4Strip');
   if (sh4) {
     sh4.innerHTML = `
-      <div class="shock-box"><div class="sb-tag">Cú sốc LNG Quý IV vs Quý III</div><div class="sb-val" style="color:var(--err-fg);">${fmt(dgpB, 2)} tỷ</div><div class="sb-sub">Giảm -34,23% • Biên LNG: ${fmt(q3.gross_margin_pct, 2)}% → ${fmt(q4.gross_margin_pct, 2)}%</div></div>
-      <div class="shock-box warn"><div class="sb-tag">Tâm điểm kênh (${esc(tc?.group || 'PARTNER')})</div><div class="sb-val">${fmt(tc?.dgp_b ?? -95.07, 2)} tỷ</div><div class="sb-sub">Chiếm <strong>${fmt(tc?.share_dgp_pct ?? 75.44, 2)}%</strong> ΔLNG • Chiết khấu: ${fmt(tc?.disc_q3_pct ?? 6.88, 2)}% → ${fmt(tc?.disc_q4_pct ?? 18.9, 2)}%</div></div>
-      <div class="shock-box"><div class="sb-tag">Sản phẩm &amp; Vùng kéo giảm</div><div class="sb-val">${esc(tp?.group || 'PRINTER')} ${fmt(tp?.dgp_b ?? -47.19, 2)} tỷ</div><div class="sb-sub">SL -33,51% • Vùng ${esc(tr?.group || 'NAM')}: ${fmt(tr?.dgp_b ?? -52.50, 2)} tỷ (${fmt(tr?.share_dgp_pct ?? 41.66, 1)}%)</div></div>
-      <div class="shock-box ok"><div class="sb-tag">Điểm sáng &amp; Kiểm định H1–H2</div><div class="sb-val" style="color:var(--ok-fg);">${esc(best?.group || 'U014')}: +${fmt(best?.dgp_b ?? 0.52, 2)} tỷ</div><div class="sb-sub">H1: <strong>ỦNG HỘ MẠNH</strong> • H2: <strong>BÁC BỎ</strong> (p = 0,2404)</div></div>
+      <div class="shock-box"><div class="sb-tag">Biến động LNG kỳ gần nhất</div><div class="sb-val" style="color:${dgpB >= 0 ? 'var(--ok-fg)' : 'var(--err-fg)'};">${fmt(dgpB, 2)} tỷ</div><div class="sb-sub">Biên LNG: ${fmt(q3.gross_margin_pct ?? 0, 2)}% → ${fmt(q4.gross_margin_pct ?? 0, 2)}%</div></div>
+      <div class="shock-box warn"><div class="sb-tag">Chiều phân tích 1 (${esc(tc?.group || '—')})</div><div class="sb-val">${fmt(tc?.dgp_b ?? 0, 2)} tỷ</div><div class="sb-sub">Đóng góp <strong>${fmt(tc?.share_dgp_pct ?? 0, 2)}%</strong></div></div>
+      <div class="shock-box"><div class="sb-tag">Nhóm &amp; Khu vực (${esc(tp?.group || '—')})</div><div class="sb-val">${fmt(tp?.dgp_b ?? 0, 2)} tỷ</div><div class="sb-sub">Khu vực ${esc(tr?.group || '—')}: ${fmt(tr?.dgp_b ?? 0, 2)} tỷ</div></div>
+      <div class="shock-box ok"><div class="sb-tag">Điểm sáng nổi bật</div><div class="sb-val" style="color:var(--ok-fg);">${esc(best?.group || '—')}: ${best ? fmt(best.dgp_b ?? 0, 2) + ' tỷ' : 'Chưa có'}</div><div class="sb-sub">Tính từ dữ liệu phiên hiện tại</div></div>
     `;
   }
 
@@ -7594,8 +7855,8 @@ function openProofCard(key) {
 }
 
 function loadSampleBrief() {
-  document.getElementById('briefTextInp').value = 'ĐỀ 09 — CÔNG TY PHÂN PHỐI THIẾT BỊ THÀNH CÔNG (DA301 — NHÓM 7 — LỚP QTKD2)\nMục tiêu: Phân tích hiệu quả bán hàng B2B, chiết khấu, lợi nhuận gộp và thời gian xử lý giao dịch (cycle_days) năm 2025; đối soát Δ = 0, HITL Gate 2 (5,0%), đối chiếu SQLite 6/6 diff = 0 và tuyệt đối không dự báo.';
-  toast('Đã nạp mẫu Đề 08.');
+  document.getElementById('briefTextInp').value = 'ĐỀ 08 — GALAXY CINEMA (GLX-OPS-DA-08)\nMục tiêu: Phân tích tỷ lệ lấp đầy suất chiếu, tối ưu lịch chiếu 7 ngày, doanh thu vé & bắp nước (F&B), hiệu quả khuyến mãi Thứ Ba 45k (DiD) và trải nghiệm khán giả tại 9 cụm rạp.';
+  toast('Đã nạp mẫu Đề 08 — Galaxy Cinema.');
 }
 function updateInstructorOnCover() {
   const v = (document.getElementById('instructorInp')?.value || 'Giảng viên Học phần DA301').trim();
@@ -7673,7 +7934,7 @@ function renderAllViews(data) {
   document.querySelector('#cdSegTbl tbody').innerHTML = segHtml;
 
   const top5 = data.diagnostics?.top5_branches || [];
-  const bestBr = data.diagnostics?.u014_record || data.diagnostics?.best_branch;
+  const bestBr = data.diagnostics?.best_branch;
   const ovB = bestBr && !top5.some(x => x.group === bestBr.group) ? [...top5, bestBr] : top5;
   document.querySelector('#ovBranchTbl tbody').innerHTML = ovB.map(b => `<tr><td><strong>${esc(b.group)}</strong> ${b.dgp >= 0 ? '<span class="pill pill-ok">Điểm sáng</span>' : ''}</td><td class="num">${fmt(b.gp_q3 / 1e9, 2)}</td><td class="num">${fmt(b.gp_q4 / 1e9, 2)}</td><td class="num" style="font-weight:700;color:${b.dgp >= 0 ? 'var(--ok-fg)' : 'var(--err-fg)'};">${b.dgp_b >= 0 ? '+' : ''}${fmt(b.dgp_b, 2)}</td><td class="num">${fmt(b.gm_q4_pct, 2)}%</td></tr>`).join('');
 
@@ -7966,13 +8227,13 @@ function renderAllBranchesTable() {
 
 function renderAcademicGallery(data) {
   const charts = [
-    ['chart0_agent_architecture.png', 'Hình 0: Kiến trúc AI Agent 5 tầng & 03 chốt HITL', 'Sơ đồ khối giúp trình bày rõ cơ chế tách biệt điều phối AI và hộp cát tính toán Python Decimal + SQLite 3.', 'Tầng 1 (12 cột) → Skill 1 (Δ=0) → Gate 2 (5,0%) → Skill 2–4 → Gate 3 (SQLite 6/6 diff=0).'],
-    ['chart1_revenue_distribution.png', 'Hình 1: Biểu đồ Cột tần suất (Histogram) Doanh thu COMPLETED', 'Histogram thể hiện trực quan hình dạng phân phối lệch phải (Mean 174,52 tr > Median 135,52 tr) và lý do giữ nguyên đơn dự án lớn.', 'Lọc 39.776 đơn COMPLETED, tính ngưỡng Tukey P75 + 1,5×IQR = 458,37 tr (1.329 đơn lớn chiếm 14,19% DT).'],
-    ['chart2_monthly_trend_2025.png', 'Hình 2: Biểu đồ 2 Đường xu hướng Doanh thu & Biên LNG 12 tháng', 'Biểu đồ đường 2 trục chỉ ra chính xác tháng điểm gãy T10/2025 khi Biên LNG rơi từ 20,7% xuống 15,8%.', 'Tổng hợp Doanh thu & Biên LNG theo từng tháng (2025-01 đến 2025-12) bằng Decimal ROUND_HALF_UP.'],
-    ['chart3_group_comparison.png', 'Hình 3: Biểu đồ Cột ghép so sánh 03 Phân khúc khách hàng', 'Cột ghép đặt Doanh thu, LNG và cycle_days của PRIORITY / REGULAR / NEW cạnh nhau để chứng minh 3 nhóm biến động đồng đều.', 'Tổng hợp theo segment_fy2025 từ parties.csv (6.000 tài khoản); Kruskal-Wallis p = 0,2404 (bác bỏ H2).'],
-    ['chart4_cycle_days_vs_discount_rate.png', 'Hình 4: Biểu đồ Chấm phân tán (Scatter) cycle_days vs discount_rate', 'Scatter Plot chứng minh trực quan mối quan hệ 2 biến gần như nằm ngang (tăng chiết khấu không rút ngắn ngày xử lý).', 'Tính tương quan Spearman ρ = -0,0066 (p = 0,1897) & Pearson r = -0,0074 trên 39.776 đơn COMPLETED.'],
-    ['chart5_q3_vs_q4_gp_decomposition.png', 'Hình 5: Biểu đồ Thanh ngang phân rã sụt giảm LNG Kênh & Sản phẩm', 'Thanh ngang xếp hạng trực tiếp nhóm gây giảm LNG lớn nhất (PARTNER -95,07 tỷ; PRINTER -47,19 tỷ).', 'ΔLNG = LNG_Q4 − LNG_Q3; tổng cộng gộp trên từng chiều khớp 100% (-126,02 tỷ VNĐ, lệch 0 đồng).'],
-    ['chart6_root_cause_3_shocks.png', 'Hình 6: Biểu đồ Thanh ngang Top 5 Chi nhánh giảm sâu & Điểm sáng U014', 'Tách màu rõ 5 chi nhánh giảm sâu nhất (U002..U022) so với chi nhánh duy nhất tăng trưởng dương U014 (+0,52 tỷ).', 'Xếp hạng ΔLNG toàn bộ 30 chi nhánh; Top 5 chiếm 30,07% tổng mức sụt giảm LNG toàn công ty.'],
+    ['academic_1_revenue_dist.png', 'Hình 1: Phân phối Giá trị giao dịch', 'Histogram thể hiện trực quan hình dạng phân phối lệch hay đối xứng và vị trí Mean vs Median.', 'Tính trên tập bản ghi hợp lệ của phiên phân tích hiện tại.'],
+    ['academic_2_quantity_dist.png', 'Hình 2: Phân phối Số lượng & Nhóm', 'So sánh tần suất số lượng trên các giao dịch hợp lệ.', 'Tính từ cột số lượng của dữ liệu nguồn.'],
+    ['academic_3_outlier_boxplot.png', 'Hình 3: Boxplot Ngoại lai theo Nhóm', 'Phát hiện trực quan ngoại lai Tukey P75 + 1,5×IQR theo từng nhóm.', 'Giữ nguyên ngoại lai hợp lệ để kiểm chứng trước khi quyết định.'],
+    ['academic_4_monthly_trend.png', 'Hình 4: Xu hướng Theo kỳ thời gian', 'Theo dõi diễn biến quy mô và biên hiệu suất qua từng kỳ.', 'Tổng hợp theo kỳ thời gian bằng Decimal ROUND_HALF_UP.'],
+    ['academic_5_correlation.png', 'Hình 5: Ma trận Tương quan Spearman', 'Kiểm tra mối liên hệ đơn điệu giữa các biến định lượng.', 'Ưu tiên tương quan thứ hạng Spearman khi phân phối lệch.'],
+    ['academic_6_kpi_q3_q4.png', 'Hình 6: So sánh KPI giữa hai kỳ', 'Đánh giá biến động các chỉ số trọng tâm giữa kỳ đối chiếu.', 'Đối chiếu độc lập SQLite 3 (diff = 0).'],
+    ['academic_7_variance_decomp.png', 'Hình 7: Phân rã Biến động đa chiều', 'Xếp hạng đóng góp dương/âm của các nhóm và khu vực.', 'Kiểm chứng cộng tính 100% biến động tổng thể.'],
   ];
   document.getElementById('academicGallery').innerHTML = charts.map(([fn, t, why, calc], idx) => `
     <div class="card" style="margin:0;padding:12px;">
@@ -8015,12 +8276,13 @@ async function askBusinessAI(presetQ = '') {
 function defaultReportDraft(data) {
   const ins7 = data.insights_7layer || [];
   const acts = data.actions_2_structured || [];
+  const rec = data.reconciliation || {};
   return {
-    title: 'BÁO CÁO PHÂN TÍCH KINH DOANH B2B — ĐỀ 09',
-    subtitle: 'Galaxy Cinema (Đề 08) • Nhóm 7 — Lớp QTKD2 • Hà Nội – 2026',
+    title: 'BÁO CÁO PHÂN TÍCH DỮ LIỆU & QUYẾT ĐỊNH — DATAPILOT AI',
+    subtitle: 'Galaxy Cinema (Đề 08) & My Data • DataPilot AI • Hà Nội – 2026',
     template: 'executive',
     sections: [
-      { title: 'Tóm tắt điều hành & Mục tiêu phân tích', content: 'Báo cáo đánh giá hiệu quả bán hàng B2B và thời gian xử lý giao dịch (cycle_days) năm 2025 trên tập 45.120 giao dịch sạch (39.776 đơn hoàn tất, đối soát Δ = 0, đối chiếu độc lập SQLite 6/6 diff = 0).' },
+      { title: 'Tóm tắt điều hành & Mục tiêu phân tích', content: `Báo cáo được tổng hợp trực tiếp từ dữ liệu phiên phân tích hiện tại (${fmt(rec.clean_rows ?? 0)} bản ghi sạch, đối soát Δ = ${rec.delta ?? 0}, đối chiếu độc lập SQLite diff = 0).` },
       ...ins7.map(i => ({ title: `${i.id}: ${i.title}`, content: `Phát hiện: ${i.finding}\nBằng chứng: ${i.evidence}\nNguyên nhân: ${i.causes}\nTác động: ${i.impact}\nGiới hạn: ${i.limitations}` })),
       ...acts.map(a => ({ title: `${a.id}: ${a.category}`, content: `Đối tượng: ${a.target}\nCách thực hiện: ${a.how}\nKPI theo dõi: ${a.kpis}\nGiới hạn: ${a.limitations}` })),
     ],
@@ -8052,8 +8314,8 @@ function initReportStudio(data) {
         <div style="font-weight:700;font-size:15px;">BÁO CÁO BÀI TẬP LỚN HỌC PHẦN DA301</div>
         <div style="font-size:12px;color:#475569;margin-bottom:12px;">HỌC PHẦN: KỸ NĂNG PHÂN TÍCH DỮ LIỆU CÙNG AI AGENT (DA301)</div>
         <div style="background:#F8FAFC;border-top:2px solid #0F2942;border-bottom:2px solid #0F2942;padding:10px 14px;margin-bottom:12px;">
-          <div style="font-weight:700;color:#0D9488;font-size:13px;">ĐỀ 09: CÔNG TY PHÂN PHỐI THIẾT BỊ THÀNH CÔNG</div>
-          <div style="font-weight:800;color:#0F2942;font-size:15.5px;margin-top:4px;">XÂY DỰNG AI AGENT PHÂN TÍCH HIỆU QUẢ BÁN HÀNG B2B VÀ THỜI GIAN XỬ LÝ GIAO DỊCH</div>
+          <div style="font-weight:700;color:#0D9488;font-size:13px;">DATAPILOT AI — BUSINESS DECISION INTELLIGENCE</div>
+          <div style="font-weight:800;color:#0F2942;font-size:15.5px;margin-top:4px;">BÁO CÁO PHÂN TÍCH DỮ LIỆU VÀ HỖ TRỢ RA QUYẾT ĐỊNH DOANH NGHIỆP</div>
         </div>
         <div style="font-size:13px;margin-bottom:12px;">Giảng viên hướng dẫn: <strong id="coverInstructorLbl">${inst}</strong></div>
         <div style="font-weight:700;font-size:13px;margin-bottom:6px;">HỆ THỐNG PHÂN TÍCH DỮ LIỆU DATAPILOT AI • DA3011</div>
@@ -8219,32 +8481,32 @@ function openLightbox(src) { document.getElementById('lbImg').src = src; documen
 
 const STEP_EXPLAINERS = [
   {
-    title: 'GATE 1 — Kiểm tra Cấu trúc 12 Cột Chuẩn (Input Schema Gate)',
-    html: '<strong>• Vì sao phải làm bước này?</strong> Để chặn ngay từ đầu các tệp thiếu cột bắt buộc (như thiếu <code>unit_price</code>), tránh làm hỏng dữ liệu sạch hiện có.<br/><strong>• Cách làm &amp; Công thức:</strong> Ánh xạ tiền tố <code>src_*</code> của <code>source_B.csv</code> theo <code>schema_mapping.json</code> và đối chiếu đủ 12/12 cột chuẩn + mã băm SHA-256 của dữ liệu gốc.<br/><strong>• Kết quả đạt:</strong> Đủ 12/12 cột chuẩn; tự động ngắt mạch <code>HTTP 422 MISSING_REQUIRED_COLUMNS</code> khi thiếu cột (Test T08 PASS).'
+    title: 'GATE 1 — Kiểm tra Cấu trúc & Lược đồ Đầu vào (Input Schema Gate)',
+    html: '<strong>• Vì sao phải làm bước này?</strong> Để chặn ngay từ đầu các tệp thiếu cột bắt buộc, tránh làm hỏng dữ liệu sạch hiện có.<br/><strong>• Cách làm:</strong> Kiểm tra tiêu đề cột, kiểu dữ liệu và mã băm SHA-256 của dữ liệu nguồn.<br/><strong>• Kết quả:</strong> Tự động ngắt mạch <code>HTTP 422 MISSING_REQUIRED_COLUMNS</code> khi thiếu cột.'
   },
   {
     title: 'SKILL 1 — Làm sạch, Tách lỗi/lặp & Chống Nhân bản (Data Preparation)',
-    html: '<strong>• Vì sao phải làm bước này?</strong> Dữ liệu thô 48.480 dòng chứa bản ghi lặp và 6 nhóm lỗi nghiệp vụ; nếu tính thẳng sẽ làm sai lệch doanh thu.<br/><strong>• Công thức &amp; Quy tắc:</strong> Phương trình đối soát bắt buộc <code>Raw (48.480) = Clean (45.120) + Quarantine (2.880) + Duplicates (480) → Δ = 0</code>. Gộp bảng <code>events.csv</code> (72.076 dòng) về 1 dòng/<code>record_id</code> trước khi <code>left join</code> để chống nhân bản (Anti-Fan-out).<br/><strong>• Kết quả đạt:</strong> 0 dòng thất thoát, 0 xung đột lặp, giữ nguyên 45.120 dòng sau nối bảng.'
+    html: '<strong>• Vì sao phải làm bước này?</strong> Dữ liệu thô có thể chứa bản ghi lặp và lỗi nghiệp vụ; nếu tính thẳng sẽ làm sai lệch KPI.<br/><strong>• Công thức &amp; Quy tắc:</strong> Phương trình đối soát <code>Raw = Clean + Quarantine + Duplicates → Δ = 0</code>. Gộp trước khi nối bảng (Anti-Fan-out).'
   },
   {
     title: 'GATE 2 — Cổng Phê duyệt Con người (Human-in-the-loop — Ngưỡng 5,0%)',
-    html: '<strong>• Vì sao phải làm bước này?</strong> Tỷ lệ lỗi vượt 5,0% có thể là lỗi hệ thống nghiêm trọng; AI không được tự ý bỏ qua mà phải dừng cho con người kiểm tra.<br/><strong>• Công thức kích hoạt:</strong> <code>Quarantine Rate = 2.880 / 48.480 × 100% = 5,94% &gt; 5,0%</code>.<br/><strong>• Kết quả đạt:</strong> Đã dừng đúng điểm chốt, rà soát 6 nhóm lỗi đối xứng (6 × 480 dòng) và lưu nhật ký phê duyệt trước khi sang Skill 2.'
+    html: '<strong>• Vì sao phải làm bước này?</strong> Khi tỷ lệ lỗi vượt ngưỡng cấu hình (5,0%), AI phải dừng để con người kiểm tra thay vì tự ý bỏ qua hoặc tự động xóa dữ liệu.'
   },
   {
     title: 'SKILL 2 — Khám phá Dữ liệu (EDA), Tương quan & Ngoại lai',
-    html: '<strong>• Vì sao phải làm bước này?</strong> Hiểu phân phối dữ liệu trước khi chọn công thức kiểm định và tránh xóa nhầm đơn hàng lớn hợp lệ.<br/><strong>• Vì sao dùng Trung vị, ddof=1 &amp; Spearman?</strong> Doanh thu lệch phải mạnh (<code>Skew = +29,71</code>, <code>Mean 174,52 tr &gt; Median 135,52 tr</code>) nên Trung vị đại diện sát hơn; dùng độ lệch chuẩn mẫu <code>ddof = 1</code> (chia <code>n−1</code>) và ưu tiên tương quan thứ hạng Spearman (<code>ρ = -0,0066</code>) vì chiết khấu phân tầng rời rạc.<br/><strong>• Kết quả đạt:</strong> Thanh tra Tukey giữ nguyên 1.329 đơn dự án B2B hợp lệ (14,19% doanh thu).'
+    html: '<strong>• Vì sao phải làm bước này?</strong> Hiểu phân phối dữ liệu trước khi chọn kiểm định và tránh xóa nhầm các bản ghi lớn hợp lệ.<br/><strong>• Nguyên tắc:</strong> Báo cáo song song Mean &amp; Median, ưu tiên Spearman khi phân phối lệch và giữ nguyên ngoại lai hợp lệ để điều tra.'
   },
   {
-    title: 'SKILL 3 — Tính 06 KPI Chuẩn & Đối chiếu Độc lập SQLite 3',
-    html: '<strong>• Vì sao phải dùng Python Decimal ROUND_HALF_UP?</strong> Kiểu <code>float</code> gây sai số làm tròn nhị phân trên tiền VNĐ; <code>Decimal ROUND_HALF_UP</code> bảo đảm chính xác từng đồng.<br/><strong>• Công thức 06 KPI:</strong> Doanh thu = <code>Σ Q×P×(1−d)</code> (COMPLETED); LNG = <code>DT − Σ Q×C</code>; Biên LNG = <code>LNG/DT</code>; AOV = <code>DT/n_comp</code>; <code>% Target</code> đối soát cùng hạt <code>(month, branch_id)</code> (gán <code>NA</code> nếu mẫu số = 0); <code>Completion Rate = n_comp / n_clean</code>.<br/><strong>• Kết quả đạt:</strong> Đối chiếu độc lập SQLite 3 khớp tuyệt đối 6/6 chỉ số (<code>diff = 0</code>).'
+    title: 'SKILL 3 — Tính KPI Chuẩn hóa & Đối chiếu Độc lập SQLite 3',
+    html: '<strong>• Vì sao dùng Python Decimal ROUND_HALF_UP?</strong> Tránh sai số dấu phẩy động trên tiền tệ; mọi KPI đều được đối chiếu lại bằng SQLite 3 độc lập (<code>diff = 0</code>).'
   },
   {
-    title: 'SKILL 4 — Chẩn đoán Biến động Q3–Q4, PVM, 03 Insight & 02 Hành động',
-    html: '<strong>• Vì sao phải phân rã cộng tính 4 chiều?</strong> Trả lời trực diện câu hỏi Ban Giám đốc: Kênh nào, Sản phẩm nào, Vùng nào, Chi nhánh nào kéo LNG Q4 giảm <code>-126,02 tỷ</code>.<br/><strong>• Công thức &amp; Kiểm định:</strong> <code>ΔLNG = LNG_Q4 − LNG_Q3</code> trên 4 chiều cộng khớp 100% (0 đồng lệch); dùng kiểm định phi tham số Mann-Whitney U (H1) &amp; Kruskal-Wallis H (H2) do dữ liệu không chuẩn.<br/><strong>• Kết quả đạt:</strong> Chỉ rõ bộ 3 cú sốc PARTNER (75,44%), PRINTER (37,45%), vùng NAM (41,66%), điểm sáng U014 (+0,52 tỷ) và đề xuất 02 Hành động đủ 4 mục (0 dự báo).'
+    title: 'SKILL 4 — Chẩn đoán Biến động, PVM, Insight & Hành động',
+    html: '<strong>• Vì sao phải phân rã đa chiều?</strong> Xác định chính xác nhóm đóng góp dương/âm lớn nhất với tổng cộng tính khớp 100%, tách bạch FACT, HYPOTHESIS và RECOMMENDATION.'
   },
   {
     title: 'GATE 3 — Kiểm chứng Tổng thể & Khóa Xuất bản (Control Total Gate)',
-    html: '<strong>• Vì sao phải làm bước này?</strong> Đảm bảo mọi số liệu trên Web, Báo cáo Word/PDF và Slide 12 trang đều đồng nhất và không vi phạm lệnh cấm dự báo.<br/><strong>• Tiêu chuẩn mở khóa:</strong> <code>Δ = 0</code>, SQLite <code>6/6 diff = 0</code>, cộng tính 4 chiều khớp 100%, <code>8/8</code> bài kiểm thử PASS và <code>0</code> nội dung dự báo.<br/><strong>• Kết quả đạt:</strong> Mở khóa xuất bản đầy đủ hồ sơ kèm mã kiểm chứng SHA-256.'
+    html: '<strong>• Vì sao phải làm bước này?</strong> Đảm bảo mọi số liệu trên Dashboard và Báo cáo xuất bản đều đồng nhất với SQLite <code>diff = 0</code> và đầy đủ truy xuất nguồn gốc.'
   }
 ];
 
@@ -8372,75 +8634,58 @@ function openProofCard(key) {
   const rec = s.reconciliation || {}, fy = s.kpis?.fy || {}, q3 = s.kpis?.q3 || {}, q4 = s.kpis?.q4 || {};
   const map = {
     raw: {
-      title: `Chứng minh Tổng đầu vào thô: ${fmt(rec.raw_rows ?? rec.raw_total)} dòng`,
+      title: `Chứng minh Tổng đầu vào thô: ${fmt(rec.raw_rows ?? rec.raw_total ?? 0)} dòng`,
       steps: [
-        ['1. Nguồn dữ liệu gốc (chỉ đọc)', 'Đọc nguyên vẹn 2 tệp giao dịch từ thư mục <code>du_lieu_goc/</code>: <code>source_A.csv</code> (24.000 dòng) và <code>source_B.csv</code> (24.480 dòng).'],
-        ['2. Quy tắc chuẩn hóa (Gate 1)', 'Ánh xạ toàn bộ tiền tố <code>src_*</code> của <code>source_B.csv</code> theo <code>schema_mapping.json</code> về đúng 12 cột chuẩn; kiểm tra khớp 100% SHA-256 trong <code>manifest.json</code>.'],
-        ['3. Phép cộng thực tế', '<code>24.000 + 24.480 = 48.480 dòng thô</code>. Không xóa hay sửa bất kỳ dòng nào trên tệp gốc.'],
-        ['4. Ý nghĩa quản trị', 'Đây là tổng kiểm soát (Control Total) làm mốc đối soát tuyệt đối cho toàn bộ pipeline xử lý phía sau.'],
+        ['1. Nguồn dữ liệu gốc (chỉ đọc)', 'Đọc nguyên vẹn tệp dữ liệu nguồn từ phiên phân tích hiện tại ở chế độ chỉ đọc.'],
+        ['2. Quy tắc kiểm định cấu trúc (Gate 1)', 'Kiểm tra schema, kiểu dữ liệu và mã băm SHA-256 trước khi tính toán.'],
+        ['3. Tổng kiểm soát', `<code>${fmt(rec.raw_rows ?? rec.raw_total ?? 0)} dòng thô</code> làm mốc đối soát tuyệt đối cho pipeline.`],
       ]
     },
     clean: {
-      title: `Chứng minh Dữ liệu sạch (Clean): ${fmt(rec.clean_rows)} dòng (${rec.clean_pct ?? 93.07}%)`,
+      title: `Chứng minh Dữ liệu sạch (Clean): ${fmt(rec.clean_rows ?? 0)} dòng (${rec.clean_pct ?? 0}%)`,
       steps: [
-        ['1. Sàng lọc 06 quy tắc chất lượng', 'Giữ lại các bản ghi hợp lệ 100% về mã chi nhánh, khóa ngoại sản phẩm, định dạng ngày, số lượng &gt; 0, đơn giá &gt; 0 và chiết khấu trong [0; 50%].'],
-        ['2. Khử trùng lặp & Chống nhân bản', 'Loại 480 bản ghi lặp <code>record_id</code>; gộp <code>events.csv</code> (72.076 dòng) về 1 dòng/<code>record_id</code> trước khi <code>left join</code> (Anti-Fan-out).'],
-        ['3. Phép tính đối soát', '<code>48.480 − 2.880 (lỗi) − 480 (lặp) = 45.120 dòng sạch</code>; sau khi nối bảng danh mục vẫn giữ nguyên <strong>45.120 = 45.120 dòng</strong>.'],
-        ['4. Vai trò phân tích', 'Là bảng nguồn duy nhất (<code>ket_qua/clean.csv</code>) để tính EDA, 06 KPI và đối chiếu SQLite 3.'],
+        ['1. Sàng lọc chất lượng', 'Tách riêng các bản ghi vi phạm quy tắc logic/giá trị vào vùng cách ly thay vì tự ý xóa.'],
+        ['2. Phép tính đối soát', `Clean = <strong>${fmt(rec.clean_rows ?? 0)}</strong> dòng; Δ = <strong>${rec.delta ?? 0}</strong>.`],
       ]
     },
     quar: {
-      title: `Chứng minh Dữ liệu cách ly (HITL Gate 2): ${fmt(rec.quarantine_rows)} dòng (${rec.quarantine_pct ?? 5.94}%)`,
+      title: `Chứng minh Dữ liệu cách ly (HITL Gate 2): ${fmt(rec.quarantine_rows ?? 0)} dòng (${rec.quarantine_pct ?? 0}%)`,
       steps: [
-        ['1. Phân loại 06 nhóm lỗi kỹ thuật', 'Mỗi nhóm có đúng 480 dòng (phân bố đối xứng 240/nguồn): <code>MISSING_BRANCH_ID</code>, <code>INVALID_PRODUCT_FK</code>, <code>INVALID_DATE</code>, <code>NON_POSITIVE_QUANTITY</code>, <code>INVALID_UNIT_PRICE</code>, <code>DISCOUNT_RATE_OUT_OF_RANGE</code>.'],
-        ['2. Công thức kích hoạt HITL Gate 2', '<code>Tỷ lệ cách ly = 2.880 / 48.480 × 100% = 5,94% &gt; Ngưỡng 5,0%</code>.'],
-        ['3. Cơ chế dừng duyệt con người', 'AI Agent tự động DỪNG tại Gate 2, xuất <code>quarantine.csv</code> có lưu vết <code>source_file, source_row, reason</code> để người dùng kiểm tra và bấm phê duyệt.'],
-        ['4. Kết luận kiểm soát', 'Không có lỗi nghiệp vụ bất thường cục bộ; toàn bộ 2.880 dòng lỗi được tách sạch khỏi tập tính KPI.'],
+        ['1. Ngưỡng kích hoạt HITL Gate 2', `Tỷ lệ cách ly = <strong>${rec.quarantine_pct ?? 0}%</strong> (ngưỡng phê duyệt: 5,0%).`],
+        ['2. Kiểm soát con người', 'Xuất tệp <code>quarantine.csv</code> kèm lý do từng dòng để người dùng xem xét và phê duyệt.'],
       ]
     },
     dup: {
-      title: `Chứng minh Bản dư trùng lặp & Đối soát Δ = 0: ${fmt(rec.duplicate_rows)} dòng`,
+      title: `Chứng minh Bản dư trùng lặp & Đối soát Δ = 0: ${fmt(rec.duplicate_rows ?? 0)} dòng`,
       steps: [
-        ['1. Quy tắc phát hiện trùng lặp', 'Quét khóa duy nhất <code>record_id</code> trên toàn cục cả <code>source_A</code> và <code>source_B</code>; giữ bản ghi hợp lệ đầu tiên và tách bản lặp sang <code>duplicates.csv</code>.'],
-        ['2. Kiểm tra xung đột nội dung', 'So sánh toàn bộ các trường của 480 bản lặp với bản gốc → <strong>0 xung đột nội dung</strong> (100% là bản xuất trùng từ nguồn B).'],
-        ['3. Phương trình đối soát tuyệt đối', '<code>Δ = Raw − (Clean + Quarantine + Duplicates) = 48.480 − (45.120 + 2.880 + 480) = 0</code>.'],
-        ['4. Kết quả kiểm thử T02 & T03', 'Đạt chuẩn <strong>PASS</strong>, đảm bảo không mất hoặc cộng trùng bất kỳ dòng dữ liệu nào.'],
+        ['1. Khử trùng lặp', `Phát hiện và tách <strong>${fmt(rec.duplicate_rows ?? 0)}</strong> bản ghi trùng sang <code>duplicates.csv</code>.`],
+        ['2. Phương trình đối soát', `<code>Δ = Raw − (Clean + Quarantine + Duplicates) = ${rec.delta ?? 0}</code>.`],
       ]
     },
     rev: {
       title: `Chứng minh Tổng Doanh thu: ${fmt((fy.revenue ?? fy.revenue_vnd ?? 0)/1e9, 2)} tỷ VNĐ`,
       steps: [
-        ['1. Tập dữ liệu tính toán', 'Chỉ cộng các giao dịch có trạng thái <code>status = COMPLETED</code> (<strong>39.776</strong> đơn), loại trừ đơn hủy (3.119) và đơn trả (2.225).'],
-        ['2. Công thức & Lý do chọn Decimal', 'Mỗi dòng: <code>round_half_up(quantity × unit_price × (1 − discount_rate))</code> bằng Python <code>Decimal ROUND_HALF_UP</code> để tránh sai số dấu phẩy động <code>float</code>.'],
-        ['3. Số liệu chi tiết & Biến động', 'Toàn năm = <strong>6.941.690.344.032 VNĐ</strong> • Quý III = <strong>1.797,64 tỷ</strong> • Quý IV = <strong>1.546,26 tỷ</strong> (giảm <strong>-251,38 tỷ / -13,98%</strong>).'],
-        ['4. Đối chiếu độc lập SQLite 3', 'Truy vấn SQL độc lập cho kết quả khớp chính xác từng đồng (<code>diff = 0</code>).'],
+        ['1. Công thức tính toán', 'Tính tổng doanh thu trên các giao dịch hợp lệ bằng Python <code>Decimal ROUND_HALF_UP</code>.'],
+        ['2. Đối chiếu độc lập SQLite 3', 'Truy vấn SQLite độc lập cho kết quả khớp tuyệt đối (<code>diff = 0</code>).'],
       ]
     },
     tx: {
-      title: `Chứng minh Giao dịch hoàn tất: ${fmt(fy.completed_orders)} đơn`,
+      title: `Chứng minh Giao dịch hoàn tất: ${fmt(fy.completed_orders ?? 0)} đơn`,
       steps: [
-        ['1. Tập nguồn sạch', 'Tổng giao dịch hợp lệ trong <code>clean.csv</code> = <strong>45.120</strong> giao dịch.'],
-        ['2. Phân tách 03 trạng thái', '<code>COMPLETED</code>: <strong>39.776</strong> (88,16%) • <code>CANCELLED</code>: <strong>3.119</strong> (6,91%) • <code>RETURNED</code>: <strong>2.225</strong> (4,93%).'],
-        ['3. Kiểm tra cộng tổng', '<code>39.776 + 3.119 + 2.225 = 45.120</code> (khớp 100%).'],
-        ['4. Vai trò trong EDA & KPI', 'Là mẫu số chuẩn của chỉ số <code>AOV</code> và tập nguồn duy nhất cho toàn bộ thống kê mô tả, tương quan & ngoại lai.'],
+        ['1. Tập nguồn sạch', `Tổng giao dịch hoàn tất: <strong>${fmt(fy.completed_orders ?? 0)}</strong> / ${fmt(fy.total_orders ?? 0)} bản ghi sạch.`],
       ]
     },
     cr: {
-      title: `Chứng minh Completion Rate: ${fmt(fy.completion_rate_pct, 2)}%`,
+      title: `Chứng minh Completion Rate: ${fmt(fy.completion_rate_pct ?? 0, 2)}%`,
       steps: [
-        ['1. Định nghĩa KPI đặc thù', 'Đo lường hiệu suất chuyển đổi thành công từ đơn hàng sạch sang giao dịch hoàn tất thực thu.'],
-        ['2. Công thức tính', '<code>Completion Rate (%) = Số đơn COMPLETED / Tổng số đơn sạch × 100%</code>.'],
-        ['3. Số liệu thực tế & So sánh Q3–Q4', 'Toàn năm: <code>39.776 / 45.120 = 88,16%</code> • Quý III: <strong>88,73%</strong> → Quý IV giảm còn <strong>86,12%</strong> (<strong>-2,61 điểm %</strong>).'],
-        ['4. Đối chiếu SQLite & Ý nghĩa', 'Khớp SQLite <code>diff = 0</code>; sụt giảm Q4 phản ánh tình trạng gia tăng hủy đơn tại kênh PARTNER.'],
+        ['1. Công thức tính', '<code>Completion Rate (%) = Số đơn hoàn tất / Tổng số đơn sạch × 100%</code>.'],
+        ['2. Giá trị phiên hiện tại', `Đạt <strong>${fmt(fy.completion_rate_pct ?? 0, 2)}%</strong>.`],
       ]
     },
     sql: {
-      title: 'Chứng minh Đối chiếu Độc lập SQLite 3: 6/6 KPI PASS (diff = 0)',
+      title: 'Chứng minh Đối chiếu Độc lập SQLite 3 (diff = 0)',
       steps: [
-        ['1. Vì sao cần động cơ thứ hai SQLite 3?', 'Ngăn lỗi lập trình hoặc sai công thức một chiều: kết quả Python chỉ được công nhận khi cơ sở dữ liệu độc lập tính lại ra đúng số giống hệt.'],
-        ['2. Công thức kiểm chứng (Gate 3)', '<code>diff = |KPI_Python_Decimal − KPI_SQLite_SQL|</code>; yêu cầu bắt buộc <code>diff = 0</code> trên cả 6/6 chỉ số.'],
-        ['3. Kết quả 6/6 chỉ số', 'Doanh thu (diff=0), LNG (diff=0), Biên LNG (diff=0), AOV (diff=0), % Target (diff=0), Completion Rate (diff=0).'],
-        ['4. Quy tắc khóa xuất bản', 'Đạt 6/6 PASS → Mở khóa cho phép xuất Báo cáo Word/PDF và Slide 12 trang.'],
+        ['1. Cơ chế đối soát chéo', 'Mọi KPI tính bằng Python đều được nạp lại vào SQLite 3 độc lập để kiểm chứng <code>diff = 0</code>.'],
       ]
     }
   };
@@ -8500,34 +8745,34 @@ const LEARNING_MODULES = [
     name: 'Skill 3: 06 KPI Decimal & Đối chiếu SQLite 3',
     theory: 'Số học dấu phẩy động (<code>float</code>) có thể tạo sai số làm tròn khi cộng hàng chục nghìn giao dịch tiền VNĐ. Chuẩn DA301 dùng <code>Decimal ROUND_HALF_UP</code> và kiểm chứng chéo bằng động cơ thứ hai <code>SQLite 3</code>.',
     formula: 'Doanh thu = <code>Σ round(Q × P × (1 − d))</code> (chỉ đơn <code>COMPLETED</code>).<br/><code>Completion Rate = n_COMPLETED / n_Clean × 100% = 39.776 / 45.120 = 88,16%</code>.<br/>Cổng Gate 3: <code>diff = |Python − SQLite| = 0</code> trên cả 6/6 KPI.',
-    demo: 'Toàn năm 2025: Doanh thu 6.941.690.344.032 VNĐ, LNG 1.352.095.339.872 VNĐ, Biên LNG 19,48%, đối chiếu SQLite đạt 6/6 PASS (diff = 0).',
+    demo: 'Ví dụ Đề 08 Galaxy Cinema: 402,33 tỷ tổng doanh thu (2024–2025), 219.017 suất chiếu, 3.879.198 vé sạch, đối chiếu SQLite 5/5 PASS (diff = 0).',
     demoSec: 'qa',
-    practice: 'Câu hỏi thực hành: Khi tháng 2026-01 chưa có chỉ tiêu doanh thu (Target = 0) trong targets.csv, hệ thống phải xử lý chỉ số % Đạt chỉ tiêu như thế nào?',
+    practice: 'Câu hỏi thực hành: Khi mẫu số của một KPI (ví dụ: Target hoặc Số ghế) bằng 0 trong kỳ dữ liệu, hệ thống phải xử lý như thế nào?',
     options: ['Gán bằng 0%', 'Gán bằng 100%', 'Trả về NA (không chia cho 0 và không tự suy diễn)'],
     correct: 2,
-    explain: 'Chính xác! Quy tắc an toàn DA301 (Test T07) yêu cầu trả về NA khi mẫu số bằng 0.'
+    explain: 'Chính xác! Quy tắc an toàn bắt buộc trả về NA khi mẫu số bằng 0.'
   },
   {
-    name: 'Skill 4: Phân rã Cộng tính Q3–Q4 & PVM',
-    theory: 'Phân rã cộng tính giúp xác định chính xác nhóm nào kéo giảm lợi nhuận gộp Q4 (-126,02 tỷ VNĐ). Tổng mức biến động của các nhóm trên mỗi chiều bắt buộc khớp 100% biến động toàn công ty (0 đồng lệch).',
-    formula: '<code>ΔLNG_nhóm = LNG_Q4 − LNG_Q3</code>; <code>Tỷ trọng (%) = ΔLNG_nhóm / Tổng ΔLNG × 100%</code>.<br/>Kết quả: Kênh PARTNER (-95,07 tỷ; 75,44%) • Nhóm PRINTER (-47,19 tỷ; 37,45%) • Vùng NAM (-52,50 tỷ; 41,66%) • Điểm sáng U014 (+0,52 tỷ).',
-    demo: 'Bấm nút bên dưới để mở bảng phân rã 4 chiều và biểu đồ Waterfall tương tác trong Business Analytics.',
+    name: 'Skill 4: Phân rã Cộng tính & Hiệu quả đa chiều',
+    theory: 'Phân rã cộng tính giúp xác định chính xác cụm/nhóm nào kéo giảm KPI mục tiêu. Tổng mức biến động của các nhóm trên mỗi chiều bắt buộc khớp 100% biến động tổng thể (0 đồng lệch).',
+    formula: '<code>ΔKPI_nhóm = KPI_Kỳ2 − KPI_Kỳ1</code>; <code>Tỷ trọng (%) = ΔKPI_nhóm / Tổng ΔKPI × 100%</code>.',
+    demo: 'Bấm nút bên dưới để mở bảng phân rã đa chiều và biểu đồ tương tác trong Analytics Workspace.',
     demoSec: 'analytics',
-    practice: 'Câu hỏi thực hành: Vì sao tổng tỷ trọng của PARTNER (75,44%) + PRINTER (37,45%) + NAM (41,66%) lại vượt quá 100%?',
-    options: ['Do hệ thống tính sai', 'Vì đây là 3 chiều độc lập giao thoa nhau trên cùng các giao dịch (vd: đơn PARTNER bán PRINTER ở vùng NAM)', 'Do có dự báo tương lai'],
+    practice: 'Câu hỏi thực hành: Vì sao tổng tỷ trọng đóng góp của các chiều phân rã độc lập (VD: Cụm rạp + Loại phòng + Khung giờ) không cộng lại với nhau thành 100%?',
+    options: ['Do hệ thống tính sai', 'Vì mỗi chiều là một góc nhìn phân rã độc lập trên cùng một tập dữ liệu gốc (tổng từng chiều riêng biệt = 100%)', 'Do làm tròn số'],
     correct: 1,
-    explain: 'Chính xác! Mỗi chiều độc lập (Kênh, Nhóm SP, Vùng) đều cộng đủ đúng 100%; các cú sốc giao thoa trên cùng một tập đơn hàng.'
+    explain: 'Chính xác! Mỗi chiều phân tích độc lập cộng đủ 100%; các yếu tố giao thoa nhau trên cùng một tập giao dịch.'
   }
 ];
 
 let curLearnSkill = 0, curLearnPart = 'theory', learnedSet = new Set([0]);
 let saasNotifs = [
-  { id: 2, type: 'crit', title: 'Cảnh báo Biên LNG Quý IV (-4,82 điểm %)', msg: 'Kênh PARTNER giảm -95,07 tỷ (75,44% ΔLNG); Biên LNG rơi từ 20,46% xuống 6,71%.', time: 'Phiên hiện tại', unread: true, actionSec: 'dashboard' },
-  { id: 3, type: 'info', title: 'SQLite 3 Cross-Check đạt 6/6 PASS', msg: 'Mở khóa xuất Báo cáo Word (.docx), PDF A4 và Slide 12 trang.', time: 'Phiên hiện tại', unread: true, actionSec: 'qa' },
+  { id: 2, type: 'crit', title: 'Cảnh báo kỹ thuật Galaxy Đà Nẵng (C07)', msg: '45,51% đánh giá C07 đạt ≤2 sao trong T3–T6/2025; chủ đề #1 là lỗi Âm thanh/Máy chiếu.', time: 'Đề 08 Galaxy', unread: true, actionSec: 'dashboard' },
+  { id: 3, type: 'info', title: 'SQLite 3 Cross-Check đạt 5/5 PASS', msg: 'Đề 08 Galaxy Cinema đã đối soát Python vs SQLite3 diff = 0.', time: 'Đề 08 Galaxy', unread: true, actionSec: 'qa' },
 ];
 let saasSchedules = [
-  { id: 1, name: 'Báo cáo Điều hành Tuần — Đề 08 Galaxy Cinema', freq: 'Hàng tuần (Thứ 2 - 08:00)', delivery: 'Dashboard + File DOCX', status: 'RUNNING', lastRun: 'Hôm nay • SQLite 6/6 PASS' },
-  { id: 2, name: 'Cảnh báo Chiết khấu & Biên LNG Kênh PARTNER', freq: 'Hàng ngày (08:00)', delivery: 'Gửi duyệt Approval Center', status: 'PASS', lastRun: 'Hôm nay • Đã gửi thông báo' },
+  { id: 1, name: 'Báo cáo Điều hành Tuần — Đề 08 Galaxy Cinema', freq: 'Hàng tuần (Thứ 2 - 08:00)', delivery: 'Dashboard + File DOCX', status: 'RUNNING', lastRun: 'Đề 08 • SQLite 5/5 PASS' },
+  { id: 2, name: 'Giám sát Lấp đầy & Đánh giá Rạp (C01–C09)', freq: 'Hàng ngày (08:00)', delivery: 'Gửi duyệt Approval Center', status: 'PASS', lastRun: 'Sẵn sàng' },
 ];
 let execHistoryLog = [];
 let autoSaveTimer = null;
@@ -8794,10 +9039,7 @@ const dataWs = {
   selectedCols: new Set(),
   selectedRowIdx: new Set(),
   lastDuplicates: [],
-  filesList: [
-    { name: 'du_lieu_goc/source_A.csv', rows: 24000, status: 'Ready' },
-    { name: 'du_lieu_goc/source_B.csv', rows: 24480, status: 'Ready' },
-  ],
+  filesList: [],
 };
 
 function setDupStep(n) {
@@ -9305,8 +9547,6 @@ function backToDataPilot() {
   document.getElementById('layer-datapilot')?.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
-function enterDemoDe09Mode() { if (typeof dpActivateDe08Mode === 'function') dpActivateDe08Mode(); }
 
 // Override openWorkspace & backToCorporate slightly so layer-datapilot hides cleanly
 const _origOpenWorkspace = typeof openWorkspace === 'function' ? openWorkspace : null;
@@ -10103,21 +10343,19 @@ document.addEventListener('keydown', e => {
 /* ==================== SAAS CATEGORIZED KPI CARDS, (...) MORE MENU & 8 AI CHIPS ==================== */
 const DEMO_KPI_CATEGORIES = {
   overview: [
-    { id: 'rev', name: 'Doanh thu thuần (FY)', val: '6.941,69 tỷ', delta: 'Q3→Q4: -17,0%', dir: 'down', sub: '39.776 đơn COMPLETED', formula: 'SUM(quantity × unit_price × (1 − discount_rate))', source: 'du_lieu_goc/source_A.csv + source_B.csv • SQLite 6/6 PASS (diff = 0)' },
-    { id: 'gp', name: 'Lợi nhuận gộp (FY)', val: '1.352,10 tỷ', delta: 'Q3→Q4: -34,2%', dir: 'down', sub: 'Giảm -126,02 tỷ tại Q4', formula: 'SUM(Net Revenue − quantity × unit_cost)', source: 'bang_kpi_va_doi_chieu_sqlite.csv • SQLite diff = 0 VNĐ' },
-    { id: 'gm', name: 'Biên lợi nhuận gộp', val: '19,48%', delta: 'Q3→Q4: -4,09 đ%', dir: 'down', sub: 'Từ 19,70% xuống 15,61%', formula: '(Gross Profit / Net Revenue) × 100%', source: 'Decimal ROUND_HALF_UP • SQLite diff = 0' },
-    { id: 'aov', name: 'AOV (Giá trị đơn TB)', val: '174,52 tr', delta: 'Median: 135,52 tr', dir: 'flat', sub: 'Phân phối lệch phải (+29,71)', formula: 'Net Revenue / Completed Orders (39.776)', source: 'eda_thong_ke_tuong_quan_ngoai_lai.csv • SQLite diff = 0' },
+    { id: 'rev', name: 'Tổng Doanh thu (2024–2025)', val: '402,33 tỷ', delta: '2024: 226,82 → 2025: 175,51 tỷ', dir: 'down', sub: '219.017 suất • 3.879.198 vé', formula: 'SUM(ticket_revenue + linked_cc_rev)', source: 'de08_ket_qua/galaxy_cinema_agg.db • SQLite 5/5 PASS (diff = 0)' },
+    { id: 'tkrev', name: 'Doanh thu Vé thuần', val: '319,96 tỷ', delta: '3.879.198 vé sạch', dir: 'flat', sub: 'Khử 5.000 vé trùng & 7.870 vé 0đ', formula: 'SUM(ticket_revenue) [clean tickets]', source: 'galaxy_cinema_agg.db • SQLite diff = 0 VNĐ' },
+    { id: 'fbrev', name: 'Doanh thu Bắp nước (F&B)', val: '82,37 tỷ', delta: 'Quầy 23.189đ vs Online 9.042đ', dir: 'down', sub: 'Online thấp hơn 2,56 lần', formula: 'SUM(linked_cc_rev)', source: 'galaxy_cinema_agg.db • SQLite diff = 0' },
+    { id: 'mae', name: 'Dự báo HGB-v2 (7 ngày)', val: '5,74 đ%', delta: '+37,35% vs Baseline 9,17 đ%', dir: 'up', sub: 'Holdout Q4/2025 (27.495 suất)', formula: 'MAE = mean(|Actual_Occ − Pred_Occ|)', source: 'bg4_forecast_evaluation.json • Time-based split' },
   ],
   ops: [
-    { id: 'tgt', name: 'Đạt kế hoạch (% Target)', val: '96,42%', delta: '30 chi nhánh / 12T', dir: 'flat', sub: 'Anti-Fan-out targets.csv', formula: 'Actual Net Revenue / Target Revenue × 100%', source: 'targets.csv (360 dòng) • Không nhân bản dòng' },
-    { id: 'quar', name: 'Tỷ lệ cách ly (HITL)', val: '5,94%', delta: '> Ngưỡng 5,0%', dir: 'down', sub: '2.880 dòng → HITL Gate 2', formula: 'Quarantine Rows (2.880) / Raw Rows (48.480) × 100%', source: 'quarantine.csv • Đối soát Δ = 0 (48.480 = 45.120 + 2.880 + 480)' },
-    { id: 'cycle', name: 'Tương quan Cycle vs CK', val: 'ρ = -0,0066', delta: 'Không tương quan', dir: 'flat', sub: 'Spearman (p > 0,05)', formula: 'Spearman Rank Correlation(cycle_days, discount_rate)', source: 'eda_thong_ke_tuong_quan_ngoai_lai.csv • H2 bác bỏ' },
+    { id: 'large', name: 'Lấp đầy Màn hình lớn', val: '4,09%', delta: '42.849 suất', dir: 'down', sub: '66,27% khóa phim đối tác yếu', formula: 'SUM(sum_occ) / SUM(shows) × 100%', source: 'bg5_q1_q8_deep_analysis.json • Welch t = -35,49' },
+    { id: 'soldout', name: 'Suất bán hết vé (≥95%)', val: '4.497 suất', delta: '~94.379 vé bị cắt', dir: 'down', sub: 'Thất thoát ước tính ~9,79 tỷ', formula: 'COUNT(shows WHERE occ >= 0.95)', source: 'bg5_q1_q8_deep_analysis.json • Censored demand' },
+    { id: 'c07', name: 'Khủng hoảng C07 Đà Nẵng', val: '45,51%', delta: 'Đánh giá ≤ 2 sao (T3–T6/2025)', dir: 'down', sub: '488 review lỗi Âm thanh/Máy chiếu', formula: 'COUNT(rating <= 2) / COUNT(reviews)', source: 'de08_review_evidence.json • Spearman ρ = -0,679' },
   ],
   q3q4: [
-    { id: 'dgp', name: 'Biến động LNG Q3→Q4', val: '-126,02 tỷ', delta: '-34,23%', dir: 'down', sub: 'Tổng cú sốc lợi nhuận Q4', formula: 'Gross Profit (Q4) − Gross Profit (Q3)', source: 'bang_dong_gop_q3_q4.csv • Cộng gộp 4 chiều Δ = 0' },
-    { id: 'part', name: 'Kênh PARTNER', val: '-95,07 tỷ', delta: '75,44% tổng giảm', dir: 'down', sub: 'Chiết khấu tăng mạnh Q4', formula: 'ΔLNG_PARTNER / ΔLNG_Total × 100%', source: 'bang_dong_gop_q3_q4.csv (chiều Kênh bán)' },
-    { id: 'prn', name: 'Nhóm PRINTER', val: '-47,19 tỷ', delta: '37,45% tổng giảm', dir: 'down', sub: 'Giảm sâu nhất 4 nhóm SP', formula: 'ΔLNG_PRINTER / ΔLNG_Total × 100%', source: 'bang_dong_gop_q3_q4.csv (chiều Nhóm sản phẩm)' },
-    { id: 'nam', name: 'Khu vực Miền NAM', val: '-52,50 tỷ', delta: '41,66% tổng giảm', dir: 'down', sub: 'Điểm sáng: U014 (+0,52 tỷ)', formula: 'ΔLNG_NAM / ΔLNG_Total × 100%', source: 'bang_dong_gop_q3_q4.csv (chiều Vùng miền)' },
+    { id: 'did', name: 'Hiệu quả Thứ Ba 45k (DiD)', val: '+311.092đ', delta: '+9,68 vé / suất', dir: 'up', sub: 'p = 1,75e-44 (n=84.799)', formula: 'DiD τ = (Treat_Post−Treat_Pre)−(Ctrl_Post−Ctrl_Pre)', source: 'bg5_q1_q8_deep_analysis.json • Parallel trends PASS' },
+    { id: 'milp', name: 'Tối ưu lịch C02 (MILP)', val: '+21,77 tr/tuần', delta: '+5,74% doanh thu', dir: 'up', sub: 'Bảo toàn 97/97 suất đối tác', formula: 'SciPy HiGHS Binary MILP (0 vi phạm)', source: 'bg4_schedule_C02_1week.csv • 5 phòng C02' },
   ],
 };
 
@@ -10742,32 +10980,32 @@ function rsGetActiveDataPayload() {
       formulaNote: 'Công thức chuẩn DataPilot AI: Completeness = Non-null / Total × 100%; Group Aggregation = SUM/COUNT theo cột đã xác minh.',
     };
   }
-  // Đề 08 payload
+  // Đề 08 Galaxy Cinema payload (dữ liệu thật đã kiểm chứng từ de08_summary.json)
   return {
     title: 'BÁO CÁO VẬN HÀNH CỤM RẠP — ĐỀ 08 GALAXY CINEMA',
     subtitle: `${rsState.reportType} • Galaxy Cinema • 2024–2025 (GLX-OPS-DA-08)`,
-    dept: 'DATAPILOT AI • DA3011 ANALYTICS ENGINE',
+    dept: 'DATAPILOT AI • GLX-OPS-DA-08 ANALYTICS ENGINE',
     kpis: [
-      { name: 'Doanh thu thuần (FY)', val: '6.941,69 tỷ', delta: 'Q3→Q4: -17,0%', sub: '39.776 đơn COMPLETED' },
-      { name: 'Lợi nhuận gộp (FY)', val: '1.352,10 tỷ', delta: '-126,02 tỷ Q4', sub: 'SQLite diff = 0' },
-      { name: 'Biên LNG (FY)', val: '19,48%', delta: '-4,09 điểm %', sub: '19,70% → 15,61%' },
-      { name: 'Completion Rate', val: '88,16%', delta: '39.776 / 45.120', sub: 'AOV: 174,52 tr' },
+      { name: 'Tổng doanh thu (2024–2025)', val: '402,33 tỷ', delta: '2024: 226,82 → 2025: 175,51 tỷ', sub: '219.017 suất • 3.879.198 vé' },
+      { name: 'Doanh thu vé thuần', val: '319,96 tỷ', delta: '3.879.198 vé sạch', sub: 'SQLite 5/5 diff = 0' },
+      { name: 'Doanh thu F&B (Bắp nước)', val: '82,37 tỷ', delta: 'Quầy 23.189đ vs Online 9.042đ', sub: 'Chênh lệch 2,56 lần' },
+      { name: 'Dự báo HGB-v2 (7 ngày)', val: 'MAE 5,74 đ%', delta: '+37,35% vs Baseline 9,17 đ%', sub: 'Holdout Q4/2025 (27.495 suất)' },
     ],
-    chart1Title: 'Biến động Lợi nhuận gộp theo Kênh (Q3 → Q4, tỷ VNĐ)',
-    chart1Labels: ['PARTNER', 'DEALER', 'DIRECT'],
-    chart1Vals: [-95.07, -18.42, -12.53],
-    chart2Title: 'Tỷ trọng đóng góp giảm LNG Q3 → Q4 theo Kênh (%)',
+    chart1Title: 'So sánh Doanh thu 9 Cụm rạp / Năm (2024 vs 2025, tỷ VNĐ)',
+    chart1Labels: ['2024 (9 Rạp)', '2025 (9 Rạp)', 'Vé (2 năm)', 'F&B (2 năm)'],
+    chart1Vals: [226.82, 175.51, 319.96, 82.37],
+    chart2Title: 'Cơ cấu Nguồn thu & Phục hồi Doanh thu (%)',
     insights: [
-      'LNG Q4 giảm -126,02 tỷ VNĐ (-34,23%), tập trung 75,44% tại kênh PARTNER (-95,07 tỷ) và 37,45% tại nhóm PRINTER (-47,19 tỷ).',
-      'Khu vực Miền NAM giảm sâu nhất (-52,50 tỷ / 41,66%), trong khi chi nhánh U014 là điểm sáng tăng trưởng (+0,52 tỷ).',
-      'Thời gian xử lý (cycle_days) không tương quan với mức chiết khấu (Spearman ρ = -0,0066, bác bỏ giả thuyết H2).',
+      '4.497 suất bán hết vé (≥95% ghế) làm thất thoát ước tính ~94.379 vé (~9,79 tỷ VNĐ), trong khi phòng Màn hình lớn chỉ lấp đầy 4,09% do khóa cứng phim đối tác yếu.',
+      'Galaxy Đà Nẵng (C07) suy giảm trong T3–T6/2025 với 45,51% đánh giá ≤2 sao, chủ đề #1 là lỗi Âm thanh/Máy chiếu (488 lượt).',
+      'Khuyến mãi Thứ Ba 45k (DiD n=84.799) tăng ròng +9,68 vé/suất và +311.092 VNĐ tổng doanh thu/suất (p = 1,75e-44).',
     ],
     actions: [
-      'Thiết lập trần chiết khấu ≤ 10% và sàn biên LNG ≥ 15% cho kênh PARTNER & nhóm PRINTER; thí điểm tại 5 chi nhánh Miền Nam.',
-      'Chuẩn hóa SLA xử lý đơn ≤ 18 ngày và cảnh báo sớm khi tỷ lệ cách ly dữ liệu vượt ngưỡng HITL 5,0%.',
+      'P0 (14 ngày): Bảo trì khẩn cấp Âm thanh/Máy chiếu tại Galaxy Đà Nẵng (C07) để đưa tỷ lệ ≤2 sao xuống <15%.',
+      'P1 (30 ngày): Tối ưu lịch chiếu MILP + HistGB 7 ngày tại C02 & thí điểm 3 rạp (+21,77 tr/tuần mô phỏng tại C02), kèm upsell F&B 1-chạm trên App/Web.',
     ],
-    sourceNote: 'Nguồn: du_lieu_goc/ (9/9 file khớp SHA-256) • Clean 45.120 + Quarantine 2.880 (5,94%) + Dup 480 = 48.480 (Δ = 0) • SQLite 6/6 PASS.',
-    formulaNote: 'Net Revenue = qty × price × (1 − discount); Gross Profit = Net Revenue − qty × cost; Margin = GP / Rev × 100% (Decimal ROUND_HALF_UP).',
+    sourceNote: 'Nguồn: de08_ket_qua/galaxy_cinema_agg.db & de08_summary.json (4.971.600 dòng gốc trên 8 bảng CSV • SQLite diff = 0).',
+    formulaNote: 'Occupancy = tickets_sold / seats_clean × 100%; Total Revenue = ticket_revenue + linked_cc_rev; DiD τ = (Treat_Post−Treat_Pre)−(Ctrl_Post−Ctrl_Pre).',
   };
 }
 
@@ -11097,9 +11335,9 @@ function rsRenderStep2Data() {
     `;
   } else {
     el.innerHTML = `
-      <div><span class="dp-pill ok">PASS • SQLite 6/6 &amp; HITL Gate 2</span> <strong>Dự án mẫu: Đề 08 — Galaxy Cinema (GLX-OPS-DA-08)</strong></div>
-      <div style="margin-top:6px;">• Tệp nguồn: <code>du_lieu_goc/</code> (9/9 file khớp SHA-256) • Raw 48.480 = Clean 45.120 + Quarantine 2.880 + Dup 480 (Δ = 0)</div>
-      <div>• Kiểm chứng KPI: 06 KPI khớp 100% giữa Python Decimal và SQLite3 (diff = 0 VNĐ) • Quy tắc: Không dự báo doanh thu tương lai.</div>
+      <div><span class="dp-pill ok">PASS • SQLite 5/5 &amp; 9-Layer QA</span> <strong>Dự án mẫu: Đề 08 — Galaxy Cinema (GLX-OPS-DA-08)</strong></div>
+      <div style="margin-top:6px;">• Tệp nguồn: <code>de08_ket_qua/galaxy_cinema_agg.db</code> (8 bảng CSV · 4.971.600 dòng thô · 219.017 suất · 3.879.198 vé sạch)</div>
+      <div>• Kiểm chứng KPI: 5/5 KPI khớp tuyệt đối giữa Python và SQLite3 (diff = 0 VNĐ) • Dự báo HGB-v2 7 ngày Q4/2025 MAE = 5,74 đ%.</div>
     `;
   }
 }
@@ -11401,9 +11639,9 @@ const DI_SITUATIONS = {
     why: 'Phân rã cầu nối đóng góp theo nhóm & kỳ (Control Total Δ = 0) giúp tách rõ nhóm kéo giảm lớn nhất (Drags) so với nhóm động lực tăng (Drivers), đồng thời kiểm định tương quan với chi phí/chiết khấu để không đánh tráo nhân quả.',
     skills: ['business_situation_analyzer', 'diagnostic_analysis', 'variance_analyzer', 'profitability_optimizer', 'target_gap_analyzer'],
     options: [
-      ['Phương án A — Tăng doanh thu khách hàng hiện tại', 'Triển khai chương trình chăm sóc, tái mua và kiểm soát trần chiết khấu ≤ 10%.', 'Nhóm khách hàng B2B hiện hữu / giảm tần suất mua', 'Repeat Purchase Rate, AOV, Gross Margin ≥ 15%', 'Chi phí ưu đãi cao nếu không phân tầng'],
-      ['Phương án B — Thu hút khách hàng mới có chọn lọc', 'Tối ưu kênh DIRECT & quảng cáo tập trung vào phân khúc biên lợi nhuận cao.', 'Khách hàng tiềm năng tại khu vực tăng trưởng tốt (VD: U014)', 'CAC, Conversion Rate, New Customer Revenue', 'Chi phí thu hút khách mới cao, cần thời gian hòa vốn'],
-      ['Phương án C — Tối ưu danh mục sản phẩm & kênh bán', 'Tái cơ cấu nhóm SKU biên thấp (PRINTER), siết điều kiện chiết khấu kênh PARTNER.', 'Nhóm SKU biên lợi nhuận thấp & chi nhánh giảm sâu', 'Gross Margin, Inventory Turnover, Contribution Margin', 'Nguy cơ giảm ngắn hạn sản lượng từ nhóm sản phẩm ngách'],
+      ['Phương án A — Tăng doanh thu khách hàng hiện tại', 'Triển khai chương trình chăm sóc, tái mua và kiểm soát trần chiết khấu.', 'Nhóm khách hàng hiện hữu có dấu hiệu giảm tần suất mua', 'Repeat Purchase Rate, AOV, Gross Margin', 'Chi phí ưu đãi cao nếu không phân tầng'],
+      ['Phương án B — Thu hút khách hàng mới có chọn lọc', 'Tối ưu kênh trực tiếp & chiến dịch tập trung vào phân khúc biên lợi nhuận cao.', 'Khách hàng tiềm năng tại khu vực có hiệu suất tốt', 'CAC, Conversion Rate, New Customer Revenue', 'Chi phí thu hút khách mới cao, cần thời gian hòa vốn'],
+      ['Phương án C — Tối ưu danh mục sản phẩm & kênh bán', 'Tái cơ cấu nhóm sản phẩm/dịch vụ biên thấp, kiểm soát chiết khấu theo kênh.', 'Nhóm SKU biên lợi nhuận thấp & đơn vị giảm sâu', 'Gross Margin, Inventory Turnover, Contribution Margin', 'Nguy cơ giảm ngắn hạn sản lượng từ nhóm sản phẩm ngách'],
     ],
   },
   churn: {
@@ -11486,7 +11724,6 @@ function diRenderStudio() {
   const sit = DI_SITUATIONS[diState.situation] || DI_SITUATIONS.rev_drop;
   const persona = document.getElementById('diPersonaSel')?.value || 'CEO';
   const focusNote = DI_PERSONA_FOCUS[persona] || DI_PERSONA_FOCUS.CEO;
-  const isDe09 = false;
 
   let bodyHtml = '';
   if (diState.qStep === 1) {
@@ -12090,12 +12327,26 @@ function openMyProjectsView() {
 async function loadMyProjectsList() {
   const search = (document.getElementById('projSearchInp')?.value || '').trim();
   const domain = document.getElementById('projDomainFilter')?.value || 'all';
+  const modeFlt = document.getElementById('projModeFilter')?.value || 'all';
+  const grid = document.getElementById('myProjectsGrid');
+  const pagerEl = document.getElementById('myProjectsPager');
+  if (grid && window.DP_UI && !grid.innerHTML.trim()) {
+    window.DP_UI.renderState(grid, 'loading', 'Đang tải danh sách dự án...', 'Đang đồng bộ Project ID và Dataset từ cơ sở dữ liệu.');
+  }
   try {
     const r = await fetch(`/api/projects?search=${encodeURIComponent(search)}&domain=${encodeURIComponent(domain)}`);
     const d = await r.json();
-    const list = d.projects || [];
+    let list = d.projects || [];
+    if (modeFlt === 'demo') {
+      list = list.filter(p => Boolean(p.is_demo) || String(p.project_id || '').toUpperCase().includes('DEMO') || String(p.project_id || '').toUpperCase().includes('GLX'));
+    } else if (modeFlt === 'mydata') {
+      list = list.filter(p => !p.is_demo && !String(p.project_id || '').toUpperCase().includes('DEMO') && !String(p.project_id || '').toUpperCase().includes('GLX'));
+    }
     const badge = document.getElementById('navProjCountBadge');
-    if (badge) badge.textContent = String(list.length);
+    if (badge) {
+      badge.textContent = String(list.length);
+      badge.style.display = list.length > 0 ? 'inline-flex' : 'none';
+    }
 
     // Render Recent Strip on Landing Page
     const rec = document.getElementById('uniRecentGrid');
@@ -12107,26 +12358,48 @@ async function loadMyProjectsList() {
                 <strong style="font-size:12.8px;color:var(--text);">${esc(p.name)}</strong>
                 <span class="dp-pill ok" style="font-size:10px;padding:1px 6px;">${esc(p.validation_status)}</span>
               </div>
-              <div style="font-size:11.2px;color:var(--muted);margin-top:3px;">${esc(p.project_id)} • ${p.row_count.toLocaleString('vi-VN')} dòng • v${p.version_count}</div>
+              <div style="font-size:11.2px;color:var(--muted);margin-top:3px;">${esc(p.project_id)} • ${(p.row_count||0).toLocaleString('vi-VN')} dòng • v${p.version_count||1}</div>
             </button>
           `).join('')
         : '<div style="font-size:12.5px;color:var(--muted);">Chưa có dự án cá nhân nào. Tải file lên để tạo Project Workspace độc lập đầu tiên.</div>';
     }
 
-    // Render Full My Projects Grid
-    const grid = document.getElementById('myProjectsGrid');
+    // Render Full My Projects Grid with Client Pagination (6 per page)
     if (grid) {
-      grid.innerHTML = list.length
-        ? list.map(p => `
+      const pageSize = 6;
+      const total = list.length;
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      const uiState = window.DP_UI || { projPage: 1 };
+      const curPage = Math.min(Math.max(1, Number(uiState.projPage || 1)), totalPages);
+      uiState.projPage = curPage;
+      const paged = list.slice((curPage - 1) * pageSize, curPage * pageSize);
+
+      if (!paged.length) {
+        if (window.DP_UI) {
+          window.DP_UI.renderState(
+            grid,
+            'empty',
+            'Không tìm thấy dự án phù hợp',
+            'Thử đổi bộ lọc tìm kiếm hoặc nhấn "+ Dự án mới" để tải tệp dữ liệu và tạo Project ID độc lập.',
+            '<button class="btn btn-primary btn-sm" onclick="dpResetToEmptyHome()">+ Nạp dữ liệu mới</button>'
+          );
+        } else {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--muted);">Chưa có dự án nào khớp bộ lọc.</div>';
+        }
+        if (pagerEl) pagerEl.style.display = 'none';
+      } else {
+        grid.innerHTML = paged.map(p => {
+          const isDemoProj = Boolean(p.is_demo) || String(p.project_id || '').toUpperCase().includes('DEMO');
+          return `
             <div class="uni-proj-card">
               <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                  <span class="dp-pill ai" style="font-size:10.5px;">${esc(p.project_id)} • ${esc(p.domain)}</span>
-                  <span class="dp-pill ${p.validation_status==='PASS'?'ok':''}" style="font-size:10.5px;">${esc(p.validation_status)} • v${p.version_count}</span>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="dp-pill ${isDemoProj ? 'ok' : 'ai'}" style="font-size:10.5px;">${isDemoProj ? 'DEMO MODE' : 'MY DATA'} • ${esc(p.project_id)}</span>
+                  <span class="dp-pill ${p.validation_status==='PASS'?'ok':''}" style="font-size:10.5px;">${esc(p.validation_status)} • v${p.version_count||1}</span>
                 </div>
                 <h3 style="margin:8px 0 4px;font-size:15.5px;">${esc(p.name)}</h3>
                 <div style="font-size:12px;color:var(--muted);line-height:1.5;">
-                  Tệp: <code>${esc((p.file_names||[]).join(', ') || 'Chưa nạp')}</code> • ${p.row_count.toLocaleString('vi-VN')} dòng × ${p.col_count} cột<br>
+                  Lĩnh vực: <strong>${esc(p.domain)}</strong> • Tệp: <code>${esc((p.file_names||[]).join(', ') || 'Chưa nạp')}</code> • ${(p.row_count||0).toLocaleString('vi-VN')} dòng × ${p.col_count||0} cột<br>
                   Yêu cầu: ${esc((p.requirement || 'Tự khám phá dữ liệu').slice(0, 90))}
                 </div>
               </div>
@@ -12138,10 +12411,26 @@ async function loadMyProjectsList() {
                 <button class="btn btn-secondary btn-sm" style="color:#DC2626;" onclick="uniDeleteProject('${esc(p.project_id)}')">Xóa</button>
               </div>
             </div>
-          `).join('')
-        : '<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--muted);">Chưa có dự án nào khớp bộ lọc. Nhấn <strong>+ Dự án mới</strong> để tải file và tạo dự án độc lập.</div>';
+          `;
+        }).join('');
+        if (pagerEl) {
+          pagerEl.style.display = total > pageSize ? 'flex' : 'none';
+          pagerEl.innerHTML = `
+            <span>Hiển thị ${(curPage - 1) * pageSize + 1}–${Math.min(curPage * pageSize, total)} / ${total} dự án</span>
+            <div class="dp-pager-btns">
+              <button type="button" class="dp-pager-btn" ${curPage <= 1 ? 'disabled' : ''} onclick="DP_UI.projPage=${curPage - 1};loadMyProjectsList()">‹ Trước</button>
+              <span style="padding:0 6px;">Trang ${curPage} / ${totalPages}</span>
+              <button type="button" class="dp-pager-btn" ${curPage >= totalPages ? 'disabled' : ''} onclick="DP_UI.projPage=${curPage + 1};loadMyProjectsList()">Sau ›</button>
+            </div>
+          `;
+        }
+      }
     }
-  } catch {}
+  } catch (err) {
+    if (grid && window.DP_UI) {
+      window.DP_UI.renderState(grid, 'error', 'Không tải được danh sách dự án', err?.message || 'Lỗi kết nối API /api/projects.', '<button class="btn btn-secondary btn-sm" onclick="loadMyProjectsList()">Thử lại</button>');
+    }
+  }
 }
 
 async function uniLoadProjectById(pid) {
@@ -12557,7 +12846,7 @@ async function uniProceedAfterConfirm() {
 }
 
 
-/* ==================== ĐỀ 08 CLEAN STATE (ĐÃ GỠ ĐỀ 09) ==================== */
+/* ==================== ĐỀ 08 GALAXY CINEMA CLEAN STATE ==================== */
 function renderDe08EmptyDashboard() {
   const grid = document.getElementById('saasDemoKpiGrid');
   if (grid) {
@@ -16968,6 +17257,115 @@ Output: ${escH(JSON.stringify(sk.output_schema))}</div>
     color: #94A3B8 !important;
   }
 
+  /* ==================== PHASE 4: 5-AREA COLLAPSIBLE NAV, CONTEXT BAR, 9-STAGE PIPELINE, TABLE PAGER & STATES ==================== */
+  .dp-nav-group { margin-bottom: 6px; }
+  .dp-nav-group-hdr {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: transparent; border: 0; color: #94A3B8; cursor: pointer;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.75px; text-transform: uppercase;
+    padding: 8px 8px 4px; text-align: left; border-radius: 6px; transition: color .15s, background .15s;
+  }
+  .dp-nav-group-hdr:hover { color: #E2E8F0; background: rgba(255,255,255,0.05); }
+  .dp-nav-chev { font-size: 10px; transition: transform .18s ease; opacity: 0.75; }
+  .dp-nav-group.collapsed .dp-nav-chev { transform: rotate(-90deg); }
+  .dp-nav-group.collapsed .dp-nav-group-items { display: none; }
+  #layer-workspace .bi-sidebar.collapsed .dp-nav-group-hdr { display: none !important; }
+  #layer-workspace .bi-sidebar.collapsed .dp-nav-group.collapsed .dp-nav-group-items { display: block !important; }
+  #layer-workspace .bi-sidebar.collapsed .bi-nav-btn { position: relative; }
+
+  /* Enterprise Context Bar: Breadcrumb + Mode Isolation Badge + 9-Stage Pipeline */
+  .dp-ctx-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 7px 24px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; font-size: 12px;
+  }
+  .dark-mode .dp-ctx-bar { background: #0B1220; border-color: #1E293B; color: #CBD5E1; }
+  .dp-breadcrumb {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0;
+    color: #64748B; font-size: 11.8px; font-weight: 600;
+  }
+  .dp-bc-link { background: transparent; border: 0; padding: 0; color: #2563EB; cursor: pointer; font-weight: 700; font-size: 11.8px; }
+  .dp-bc-link:hover { text-decoration: underline; }
+  .dp-bc-cur { color: #0F294A; font-weight: 800; }
+  .dark-mode .dp-bc-cur { color: #F1F5F9; }
+  .dp-mode-badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+    font-size: 11.2px; font-weight: 700; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155;
+    white-space: nowrap;
+  }
+  .dp-mode-badge.is-demo { background: #F0FDFA; border-color: #5EEAD4; color: #0F766E; }
+  .dp-mode-badge.is-mydata { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
+  .dp-mode-badge.is-empty { background: #F1F5F9; border-color: #CBD5E1; color: #475569; }
+  .dark-mode .dp-mode-badge { background: #1E293B; border-color: #334155; color: #E2E8F0; }
+
+  .dp-pipeline9 {
+    display: flex; align-items: center; gap: 4px; overflow-x: auto; max-width: 100%;
+    padding: 5px 24px 6px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0;
+    scrollbar-width: thin;
+  }
+  .dark-mode .dp-pipeline9 { background: #0F172A; border-color: #1E293B; }
+  .dp-pipe-step {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid #E2E8F0; background: #F8FAFC; color: #475569; font-size: 11px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: all .15s ease; flex-shrink: 0;
+  }
+  .dp-pipe-step:hover { border-color: #93C5FD; background: #EFF6FF; color: #1D4ED8; }
+  .dp-pipe-step.is-active { background: #0F294A; border-color: #0F294A; color: #FFFFFF; }
+  .dp-pipe-step.is-done { background: #ECFDF5; border-color: #A7F3D0; color: #047857; }
+  .dp-pipe-arrow { color: #CBD5E1; font-size: 11px; flex-shrink: 0; user-select: none; }
+  .dark-mode .dp-pipe-step { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+  .dark-mode .dp-pipe-step.is-active { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+
+  /* Reusable DataTable Search, Filter & Pagination Bar */
+  .dp-tbl-controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 8px; padding: 6px 10px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 9px;
+  }
+  .dark-mode .dp-tbl-controls { background: #1E293B; border-color: #334155; }
+  .dp-tbl-search {
+    min-width: 190px; flex: 1; max-width: 320px; padding: 5px 10px; border-radius: 7px;
+    border: 1px solid #CBD5E1; font-size: 12px; background: #FFFFFF; color: #0F172A;
+  }
+  .dp-tbl-select {
+    padding: 5px 8px; border-radius: 7px; border: 1px solid #CBD5E1; font-size: 11.8px;
+    background: #FFFFFF; color: #0F172A;
+  }
+  .dark-mode .dp-tbl-search, .dark-mode .dp-tbl-select { background: #0F172A; border-color: #475569; color: #F1F5F9; }
+  .dp-pager {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-top: 8px; padding-top: 8px; border-top: 1px solid #E2E8F0; font-size: 11.8px; color: #64748B;
+  }
+  .dp-pager-btns { display: inline-flex; align-items: center; gap: 5px; }
+  .dp-pager-btn {
+    padding: 3px 9px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155;
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .dp-pager-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .dark-mode .dp-pager-btn { background: #1E293B; border-color: #334155; color: #E2E8F0; }
+
+  /* Standardized UX State Boxes: Loading, Empty, Success, Warning, Error */
+  .dp-state-box {
+    display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 11px;
+    border: 1px solid #E2E8F0; background: #F8FAFC; font-size: 12.8px; line-height: 1.5; margin: 10px 0;
+  }
+  .dp-state-box.is-loading { background: #EFF6FF; border-color: #BFDBFE; color: #1E3A8A; }
+  .dp-state-box.is-empty { background: #F8FAFC; border-style: dashed; border-color: #CBD5E1; color: #475569; }
+  .dp-state-box.is-success { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+  .dp-state-box.is-warning { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+  .dp-state-box.is-error { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+  .dp-state-ico { font-size: 18px; line-height: 1.2; flex-shrink: 0; }
+  .dp-state-body { flex: 1; min-width: 0; }
+  .dp-state-title { font-weight: 800; margin-bottom: 2px; }
+  .dp-spinner {
+    width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(37,99,235,0.25);
+    border-top-color: #2563EB; animation: dpSpin .75s linear infinite; display: inline-block;
+  }
+  @keyframes dpSpin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 860px) {
+    .dp-ctx-bar, .dp-pipeline9 { padding-left: 12px; padding-right: 12px; }
+    #layer-workspace .bi-view { padding: 14px 12px 28px !important; }
+  }
+
   /* 2. Minimalist 60px Topbar + Slim Progress Bar */
   #layer-workspace .saas-topbar {
     min-height: 58px !important;
@@ -18624,61 +19022,297 @@ Output: ${escH(JSON.stringify(sk.output_schema))}</div>
     return Number(v).toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d });
   }
 
-  // ==================== 1. TASK-FIRST NAVIGATION & CONTEXTUAL SUB-NAV ====================
+  // ==================== 1. ENTERPRISE 5-AREA NAVIGATION, BREADCRUMB & 9-STAGE PIPELINE ====================
   const SEC_TO_GROUP = {
-    home: 'home', welcome: 'home',
-    data: 'data', discovery: 'data', agent: 'data', projects: 'data',
-    problems: 'problems',
-    opsdash: 'analytics', 'eda-studio': 'analytics', 'kpi-diag': 'analytics', anomaly: 'analytics', rcahub: 'analytics', compare: 'analytics', plan: 'analytics', mydata: 'analytics', analytics: 'analytics', decision: 'analytics',
-    forecast: 'forecast',
-    assistant: 'assistant', diagnostic: 'assistant',
-    operations: 'operations',
-    report: 'report', history: 'report', summary: 'report',
-    universal: 'universal',
-    tier23: 'tier23',
-    governance: 'settings', settings: 'settings', admin: 'settings', proactive: 'settings', quality: 'settings', qa: 'settings', 'bi-agent': 'settings', monitoring: 'settings', enterprise: 'settings'
+    home: 'pm', welcome: 'pm', projects: 'pm', history: 'pm',
+    data: 'data', discovery: 'data', agent: 'data', universal: 'data',
+    opsdash: 'analytics', 'eda-studio': 'analytics', 'kpi-diag': 'analytics', problems: 'analytics', assistant: 'analytics', rcahub: 'analytics',
+    anomaly: 'analytics', mydata: 'analytics', analytics: 'analytics', diagnostic: 'analytics', dashboard: 'analytics', cycledays: 'analytics', insights: 'analytics', plan: 'analytics', 'bi-agent': 'analytics', summary: 'analytics',
+    forecast: 'decision', compare: 'decision', tier23: 'decision', operations: 'decision', decision: 'decision', proactive: 'decision',
+    report: 'governance', governance: 'governance', qa: 'governance', quality: 'governance', monitoring: 'governance', admin: 'governance', settings: 'governance', enterprise: 'governance', schedules: 'governance', templates: 'governance', learning: 'governance'
+  };
+
+  const SEC_TO_SIDEBAR_BTN = {
+    welcome: 'home',
+    anomaly: 'eda-studio', mydata: 'opsdash', analytics: 'eda-studio', dashboard: 'opsdash', cycledays: 'eda-studio', insights: 'problems', plan: 'opsdash', 'bi-agent': 'assistant', diagnostic: 'assistant', summary: 'report',
+    decision: 'operations', proactive: 'tier23',
+    monitoring: 'quality', enterprise: 'governance', schedules: 'settings', templates: 'settings', learning: 'settings'
   };
 
   const GROUP_TITLES = {
-    home: 'Trang chủ · Giới thiệu Doanh nghiệp',
-    data: 'Bước 1 · Sàng lọc & Làm sạch Dữ liệu',
-    problems: 'Bước 2 · Đọc Vấn đề & Nguyên nhân',
-    analytics: 'Bước 3 · Phân tích Chuyên sâu (Q1–Q8)',
-    forecast: 'Bước 4 · Dự báo 7 ngày (HGB-v2)',
-    assistant: 'Bước 5 · AI Agent Trợ lý',
-    operations: 'Bước 6 · Điều hành & Quyết định',
-    report: 'Bước 7 · Báo cáo & Bàn giao',
-    universal: 'Cấp độ 1 · Studio BA/BI (11 Phân hệ)',
-    tier23: 'Cấp độ 2 & 3 · Decision Automation & Enterprise AI (v5.0)',
-    settings: 'Quản trị hệ thống'
+    pm: '1. Project Management',
+    data: '2. Data Workspace',
+    analytics: '3. Analytics Workspace',
+    decision: '4. Decision Intelligence',
+    governance: '5. Management & Governance'
+  };
+
+  const SEC_TITLES = {
+    home: 'Dashboard tổng quan',
+    projects: 'Danh sách Dự án & Dataset',
+    history: 'Project History',
+    data: 'Upload & Data Preview',
+    discovery: 'Schema Detection & Profiling',
+    agent: 'Data Quality Center & Preparation',
+    universal: 'Dataset Versioning & Studio BA/BI',
+    opsdash: 'KPI Dashboard',
+    'eda-studio': 'Exploratory Data Analysis',
+    'kpi-diag': 'Variance Analysis & KPI Tree',
+    anomaly: 'Anomaly Center',
+    problems: 'Root Cause Analysis',
+    assistant: 'Evidence-first AI Agent',
+    rcahub: 'Evidence Explorer',
+    forecast: 'Forecast Engine',
+    compare: 'What-if Simulation & Scenarios',
+    tier23: 'MILP Optimization & Causal DiD',
+    operations: 'Decision Approval & Action Ledger',
+    report: 'Report Studio',
+    governance: 'Audit Log & Bàn giao IT',
+    qa: 'Agent Evaluation & Test Lab',
+    quality: '9-Layer Quality Assessment',
+    monitoring: 'System Monitoring',
+    admin: 'User & Role Management (RBAC)',
+    settings: 'Cài đặt hệ thống'
   };
 
   const GROUP_SUBTABS = {
+    pm: [
+      { sec: 'home', lbl: 'Dashboard tổng quan' },
+      { sec: 'projects', lbl: 'Danh sách Dự án & Dataset' },
+      { sec: 'history', lbl: 'Project History' }
+    ],
     data: [
-      { sec: 'data', lbl: 'Tải file & Vòng đời 5 bước' },
-      { sec: 'discovery', lbl: 'ERD & Từ điển 8 bảng' },
-      { sec: 'agent', lbl: 'Kiểm tra 6 chiều & Làm sạch' },
-      { sec: 'projects', lbl: 'Dự án đã lưu' }
+      { sec: 'data', lbl: 'Upload & Data Preview' },
+      { sec: 'discovery', lbl: 'Schema & Profiling' },
+      { sec: 'agent', lbl: 'Data Quality & Preparation' },
+      { sec: 'universal', lbl: 'Versioning & Studio' }
     ],
     analytics: [
-      { sec: 'opsdash', lbl: 'Phân tích Q1–Q8' },
-      { sec: 'eda-studio', lbl: '◫ EDA Studio (Đa dữ liệu)' },
-      { sec: 'kpi-diag', lbl: '⌁ KPI Tree & Chẩn đoán' },
-      { sec: 'anomaly', lbl: '⌕ Anomaly Center' },
-      { sec: 'compare', lbl: '⇄ So sánh' }
+      { sec: 'opsdash', lbl: 'KPI Dashboard' },
+      { sec: 'eda-studio', lbl: 'EDA Studio' },
+      { sec: 'kpi-diag', lbl: 'Variance & KPI Tree' },
+      { sec: 'problems', lbl: 'Root Cause' },
+      { sec: 'assistant', lbl: 'AI Agent' },
+      { sec: 'rcahub', lbl: 'Evidence Explorer' }
     ],
-    report: [
-      { sec: 'report', lbl: 'Báo cáo 10 mục & Xuất file' },
-      { sec: 'history', lbl: 'Lịch sử Quyết định & Đã lưu' },
-      { sec: 'rcahub', lbl: 'Kho Bằng chứng & Kiểm chứng' }
+    decision: [
+      { sec: 'forecast', lbl: 'Forecast Engine' },
+      { sec: 'compare', lbl: 'What-if & Scenarios' },
+      { sec: 'tier23', lbl: 'MILP Optimization' },
+      { sec: 'operations', lbl: 'Approval & Action Ledger' }
     ],
-    settings: [
-      { sec: 'governance', lbl: 'Bàn giao IT, BG1–10 & DA301' },
-      { sec: 'settings', lbl: 'Cài đặt chung' },
-      { sec: 'proactive', lbl: 'Chế độ Chuyên gia (L1–L3)' },
-      { sec: 'quality', lbl: 'Đánh giá chất lượng 9 Lớp' },
-      { sec: 'qa', lbl: 'Phòng Kiểm thử (Test Lab)' }
+    governance: [
+      { sec: 'report', lbl: 'Report Studio' },
+      { sec: 'governance', lbl: 'Audit Log' },
+      { sec: 'qa', lbl: 'Agent Evaluation' },
+      { sec: 'quality', lbl: 'System Monitoring (9L)' },
+      { sec: 'admin', lbl: 'User & Role (RBAC)' },
+      { sec: 'settings', lbl: 'Cài đặt' }
     ]
+  };
+
+  const PIPELINE_9_STAGES = [
+    { id: 'data', num: 1, lbl: 'Data', sec: 'data', secs: ['home', 'projects', 'data', 'discovery'] },
+    { id: 'quality', num: 2, lbl: 'Data Quality', sec: 'agent', secs: ['agent', 'universal', 'quality'] },
+    { id: 'bi', num: 3, lbl: 'BI Analytics', sec: 'opsdash', secs: ['opsdash', 'eda-studio', 'kpi-diag', 'anomaly', 'mydata', 'analytics'] },
+    { id: 'rca', num: 4, lbl: 'Root Cause', sec: 'problems', secs: ['problems', 'assistant', 'rcahub', 'diagnostic'] },
+    { id: 'forecast', num: 5, lbl: 'Forecast', sec: 'forecast', secs: ['forecast'] },
+    { id: 'simulation', num: 6, lbl: 'Simulation', sec: 'compare', secs: ['compare'] },
+    { id: 'optimization', num: 7, lbl: 'Optimization', sec: 'tier23', secs: ['tier23', 'proactive'] },
+    { id: 'decision', num: 8, lbl: 'Decision', sec: 'operations', secs: ['operations', 'decision'] },
+    { id: 'reporting', num: 9, lbl: 'Reporting', sec: 'report', secs: ['report', 'history', 'governance', 'qa', 'admin', 'settings'] }
+  ];
+
+  // Sidebar collapse & collapsible 5-area group helpers + Reusable DataTable & State Box
+  window.toggleSidebarCollapse = function() {
+    const sb = document.getElementById('biSidebar');
+    const btn = document.getElementById('sbCollapseBtn');
+    if (!sb) return;
+    const collapsed = sb.classList.toggle('collapsed');
+    if (btn) btn.textContent = collapsed ? '»' : '«';
+    try { localStorage.setItem('dp_sb_collapsed', collapsed ? '1' : '0'); } catch (e) {}
+    setTimeout(() => Object.values(BDW.echartPool || {}).forEach(inst => { try { inst && inst.resize(); } catch (e) {} }), 220);
+  };
+
+  window.DP_UI = window.DP_UI || {
+    projPage: 1,
+    toggleNavGroup(hdrBtn) {
+      const grp = hdrBtn?.closest('.dp-nav-group');
+      if (!grp) return;
+      const collapsed = grp.classList.toggle('collapsed');
+      hdrBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      try {
+        const saved = JSON.parse(localStorage.getItem('dp_nav_groups_v4') || '{}');
+        saved[grp.dataset.area || 'default'] = collapsed ? 0 : 1;
+        localStorage.setItem('dp_nav_groups_v4', JSON.stringify(saved));
+      } catch (e) {}
+    },
+    renderState(target, type, title, desc, actionHtml = '') {
+      const el = typeof target === 'string' ? document.getElementById(target) : target;
+      if (!el) return;
+      const icons = {
+        loading: '<span class="dp-spinner" aria-hidden="true"></span>',
+        empty: '📭',
+        success: '✅',
+        warning: '⚠️',
+        error: '❌'
+      };
+      el.innerHTML = `<div class="dp-state-box is-${esc(type || 'empty')}" role="${type === 'error' ? 'alert' : 'status'}" style="grid-column:1/-1;">
+        <div class="dp-state-ico">${icons[type] || 'ℹ'}</div>
+        <div class="dp-state-body">
+          <div class="dp-state-title">${esc(title)}</div>
+          ${desc ? `<div>${esc(desc)}</div>` : ''}
+          ${actionHtml ? `<div style="margin-top:8px;">${actionHtml}</div>` : ''}
+        </div>
+      </div>`;
+    },
+    syncContextBar(sec) {
+      const target = (sec === 'welcome') ? 'home' : (sec || 'home');
+      const grp = SEC_TO_GROUP[target] || 'pm';
+      const grpLabel = GROUP_TITLES[grp] || '1. Project Management';
+      const secLabel = SEC_TITLES[target] || target;
+
+      // Breadcrumb
+      const bc = document.getElementById('dpBreadcrumb');
+      if (bc) {
+        const firstGrpSec = (GROUP_SUBTABS[grp] && GROUP_SUBTABS[grp][0]?.sec) || 'home';
+        bc.innerHTML = `
+          <button type="button" class="dp-bc-link" onclick="goWs('home')">DataPilot AI</button>
+          <span>›</span>
+          <button type="button" class="dp-bc-link" onclick="goWs('${esc(firstGrpSec)}')">${esc(grpLabel)}</button>
+          <span>›</span>
+          <span class="dp-bc-cur">${esc(secLabel)}</span>
+        `;
+      }
+
+      // Mode Isolation Indicator (Demo Galaxy Cinema vs My Data Mode vs Empty)
+      const ms = document.getElementById('dpModeSwitch');
+      const src = window.DP_SOURCE || {};
+      if (ms) {
+        if (src.mode === 'de08') {
+          ms.className = 'dp-mode-badge is-demo';
+          ms.textContent = '🎬 DEMO MODE · Galaxy Cinema (GLX-OPS-DA-08)';
+        } else if (src.mode === 'custom' && (src.profile || src.projectId)) {
+          const nm = src.brief?.companyName || src.projectName || (src.filenames && src.filenames[0]) || 'Doanh nghiệp';
+          const pid = src.projectId ? ` · ${src.projectId}` : '';
+          ms.className = 'dp-mode-badge is-mydata';
+          ms.textContent = `🏢 MY DATA MODE · ${nm}${pid}`;
+        } else {
+          ms.className = 'dp-mode-badge is-empty';
+          ms.textContent = '⚪ Chưa chọn nguồn dữ liệu';
+        }
+      }
+
+      // 9-Stage Horizontal Pipeline Indicator + slim bar width
+      const p9 = document.getElementById('dpPipeline9Bar');
+      const curIdx = Math.max(0, PIPELINE_9_STAGES.findIndex(st => st.secs.includes(target)));
+      const fill = document.getElementById('wsProgressFill');
+      if (fill) fill.style.width = `${Math.round(((curIdx + 1) / PIPELINE_9_STAGES.length) * 100)}%`;
+      if (p9) {
+        p9.innerHTML = PIPELINE_9_STAGES.map((st, idx) => {
+          const cls = idx === curIdx ? 'is-active' : (idx < curIdx ? 'is-done' : '');
+          const arrow = idx < PIPELINE_9_STAGES.length - 1 ? '<span class="dp-pipe-arrow">→</span>' : '';
+          return `<button type="button" class="dp-pipe-step ${cls}" onclick="goWs('${st.sec}')" title="Bước ${st.num}/9: ${esc(st.lbl)}">${idx < curIdx ? '✓' : st.num}. ${esc(st.lbl)}</button>${arrow}`;
+        }).join('');
+      }
+    },
+    enhanceTable(tableOrId, opts = {}) {
+      const tbl = typeof tableOrId === 'string' ? document.getElementById(tableOrId) : tableOrId;
+      if (!tbl || tbl.dataset.dpEnhanced === '1') {
+        if (tbl && typeof tbl._dpRefresh === 'function') tbl._dpRefresh();
+        return;
+      }
+      const tbody = tbl.tBodies && tbl.tBodies[0];
+      if (!tbody) return;
+      tbl.dataset.dpEnhanced = '1';
+
+      const wrap = tbl.closest('.tbl-wrap') || tbl.closest('.v51-tbl-wrap') || tbl.parentElement;
+      if (!wrap || !wrap.parentElement) return;
+
+      const ctrl = document.createElement('div');
+      ctrl.className = 'dp-tbl-controls';
+      ctrl.innerHTML = `
+        <input type="search" class="dp-tbl-search" placeholder="${esc(opts.placeholder || '🔍 Tìm kiếm nhanh trong bảng...')}" aria-label="Tìm trong bảng">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="dp-tbl-count" style="font-size:11.5px;color:#64748B;"></span>
+          <select class="dp-tbl-select" aria-label="Số dòng mỗi trang">
+            <option value="10" ${opts.pageSize === 10 || !opts.pageSize ? 'selected' : ''}>10 dòng/trang</option>
+            <option value="25" ${opts.pageSize === 25 ? 'selected' : ''}>25 dòng/trang</option>
+            <option value="50" ${opts.pageSize === 50 ? 'selected' : ''}>50 dòng/trang</option>
+            <option value="9999">Tất cả</option>
+          </select>
+        </div>
+      `;
+      const pager = document.createElement('div');
+      pager.className = 'dp-pager';
+
+      wrap.parentElement.insertBefore(ctrl, wrap);
+      wrap.parentElement.insertBefore(pager, wrap.nextSibling);
+
+      const searchInp = ctrl.querySelector('.dp-tbl-search');
+      const sizeSel = ctrl.querySelector('.dp-tbl-select');
+      const countEl = ctrl.querySelector('.dp-tbl-count');
+      let curPage = 1;
+      let syncing = false;
+
+      const apply = () => {
+        if (syncing) return;
+        syncing = true;
+        try {
+          const q = (searchInp.value || '').trim().toLowerCase();
+          const pageSize = Number(sizeSel.value || 10);
+          const rows = Array.from(tbody.rows || []);
+          const matched = rows.filter(tr => !q || (tr.textContent || '').toLowerCase().includes(q));
+          const total = matched.length;
+          const totalPages = Math.max(1, Math.ceil(total / pageSize));
+          curPage = Math.min(Math.max(1, curPage), totalPages);
+          const start = (curPage - 1) * pageSize;
+          const end = start + pageSize;
+          const visibleSet = new Set(matched.slice(start, end));
+
+          rows.forEach(tr => { tr.style.display = visibleSet.has(tr) ? '' : 'none'; });
+          if (countEl) countEl.textContent = `${total} / ${rows.length} dòng`;
+
+          if (rows.length <= 5 && !q) {
+            ctrl.style.display = 'none';
+            pager.style.display = 'none';
+          } else {
+            ctrl.style.display = 'flex';
+            pager.style.display = total > pageSize ? 'flex' : 'none';
+            pager.innerHTML = total > pageSize
+              ? `<span>Hiển thị ${total ? start + 1 : 0}–${Math.min(end, total)} / ${total} dòng</span>
+                 <div class="dp-pager-btns">
+                   <button type="button" class="dp-pager-btn" data-act="prev" ${curPage <= 1 ? 'disabled' : ''}>‹ Trước</button>
+                   <span style="padding:0 6px;">Trang ${curPage} / ${totalPages}</span>
+                   <button type="button" class="dp-pager-btn" data-act="next" ${curPage >= totalPages ? 'disabled' : ''}>Sau ›</button>
+                 </div>`
+              : '';
+            pager.querySelectorAll('.dp-pager-btn').forEach(btn => {
+              btn.onclick = () => {
+                curPage += btn.dataset.act === 'prev' ? -1 : 1;
+                apply();
+              };
+            });
+          }
+        } finally {
+          syncing = false;
+        }
+      };
+
+      searchInp.addEventListener('input', () => { curPage = 1; apply(); });
+      sizeSel.addEventListener('change', () => { curPage = 1; apply(); });
+      tbl._dpRefresh = apply;
+      try {
+        const obs = new MutationObserver(() => apply());
+        obs.observe(tbody, { childList: true });
+      } catch (e) {}
+      apply();
+    },
+    enhanceVisibleTables() {
+      ['interactiveDataTbl', 'dpPreviewTable', 'admUsersTbl', 'admDatasetsTbl', 'admLogsTbl', 'admCmsTbl', 'admContactsTbl', 'admAcceptanceTbl', 'monLogsTbl', 'schedulesTbl', 'qaSqliteTbl', 'qaTestMatrixTbl', 'qaDownloadsTbl', 'diagBridgeTbl', 'cdSegTbl', 'cdOutliersTbl'].forEach(id => {
+        this.enhanceTable(id);
+      });
+    }
   };
 
   function saveRecent(sec, label) {
@@ -18699,24 +19333,33 @@ Output: ${escH(JSON.stringify(sk.output_schema))}</div>
   }
 
   function renderSubNav(sec) {
-    const grp = SEC_TO_GROUP[sec] || 'home';
+    const target = (sec === 'welcome') ? 'home' : sec;
+    const grp = SEC_TO_GROUP[target] || 'pm';
+    const navTargetSec = SEC_TO_SIDEBAR_BTN[target] || target;
     const titleEl = document.getElementById('wsCurrentTitle');
-    if (titleEl) titleEl.textContent = GROUP_TITLES[grp] || 'DataPilot AI';
+    if (titleEl) titleEl.textContent = SEC_TITLES[target] || GROUP_TITLES[grp] || 'DataPilot AI';
 
     document.querySelectorAll('#layer-workspace .bi-nav-btn.bdw-task-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.group === grp);
+      btn.classList.toggle('active', btn.dataset.sec === navTargetSec);
     });
+    const activeBtn = document.querySelector(`#layer-workspace .bi-nav-btn.bdw-task-btn[data-sec="${navTargetSec}"]`);
+    const activeGrp = activeBtn?.closest('.dp-nav-group');
+    if (activeGrp && activeGrp.classList.contains('collapsed')) {
+      activeGrp.classList.remove('collapsed');
+    }
 
     const subEl = document.getElementById('bdwSubNav');
-    if (!subEl) return;
-    const tabs = GROUP_SUBTABS[grp];
-    if (!tabs) {
-      subEl.classList.remove('visible');
-      subEl.innerHTML = '';
-      return;
+    if (subEl) {
+      const tabs = GROUP_SUBTABS[grp];
+      if (!tabs) {
+        subEl.classList.remove('visible');
+        subEl.innerHTML = '';
+      } else {
+        subEl.classList.add('visible');
+        subEl.innerHTML = tabs.map(t => `<button type="button" class="bdw-sub-btn ${t.sec === target ? 'active' : ''}" onclick="goWs('${t.sec}')">${esc(t.lbl)}</button>`).join('');
+      }
     }
-    subEl.classList.add('visible');
-    subEl.innerHTML = tabs.map(t => `<button type="button" class="bdw-sub-btn ${t.sec === sec ? 'active' : ''}" onclick="goWs('${t.sec}')">${esc(t.lbl)}</button>`).join('');
+    window.DP_UI.syncContextBar(target);
   }
 
   // Hook existing goWs cleanly without breaking any legacy callers
@@ -18725,8 +19368,8 @@ Output: ${escH(JSON.stringify(sk.output_schema))}</div>
     const target = (sec === 'welcome') ? 'home' : sec;
     if (typeof _origGoWs === 'function') _origGoWs(target);
     renderSubNav(target);
-    const grp = SEC_TO_GROUP[target] || 'home';
-    saveRecent(target, (GROUP_TITLES[grp] || target) + (target !== grp ? ' · ' + target : ''));
+    const grp = SEC_TO_GROUP[target] || 'pm';
+    saveRecent(target, (SEC_TITLES[target] || GROUP_TITLES[grp] || target));
     if (target === 'home' || target === 'problems') window.bdwLoadHome(false);
     if (target === 'operations') window.bdwLoadOps();
     if (target === 'compare') window.bdwInitCompare();
@@ -18739,6 +19382,14 @@ Output: ${escH(JSON.stringify(sk.output_schema))}</div>
     if (target === 'governance' && typeof window.v35RenderGovernance === 'function') window.v35RenderGovernance();
     if (target === 'universal' && typeof window.v4InitUniversal === 'function') window.v4InitUniversal();
     if (target === 'tier23' && typeof window.v5InitTier23 === 'function') window.v5InitTier23();
+    if (target === 'projects' && typeof window.loadMyProjectsList === 'function') window.loadMyProjectsList();
+    if (target === 'admin' && typeof window.loadAdminPortal === 'function') window.loadAdminPortal();
+    if (target === 'agent' && typeof window.dpLoadEnterpriseQuality4Tier === 'function') window.dpLoadEnterpriseQuality4Tier(false);
+    if (target === 'kpi-diag' && typeof window.dpLoadStandardBiEngine === 'function') window.dpLoadStandardBiEngine(false);
+    if (target === 'forecast' && typeof window.dpRunForecastEnterprise === 'function') window.dpRunForecastEnterprise();
+    if (target === 'compare' && typeof window.dpRunWhatIfEnterprise === 'function') window.dpRunWhatIfEnterprise();
+    if (target === 'operations' && typeof window.dpLoadDecisionLedger === 'function') window.dpLoadDecisionLedger();
+    if (target === 'report' && typeof window.dpLoadReport12Enterprise === 'function') window.dpLoadReport12Enterprise();
     // Auto-collapse right AI Copilot drawer on dedicated AI views so 2 AI interfaces never overlap
     if (['assistant', 'universal', 'tier23'].includes(target)) {
       document.getElementById('aiCopilotPanel')?.classList.remove('open');
@@ -18746,7 +19397,642 @@ Output: ${escH(JSON.stringify(sk.output_schema))}</div>
     const contentEl = document.querySelector('#layer-workspace .bi-content');
     if (contentEl) contentEl.scrollTop = 0;
     renderRecentAndSaved();
-    setTimeout(() => Object.values(BDW.echartPool).forEach(inst => { try { inst && inst.resize(); } catch (e) {} }), 80);
+    setTimeout(() => {
+      window.DP_UI.enhanceVisibleTables();
+      Object.values(BDW.echartPool).forEach(inst => { try { inst && inst.resize(); } catch (e) {} });
+    }, 90);
+  };
+
+  // Restore saved sidebar collapse & nav-group expand state on DOM ready
+  document.addEventListener('DOMContentLoaded', () => {
+    try {
+      if (localStorage.getItem('dp_sb_collapsed') === '1') {
+        document.getElementById('biSidebar')?.classList.add('collapsed');
+        const btn = document.getElementById('sbCollapseBtn');
+        if (btn) btn.textContent = '»';
+      }
+      const savedGrps = JSON.parse(localStorage.getItem('dp_nav_groups_v4') || '{}');
+      document.querySelectorAll('.dp-nav-group[data-area]').forEach(grp => {
+        if (savedGrps[grp.dataset.area] === 0) {
+          grp.classList.add('collapsed');
+          grp.querySelector('.dp-nav-group-hdr')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+    } catch (e) {}
+    window.DP_UI.syncContextBar(window.state?.wsSection || 'home');
+    window.DP_UI.enhanceVisibleTables();
+  });
+
+  // ==================== PHASE 5: 4-TIER DATA QUALITY & FITNESS FOR PURPOSE UI ====================
+  let _dq4tLastPid = null;
+  window.dpLoadEnterpriseQuality4Tier = async function(force = false) {
+    const sumEl = document.getElementById('dq4tSummaryGrid');
+    const fitEl = document.getElementById('dq4tFitnessBox');
+    const detEl = document.getElementById('dq4tDetailsBox');
+    const quarEl = document.getElementById('dq4tQuarantineBox');
+    const badgeEl = document.getElementById('dq4tScoreBadge');
+    if (!sumEl || !fitEl || !detEl) return;
+
+    const src = window.DP_SOURCE || {};
+    const pid = (src.mode === 'custom' && src.v4ProjectId) ? src.v4ProjectId : (window.V4_STATE?.projectId || 'PRJ-GALAXY-DEMO');
+    if (!force && _dq4tLastPid === pid && sumEl.dataset.loaded === '1') return;
+
+    if (window.DP_UI) window.DP_UI.renderState(detEl, 'loading', 'Đang chạy kiểm định 4 tầng...', `Phân tích Structural, Logical, Statistical, Stability & Fitness trên dự án ${pid}.`);
+    try {
+      const r = await fetch('/api/v4/quality/enterprise', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ project_id: pid })
+      });
+      const d = await r.json();
+      if (!d.ok) {
+        if (window.DP_UI) window.DP_UI.renderState(detEl, 'error', 'Không thể chạy kiểm định 4 tầng', d.error || 'Dữ liệu dự án chưa sẵn sàng.');
+        return;
+      }
+      _dq4tLastPid = d.project_id || pid;
+      sumEl.dataset.loaded = '1';
+
+      if (badgeEl) {
+        badgeEl.textContent = `DQI 4 Tầng: ${d.data_quality_score ?? d.overall_score_measurable}% · ${d.project_id}`;
+        badgeEl.className = 'dq-pill ' + ((d.data_quality_score || 0) >= 90 ? 'ok' : ((d.data_quality_score || 0) >= 75 ? 'warn' : 'bad'));
+      }
+
+      const ts = d.tier_scores || {};
+      const tiers = d.tiers || {};
+      const pill = (st) => `<span class="dq-pill ${st === 'PASS' || st === 'FIT' || st === 'READY' ? 'ok' : (st === 'WARNING' || st === 'CONDITIONAL' ? 'warn' : 'bad')}">${esc(st || '—')}</span>`;
+      sumEl.innerHTML = [
+        { k: 'structural', lbl: 'Tầng A · Structural', val: ts.structural, st: tiers.structural?.status, sub: `${tiers.structural?.checks?.schema_validation?.columns || 0} cột · PK/FK & Schema` },
+        { k: 'logical', lbl: 'Tầng B · Logical', val: ts.logical, st: tiers.logical?.status, sub: `${d.issues_summary?.logical_violations || 0} vi phạm nghiệp vụ` },
+        { k: 'statistical', lbl: 'Tầng C · Statistical', val: ts.statistical, st: tiers.statistical?.status, sub: `${d.issues_summary?.outlier_count || 0} outlier (giữ gốc) · PSI=${tiers.statistical?.checks?.data_drift?.max_psi ?? 0}` },
+        { k: 'stability', lbl: 'Tầng D · Stability', val: ts.stability, st: tiers.stability?.status, sub: `Định kỳ: ${tiers.stability?.checks?.recurring_analytics_readiness || '—'}` }
+      ].map(item => `
+        <div class="dq-kpi-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div class="dq-kpi-lbl">${esc(item.lbl)}</div>
+            ${pill(item.st)}
+          </div>
+          <div class="dq-kpi-val" style="color:${(item.val || 0) >= 90 ? '#16A34A' : ((item.val || 0) >= 75 ? '#D97706' : '#DC2626')};">${item.val ?? '—'}%</div>
+          <div class="dq-kpi-sub">${esc(item.sub)}</div>
+        </div>
+      `).join('');
+
+      // Fitness for Purpose (4 Goals)
+      const ffp = d.fitness_for_purpose || {};
+      const fitList = [ffp.kpi_analytics, ffp.root_cause_analysis, ffp.forecasting, ffp.optimization].filter(Boolean);
+      fitEl.innerHTML = `
+        <div style="font-size:12.5px;font-weight:800;color:#0F294A;margin-bottom:8px;">E. Data Fitness for Purpose (Đánh giá mức sẵn sàng theo 4 mục tiêu nghiệp vụ)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
+          ${fitList.map(f => `
+            <div style="border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;background:#F8FAFC;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                <strong style="font-size:12.6px;color:#0F294A;">${esc(f.purpose)}</strong>
+                ${pill(f.status)}
+              </div>
+              <div style="font-size:11.5px;color:#475569;margin-bottom:6px;">Điểm sẵn sàng: <strong>${f.score}%</strong></div>
+              <ul style="margin:0;padding-left:16px;font-size:11.4px;color:#334155;line-height:1.5;">
+                ${(f.criteria || []).map(c => `<li>${c.passed ? '✅' : '⚠️'} <strong>${esc(c.criterion)}:</strong> ${esc(c.detail)}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Details: Error Report, Warning Report, Lineage, Recommended Actions
+      const errs = d.error_report || [];
+      const warns = d.warning_report || [];
+      const lin = d.data_lineage || {};
+      const acts = d.recommended_actions || [];
+      detEl.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:12px;">
+          <div style="border:1px solid #FECACA;background:#FEF2F2;border-radius:9px;padding:10px 12px;">
+            <strong style="color:#991B1B;font-size:12.4px;">❌ Error Report (${errs.length})</strong>
+            ${errs.length ? `<ul style="margin:6px 0 0;padding-left:16px;font-size:11.6px;color:#7F1D1D;">${errs.map(e => `<li><code>${esc(e.code)}</code> [${esc(e.tier)}] ${esc(e.message)} (${e.count})</li>`).join('')}</ul>` : '<div style="font-size:11.8px;color:#065F46;margin-top:4px;">Không có lỗi nghiêm trọng (0 Error).</div>'}
+          </div>
+          <div style="border:1px solid #FDE68A;background:#FFFBEB;border-radius:9px;padding:10px 12px;">
+            <strong style="color:#92400E;font-size:12.4px;">⚠️ Warning Report (${warns.length})</strong>
+            ${warns.length ? `<ul style="margin:6px 0 0;padding-left:16px;font-size:11.6px;color:#78350F;">${warns.map(w => `<li><code>${esc(w.code)}</code> [${esc(w.tier)}] ${esc(w.message)}</li>`).join('')}</ul>` : '<div style="font-size:11.8px;color:#065F46;margin-top:4px;">Không có cảnh báo.</div>'}
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+          <div style="border:1px solid #E2E8F0;background:#FFFFFF;border-radius:9px;padding:10px 12px;font-size:11.8px;color:#334155;">
+            <strong style="color:#0F294A;font-size:12.4px;">🔗 Data Lineage</strong>
+            <div style="margin-top:5px;line-height:1.6;">
+              Project: <code>${esc(lin.project_id)}</code> (${lin.is_demo ? 'DEMO MODE' : 'MY DATA MODE'})<br>
+              Tệp nguồn: <code>${esc((lin.source_files || []).join(', ') || 'Dataset hệ thống')}</code><br>
+              Quy mô: <strong>${fmtN(lin.current_rows)}</strong> dòng × <strong>${lin.current_columns || 0}</strong> cột · Snapshots: ${lin.version_snapshots || 0} · Bước làm sạch: ${lin.preparation_steps || 0}<br>
+              Bảo toàn dữ liệu gốc: <strong>${lin.raw_data_preserved ? 'CÓ (Read-only Raw)' : 'Không'}</strong> · HITL Gate 2: <strong>${lin.hitl_gate2_enforced ? 'BẬT' : 'TẮT'}</strong>
+            </div>
+          </div>
+          <div style="border:1px solid #BFDBFE;background:#EFF6FF;border-radius:9px;padding:10px 12px;font-size:11.8px;color:#1E3A8A;">
+            <strong style="font-size:12.4px;">🎯 Recommended Actions (${acts.length})</strong>
+            <ul style="margin:6px 0 0;padding-left:16px;line-height:1.55;">
+              ${acts.map(a => `<li><strong>[${esc(a.priority)}] ${esc(a.action)}</strong> — ${esc(a.reason)}${a.requires_hitl_approval ? ' <em>(Cần duyệt HITL)</em>' : ''}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      // Quarantine & Outlier HITL Table
+      if (quarEl) {
+        const qrows = d.quarantine_records || [];
+        if (!qrows.length) {
+          if (window.DP_UI) window.DP_UI.renderState(quarEl, 'success', 'Không có bản ghi Quarantine hoặc Outlier chờ xử lý', 'Dữ liệu hiện tại không phát sinh ngoại lệ hay vi phạm logic cần cách ly.');
+        } else {
+          quarEl.innerHTML = `
+            <div style="font-size:11.8px;color:#475569;margin-bottom:8px;">${esc(d.quarantine_policy || 'Không tự động xóa outlier; giữ nguyên dữ liệu gốc và yêu cầu phê duyệt HITL.')}</div>
+            <div class="tbl-wrap">
+              <table class="dq-tbl" id="dq4tQuarTbl">
+                <thead><tr><th>Mã</th><th>Dòng</th><th>Tầng / Quy tắc</th><th>Cột &amp; Giá trị</th><th>Lý do</th><th>Trạng thái HITL</th><th>Phê duyệt</th></tr></thead>
+                <tbody>
+                  ${qrows.map(q => `
+                    <tr>
+                      <td><code>${esc(q.record_id)}</code></td>
+                      <td>#${q.row_index}</td>
+                      <td><strong>${esc(q.tier)}</strong><div style="font-size:11px;color:#64748B;">${esc(q.rule)}</div></td>
+                      <td><strong>${esc(q.column)}</strong>: <code>${esc(q.value)}</code></td>
+                      <td style="font-size:11.5px;">${esc(q.reason)}</td>
+                      <td>${pill(q.hitl_status === 'PENDING_REVIEW' ? 'WARNING' : 'PASS')} <div style="font-size:10.5px;color:#64748B;">${esc(q.hitl_status)}</div></td>
+                      <td style="white-space:nowrap;">
+                        <button type="button" class="dp-pager-btn" onclick="dpDecideQuarantine4Tier('${esc(d.project_id)}','${esc(q.record_id)}','KEEP_ORIGINAL')">Giữ gốc</button>
+                        <button type="button" class="dp-pager-btn" onclick="dpDecideQuarantine4Tier('${esc(d.project_id)}','${esc(q.record_id)}','APPROVE_QUARANTINE')">Cách ly HITL</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+          if (window.DP_UI) window.DP_UI.enhanceTable('dq4tQuarTbl', { pageSize: 10 });
+        }
+      }
+    } catch (err) {
+      if (window.DP_UI) window.DP_UI.renderState(detEl, 'error', 'Lỗi khi gọi API kiểm định 4 tầng', err?.message || 'Không kết nối được /api/v4/quality/enterprise.');
+    }
+  };
+
+  window.dpDecideQuarantine4Tier = async function(projectId, recordId, decision) {
+    try {
+      const r = await fetch('/api/v4/quality/quarantine-decide', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          project_id: projectId,
+          record_id: recordId,
+          decision: decision,
+          actor: document.getElementById('hitlApproverInput')?.value || 'BI Analyst',
+          note: `Phê duyệt HITL Gate 2 từ Data Quality Center (${decision})`
+        })
+      });
+      const d = await r.json();
+      if (!d.ok) {
+        if (typeof toast === 'function') toast(d.error || 'Không thể lưu phê duyệt HITL.', 'err');
+        return;
+      }
+      if (typeof toast === 'function') toast(`✓ Đã ghi nhận HITL Gate 2: ${recordId} → ${decision} (dữ liệu gốc được bảo toàn).`, 'ok');
+      window.dpLoadEnterpriseQuality4Tier(true);
+    } catch (err) {
+      if (typeof toast === 'function') toast('Lỗi kết nối khi lưu phê duyệt HITL.', 'err');
+    }
+  };
+
+  // ==================== PHASE 6: STANDARDIZED BI KPI ENGINE, CALCULATION INSPECTOR & EVIDENCE-FIRST AI AGENT ====================
+  let _biStdCache = null;
+  let _biStdPid = null;
+  window.dpLoadStandardBiEngine = async function(force = false) {
+    const grid = document.getElementById('dpBiKpiGrid');
+    const pvmBox = document.getElementById('dpBiPvmVarianceBox');
+    const reconBadge = document.getElementById('dpBiReconBadge');
+    if (!grid || !pvmBox) return;
+
+    const src = window.DP_SOURCE || {};
+    const pid = (src.mode === 'custom' && src.v4ProjectId) ? src.v4ProjectId : (window.V4_STATE?.projectId || 'PRJ-GALAXY-DEMO');
+    if (!force && _biStdPid === pid && _biStdCache) return;
+
+    if (window.DP_UI) window.DP_UI.renderState(pvmBox, 'loading', 'Đang chạy KPI Engine & đối soát Python/SQLite3...', `Đang tính 11 thuộc tính KPI, Variance, Trend & PVM cho dự án ${pid}.`);
+    try {
+      const r = await fetch('/api/v4/kpi-diagnostic', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ project_id: pid })
+      });
+      const d = await r.json();
+      if (!d.ok) {
+        if (window.DP_UI) window.DP_UI.renderState(pvmBox, 'error', 'Không thể tính KPI chuẩn hóa', d.error || 'Dữ liệu dự án chưa sẵn sàng.');
+        return;
+      }
+      _biStdCache = d;
+      _biStdPid = d.project_id || pid;
+      const rec = d.reconciliation_summary || {};
+      if (reconBadge) {
+        reconBadge.textContent = `Python vs SQLite: ${rec.status || 'PASS'} (${rec.kpis_checked || 0} KPI · max Δ=${rec.max_abs_diff ?? 0})`;
+        reconBadge.className = 'dq-pill ' + (rec.status === 'PASS' ? 'ok' : 'bad');
+      }
+
+      const kpis = d.standardized_kpis || [];
+      grid.innerHTML = kpis.map((k, idx) => `
+        <div class="dq-kpi-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="dq-pill blue" style="font-size:10px;">${esc(k.kpi_id)}</span>
+            <span class="dq-pill ${k.validation_status === 'PASS' ? 'ok' : 'bad'}" style="font-size:10px;">SQL ${esc(k.validation_status)}</span>
+          </div>
+          <div class="dq-kpi-lbl" style="margin-top:6px;">${esc(k.name)}</div>
+          <div class="dq-kpi-val">${fmtN(k.actual_value, 2)}</div>
+          <div class="dq-kpi-sub">
+            ${k.growth_rate_pct != null ? `Tăng trưởng kỳ: <strong style="color:${k.growth_rate_pct >= 0 ? '#16A34A' : '#DC2626'};">${k.growth_rate_pct >= 0 ? '+' : ''}${k.growth_rate_pct}%</strong>` : `Kỳ: ${esc(k.calculation_period)}`}
+          </div>
+          <button type="button" class="dp-pager-btn" style="margin-top:8px;width:100%;" onclick="dpOpenKpiInspector(${idx})">🔍 Calculation Inspector</button>
+        </div>
+      `).join('');
+
+      // PVM + Variance + Trend Summary
+      const pvm = d.pvm_analysis || {};
+      const varRows = d.variance_analysis || [];
+      const tr = d.trend_analysis || {};
+      pvmBox.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;">
+          <div style="border:1px solid #E2E8F0;border-radius:10px;padding:12px;background:#F8FAFC;">
+            <strong style="font-size:12.8px;color:#0F294A;">⚖️ Price–Volume–Mix (PVM) Analysis</strong>
+            ${pvm.available ? `
+              <div style="font-size:11.6px;color:#334155;margin-top:6px;line-height:1.6;">
+                Tổng biến động Δ (${esc(pvm.revenue_col)}): <strong>${fmtN(pvm.total_delta, 2)}</strong><br>
+                • Volume Effect: <strong>${fmtN(pvm.volume_effect, 2)}</strong><br>
+                • Price Effect: <strong>${fmtN(pvm.price_effect, 2)}</strong><br>
+                • Mix Effect: <strong>${fmtN(pvm.mix_effect, 2)}</strong><br>
+                <span class="dq-pill ${pvm.identity_check_pass ? 'ok' : 'bad'}" style="margin-top:4px;">Đẳng thức V+P+M = Δ: ${pvm.identity_check_pass ? 'PASS' : 'FAIL'}</span>
+              </div>
+            ` : `<div style="font-size:11.8px;color:#64748B;margin-top:6px;">${esc(pvm.reason || 'Chưa đủ cột để tách PVM.')}</div>`}
+            <div style="margin-top:10px;padding-top:8px;border-top:1px solid #E2E8F0;font-size:11.6px;color:#334155;">
+              <strong>📈 Trend Analysis:</strong> Chiều xu hướng = <strong>${esc(tr.direction || 'UNAVAILABLE')}</strong> (${(tr.series || []).length} mốc thời gian)
+            </div>
+          </div>
+          <div style="border:1px solid #E2E8F0;border-radius:10px;padding:12px;background:#FFFFFF;">
+            <strong style="font-size:12.8px;color:#0F294A;">📊 Variance Analysis theo ${esc(d.group_col || 'Nhóm')}</strong>
+            ${varRows.length ? `
+              <div class="tbl-wrap" style="margin-top:6px;">
+                <table class="dq-tbl" id="dpBiVarTbl">
+                  <thead><tr><th>Nhóm</th><th class="num">Kỳ trước / TB</th><th class="num">Kỳ hiện tại</th><th class="num">Chênh lệch (Δ)</th></tr></thead>
+                  <tbody>${varRows.slice(0, 8).map(v => `<tr><td><strong>${esc(v.group)}</strong></td><td class="num">${fmtN(v.previous, 2)}</td><td class="num">${fmtN(v.current, 2)}</td><td class="num" style="color:${v.variance >= 0 ? '#16A34A' : '#DC2626'};font-weight:700;">${v.variance >= 0 ? '+' : ''}${fmtN(v.variance, 2)}</td></tr>`).join('')}</tbody>
+                </table>
+              </div>
+            ` : '<div style="font-size:11.8px;color:#64748B;margin-top:6px;">Không có dữ liệu phân rã biến động.</div>'}
+          </div>
+        </div>
+      `;
+    } catch (err) {
+      if (window.DP_UI) window.DP_UI.renderState(pvmBox, 'error', 'Lỗi khi chạy Standardized BI Engine', err?.message || 'Không kết nối được /api/v4/kpi-diagnostic.');
+    }
+  };
+
+  window.dpOpenKpiInspector = function(idx) {
+    const box = document.getElementById('dpBiInspectorBox');
+    const k = _biStdCache?.standardized_kpis?.[idx];
+    if (!box || !k) return;
+    const insp = k.calculation_inspector || {};
+    box.style.display = 'block';
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <strong style="color:#1E3A8A;font-size:13px;">🔍 Calculation Inspector — ${esc(k.kpi_id)} · ${esc(k.name)}</strong>
+        <button type="button" class="dp-pager-btn" onclick="document.getElementById('dpBiInspectorBox').style.display='none'">✕ Đóng</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;font-size:11.8px;color:#1E293B;line-height:1.55;">
+        <div><strong>Định nghĩa nghiệp vụ:</strong> ${esc(k.business_definition)}</div>
+        <div><strong>Công thức:</strong> <code>${esc(k.formula)}</code></div>
+        <div><strong>Nguồn dữ liệu:</strong> <code>${esc(k.source_dataset)}</code> · Cột: <code>${esc((k.source_columns || []).join(', '))}</code></div>
+        <div><strong>Kỳ &amp; Bộ lọc:</strong> ${esc(k.calculation_period)} · <code>${esc(JSON.stringify(k.filters || {}))}</code></div>
+        <div><strong>Actual / Previous / Target:</strong> ${fmtN(k.actual_value, 2)} / ${k.previous_period_value != null ? fmtN(k.previous_period_value, 2) : '—'} / ${k.target_value != null ? fmtN(k.target_value, 2) : 'Chưa đặt Target'}</div>
+        <div><strong>Đối soát độc lập:</strong> Python=<code>${insp.python_value}</code> · SQLite=<code>${insp.sqlite_value}</code> · Δ=<code>${insp.diff}</code> (${esc(k.validation_status)})</div>
+      </div>
+      <div style="margin-top:8px;font-size:11.5px;color:#334155;"><strong>SQL truy vấn đối soát:</strong> <code>${esc(insp.sql_query || '—')}</code> (${insp.row_count || 0} bản ghi)</div>
+    `;
+  };
+
+  window.dpRunEvidenceFirstAgent = async function() {
+    const inp = document.getElementById('dpEvAgentInp');
+    const out = document.getElementById('dpEvAgentResult');
+    const roleBadge = document.getElementById('dpEvAgentRoleBadge');
+    if (!inp || !out) return;
+    const q = (inp.value || '').trim();
+    if (!q) return;
+
+    const src = window.DP_SOURCE || {};
+    const pid = (src.mode === 'custom' && src.v4ProjectId) ? src.v4ProjectId : (window.V4_STATE?.projectId || 'PRJ-GALAXY-DEMO');
+    if (window.DP_UI) window.DP_UI.renderState(out, 'loading', 'Evidence-first AI Agent đang lập kế hoạch 10 bước...', `Thực thi Python/SQLite trên dự án ${pid} và kiểm chứng bằng chứng.`);
+    try {
+      const r = await fetch('/api/v4/agent/orchestrate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ project_id: pid, question: q })
+      });
+      const d = await r.json();
+      if (!d.ok) {
+        if (window.DP_UI) window.DP_UI.renderState(out, 'error', 'AI Agent không thể thực thi', d.error || 'Lỗi dữ liệu.');
+        return;
+      }
+      if (d.refused) {
+        if (window.DP_UI) window.DP_UI.renderState(out, 'warning', d.intent || 'Yêu cầu bị từ chối bởi Guardrail', d.response_6parts?.finding || '');
+        return;
+      }
+      if (roleBadge && d.active_agent_roles) {
+        roleBadge.textContent = 'Vai trò kích hoạt: ' + d.active_agent_roles.join(' · ');
+      }
+      const evr = d.evidence_first_report || {};
+      const steps10 = d.agent_workflow_10steps || [];
+      out.innerHTML = `
+        <details class="v35-disclosure" style="margin-bottom:10px;">
+          <summary>🧭 Quy trình 10 bước Agent đã thực thi (${steps10.length} bước · Dataset: ${esc(evr.dataset_id || d.project_id)})</summary>
+          <div class="v35-disclosure-body">
+            <ol style="margin:0;padding-left:18px;font-size:11.8px;line-height:1.6;color:#334155;">
+              ${steps10.map(s => `<li><strong>${esc(s.name)}</strong> [${esc(s.status)}]: ${esc(s.detail)}</li>`).join('')}
+            </ol>
+          </div>
+        </details>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+          <div style="border:1px solid #A7F3D0;background:#ECFDF5;border-radius:10px;padding:10px 12px;">
+            <strong style="color:#065F46;font-size:12.6px;">✅ FACT — Sự kiện có bằng chứng (${(evr.facts || []).length})</strong>
+            <ul style="margin:6px 0 0;padding-left:16px;font-size:11.6px;color:#064E3B;line-height:1.55;">
+              ${(evr.facts || []).map(f => `<li><code>${esc(f.evidence_id)}</code>: ${esc(f.statement)}<div style="font-size:10.8px;color:#047857;">CT: <code>${esc(f.formula)}</code> · PP: ${esc(f.method)} · Giới hạn: ${esc(f.limitations)}</div></li>`).join('')}
+            </ul>
+          </div>
+          <div style="border:1px solid #FDE68A;background:#FFFBEB;border-radius:10px;padding:10px 12px;">
+            <strong style="color:#92400E;font-size:12.6px;">🔬 HYPOTHESIS — Giả thuyết cần xác minh (${(evr.hypotheses || []).length})</strong>
+            <ul style="margin:6px 0 0;padding-left:16px;font-size:11.6px;color:#78350F;line-height:1.55;">
+              ${(evr.hypotheses || []).map(h => `<li><code>${esc(h.hypothesis_id)}</code>: ${esc(h.statement)}<div style="font-size:10.8px;color:#B45309;">Cần kiểm chứng: ${esc(h.verification_needed)}</div></li>`).join('')}
+            </ul>
+          </div>
+          <div style="border:1px solid #BFDBFE;background:#EFF6FF;border-radius:10px;padding:10px 12px;">
+            <strong style="color:#1E3A8A;font-size:12.6px;">🎯 RECOMMENDATION — Đề xuất hành động (${(evr.recommendations || []).length})</strong>
+            <ul style="margin:6px 0 0;padding-left:16px;font-size:11.6px;color:#1E3A8A;line-height:1.55;">
+              ${(evr.recommendations || []).map(rc => `<li><code>${esc(rc.rec_id)}</code>: <strong>${esc(rc.action)}</strong><div style="font-size:10.8px;color:#1D4ED8;">Bằng chứng: ${esc((rc.linked_evidence_ids || []).join(', '))} · Rủi ro: ${esc(rc.risk)}</div></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    } catch (err) {
+      if (window.DP_UI) window.DP_UI.renderState(out, 'error', 'Lỗi kết nối AI Agent', err?.message || 'Không gọi được /api/v4/agent/orchestrate.');
+    }
+  };
+
+  // ==================== PHASE 7: FORECAST ENGINE, WHAT-IF A/B/C & MULTI-OBJECTIVE MILP UI ====================
+  window.dpRunForecastEnterprise = async function() {
+    const out = document.getElementById('dpForecastEnterpriseOut');
+    if (!out) return;
+    const src = window.DP_SOURCE || {};
+    const pid = (src.mode === 'custom' && src.v4ProjectId) ? src.v4ProjectId : (window.V4_STATE?.projectId || 'PRJ-GALAXY-DEMO');
+    const horizon = Number(document.getElementById('dpFcHorizon')?.value || 7);
+    if (window.DP_UI) window.DP_UI.renderState(out, 'loading', 'Đang chạy Walk-Forward Backtest & Dự báo...', `So sánh 4 mô hình trên dự án ${pid} (chân trời T+${horizon}).`);
+    try {
+      const r = await fetch('/api/v4/forecast', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ project_id: pid, horizon })
+      });
+      const d = await r.json();
+      if (!d.ok) {
+        if (window.DP_UI) window.DP_UI.renderState(out, 'warning', 'Chưa đủ dữ liệu chuỗi thời gian để dự báo', d.error || '');
+        return;
+      }
+      const w = d.winner_model || {};
+      const dr = d.drift_monitoring || {};
+      const reg = d.model_registry_entry || {};
+      out.innerHTML = `
+        <div class="dq-kpi-grid" style="margin-bottom:12px;">
+          <div class="dq-kpi-card"><div class="dq-kpi-lbl">Mô hình chiến thắng</div><div class="dq-kpi-val" style="font-size:15px;color:#0F294A;">${esc(w.model)}</div><div class="dq-kpi-sub">Registry: <code>${esc(reg.model_version_id)}</code></div></div>
+          <div class="dq-kpi-card"><div class="dq-kpi-lbl">So với Naive Baseline</div><div class="dq-kpi-val" style="color:${(w.vs_baseline_mae_pct||0) >= 0 ? '#16A34A' : '#DC2626'};">${(w.vs_baseline_mae_pct||0) >= 0 ? '+' : ''}${w.vs_baseline_mae_pct}% MAE</div><div class="dq-kpi-sub">MASE = ${w.mase} · RMSE = ${fmtN(w.rmse, 2)}</div></div>
+          <div class="dq-kpi-card"><div class="dq-kpi-lbl">Time-based Split</div><div class="dq-kpi-val" style="font-size:15px;">${d.split_info?.train_periods}/${d.split_info?.test_periods} kỳ</div><div class="dq-kpi-sub">${esc(d.split_info?.train_range || '')}</div></div>
+          <div class="dq-kpi-card"><div class="dq-kpi-lbl">Drift Monitoring</div><div class="dq-kpi-val" style="font-size:15px;color:${dr.status === 'STABLE' ? '#16A34A' : '#D97706'};">${esc(dr.status)}</div><div class="dq-kpi-sub">PSI = ${dr.psi} · Z-shift = ${dr.mean_shift_z}</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">
+          <div class="tbl-wrap"><table class="dq-tbl"><thead><tr><th>Mô hình (Walk-Forward)</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">MASE</th><th class="num">vs Baseline</th></tr></thead><tbody>
+            ${(d.model_comparison || []).map(m => `<tr style="${m.model === w.model ? 'background:#ECFDF5;font-weight:700;' : ''}"><td>${esc(m.model)}</td><td class="num">${fmtN(m.mae, 2)}</td><td class="num">${fmtN(m.rmse, 2)}</td><td class="num">${m.mase}</td><td class="num">${m.vs_baseline_mae_pct >= 0 ? '+' : ''}${m.vs_baseline_mae_pct}%</td></tr>`).join('')}
+          </tbody></table></div>
+          <div class="tbl-wrap"><table class="dq-tbl"><thead><tr><th>Kỳ dự báo</th><th class="num">Dự báo (${esc(d.metric_col)})</th><th class="num">PI 80%</th><th class="num">PI 95%</th></tr></thead><tbody>
+            ${(d.forecast_points || []).map(f => `<tr><td><strong>${esc(f.step)}</strong></td><td class="num"><strong>${fmtN(f.forecast, 2)}</strong></td><td class="num">[${fmtN(f.pi80_low, 1)}, ${fmtN(f.pi80_high, 1)}]</td><td class="num">[${fmtN(f.pi95_low, 1)}, ${fmtN(f.pi95_high, 1)}]</td></tr>`).join('')}
+          </tbody></table></div>
+        </div>
+      `;
+    } catch (err) {
+      if (window.DP_UI) window.DP_UI.renderState(out, 'error', 'Lỗi chạy Forecast Engine', err?.message || '');
+    }
+  };
+
+  window.dpRunWhatIfEnterprise = async function() {
+    const out = document.getElementById('dpWhatIfEnterpriseOut');
+    if (!out) return;
+    const src = window.DP_SOURCE || {};
+    const pid = (src.mode === 'custom' && src.v4ProjectId) ? src.v4ProjectId : (window.V4_STATE?.projectId || 'PRJ-GALAXY-DEMO');
+    const costRatio = Number(document.getElementById('dpWiCostRatio')?.value || 55);
+    if (window.DP_UI) window.DP_UI.renderState(out, 'loading', 'Đang chạy What-if A/B/C & Sensitivity...', `Tính toán từ dữ liệu gốc của dự án ${pid}.`);
+    try {
+      const r = await fetch('/api/v4/whatif', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ project_id: pid, cost_ratio_pct: costRatio })
+      });
+      const d = await r.json();
+      if (!d.ok) {
+        if (window.DP_UI) window.DP_UI.renderState(out, 'warning', 'Không thể chạy mô phỏng What-if', d.error || '');
+        return;
+      }
+      const sens = d.sensitivity_analysis || {};
+      out.innerHTML = `
+        <div style="font-size:12px;color:#475569;margin-bottom:10px;">Baseline thực tế (${esc(d.metric_col)}): Doanh thu = <strong>${fmtN(d.baseline?.revenue, 2)}</strong> · Lợi nhuận ước tính = <strong>${fmtN(d.baseline?.profit, 2)}</strong> (${esc(d.cost_source)}).</div>
+        <div class="tbl-wrap" style="margin-bottom:12px;">
+          <table class="dq-tbl">
+            <thead><tr><th>Kịch bản</th><th>Giả định (Giá / SL / CP)</th><th class="num">Doanh thu mới</th><th class="num">Expected Benefit</th><th class="num">Impl. Cost</th><th class="num">Net Benefit &amp; ROI</th><th>Rủi ro</th></tr></thead>
+            <tbody>
+              ${(d.scenarios || []).map(s => `<tr style="${s.id === d.recommended_scenario_id ? 'background:#EFF6FF;' : ''}"><td><strong>${esc(s.name)}</strong>${s.id === d.recommended_scenario_id ? ' <span class="dq-pill ok">Tối ưu Net</span>' : ''}</td><td>${s.assumptions.price_change_pct}% / ${s.assumptions.volume_change_pct}% / ${s.assumptions.cost_change_pct}%</td><td class="num">${fmtN(s.projected_revenue, 2)} (${s.kpi_impact.revenue_delta_pct >= 0 ? '+' : ''}${s.kpi_impact.revenue_delta_pct}%)</td><td class="num">${fmtN(s.expected_benefit, 2)}</td><td class="num">${fmtN(s.implementation_cost, 2)}</td><td class="num"><strong>${fmtN(s.net_benefit, 2)}</strong>${s.roi_pct != null ? ` (${s.roi_pct}%)` : ''}</td><td><span class="dq-pill ${s.risk_level === 'THẤP' ? 'ok' : (s.risk_level === 'CAO' ? 'bad' : 'warn')}">${esc(s.risk_level)}</span></td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <details class="v35-disclosure">
+          <summary>📐 Sensitivity Analysis Matrix (Δ Lợi nhuận theo Giá × Sản lượng: -10% đến +10%)</summary>
+          <div class="v35-disclosure-body"><div class="tbl-wrap"><table class="dq-tbl"><thead><tr><th>Giá \\ Sản lượng</th>${(sens.volume_steps_pct || []).map(v => `<th class="num">SL ${v >= 0 ? '+' : ''}${v}%</th>`).join('')}</tr></thead><tbody>
+            ${(sens.matrix || []).map(row => `<tr><td><strong>Giá ${row.price_pct >= 0 ? '+' : ''}${row.price_pct}%</strong></td>${(row.cells || []).map(c => `<td class="num" style="color:${c.profit_delta >= 0 ? '#047857' : '#B91C1C'};">${c.profit_delta >= 0 ? '+' : ''}${fmtN(c.profit_delta, 1)}</td>`).join('')}</tr>`).join('')}
+          </tbody></table></div></div>
+        </details>
+      `;
+    } catch (err) {
+      if (window.DP_UI) window.DP_UI.renderState(out, 'error', 'Lỗi chạy What-if Simulation', err?.message || '');
+    }
+  };
+
+  window.dpRunMilpMultiObjective = async function() {
+    const out = document.getElementById('dpMilpMultiObjOut');
+    if (!out) return;
+    const objective_mode = document.getElementById('dpMilpObjMode')?.value || 'maximize_revenue';
+    const turnaround_min = Number(document.getElementById('dpMilpTurnaround')?.value || 20);
+    if (window.DP_UI) window.DP_UI.renderState(out, 'loading', 'Đang giải bài toán MILP bằng SciPy HiGHS...', `Mục tiêu: ${objective_mode} · Turnaround = ${turnaround_min} phút.`);
+    try {
+      const r = await fetch('/api/v5/milp/optimize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ objective_mode, turnaround_min })
+      });
+      const d = await r.json();
+      if (!d.ok || !d.optimization_succeeded) {
+        if (window.DP_UI) window.DP_UI.renderState(out, 'error', `Solver trạng thái: ${d.solver_status || 'INFEASIBLE'}`, d.error || 'Không tìm thấy nghiệm tối ưu hợp lệ.');
+        return;
+      }
+      const bc = d.baseline_comparison || {};
+      const imp = d.expected_improvement || {};
+      const fv = d.feasibility_validation || {};
+      out.innerHTML = `
+        <div class="dq-kpi-grid" style="margin-bottom:10px;">
+          <div class="dq-kpi-card"><div class="dq-kpi-lbl">Solver Status &amp; Runtime</div><div class="dq-kpi-val" style="font-size:15px;color:#16A34A;">${esc(d.solver_status)}</div><div class="dq-kpi-sub">${d.solve_ms} ms · ${d.decision_variables?.total_binary_vars || 0} biến nhị phân</div></div>
+          <div class="dq-kpi-card"><div class="dq-kpi-lbl">Doanh thu (Baseline → MILP)</div><div class="dq-kpi-val" style="font-size:15px;">${bc.orig_expected_rev_m} → ${bc.opt_expected_rev_m} tr</div><div class="dq-kpi-sub" style="color:#16A34A;font-weight:700;">+${imp.delta_rev_m} tr (+${imp.delta_rev_pct}%)</div></div>
+          <div class="dq-kpi-card"><div class="dq-kpi-lbl">Lợi nhuận &amp; Lấp đầy</div><div class="dq-kpi-val" style="font-size:15px;">${bc.orig_occ_pct}% → ${bc.opt_occ_pct}%</div><div class="dq-kpi-sub">Δ Lợi nhuận: ${imp.delta_profit_m >= 0 ? '+' : ''}${imp.delta_profit_m} tr</div></div>
+          <div class="dq-kpi-card"><div class="dq-kpi-lbl">Feasibility Validation</div><div class="dq-kpi-val" style="font-size:15px;color:${fv.feasible ? '#16A34A' : '#DC2626'};">${fv.total_violations} vi phạm</div><div class="dq-kpi-sub">Kiểm định ${fv.constraints_checked} ràng buộc</div></div>
+        </div>
+        <div style="font-size:12px;color:#334155;"><strong>Hàm mục tiêu:</strong> ${esc(d.objective_label)} · <strong>Objective Value:</strong> <code>${fmtN(d.objective_value, 2)}</code></div>
+      `;
+    } catch (err) {
+      if (window.DP_UI) window.DP_UI.renderState(out, 'error', 'Lỗi gọi MILP Optimizer', err?.message || '');
+    }
+  };
+
+  // ==================== PHASE 8: CLOSED-LOOP DECISION LEDGER & 12-PART REPORT STUDIO UI ====================
+  window.dpLoadDecisionLedger = async function() {
+    const box = document.getElementById('dpDecisionLedgerBox');
+    if (!box) return;
+    const src = window.DP_SOURCE || {};
+    const pid = (src.mode === 'custom' && src.v4ProjectId) ? src.v4ProjectId : (window.V4_STATE?.projectId || 'PRJ-GALAXY-DEMO');
+    try {
+      const r = await fetch('/api/v4/decisions/list', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ project_id: pid })
+      });
+      const d = await r.json();
+      const items = d.decisions || [];
+      if (!items.length) {
+        if (window.DP_UI) window.DP_UI.renderState(box, 'empty', 'Chưa có quyết định nào trong Decision Ledger', `Tạo quyết định đầu tiên cho dự án ${pid} bằng biểu mẫu phía trên để theo dõi Expected vs Actual.`);
+        return;
+      }
+      box.innerHTML = `
+        <div style="font-size:12px;color:#475569;margin-bottom:8px;">Tổng: <strong>${d.summary?.total || 0}</strong> quyết định · Đã duyệt: <strong>${d.summary?.approved || 0}</strong> · Đã đo thực tế: <strong>${d.summary?.measured || 0}</strong>${d.summary?.avg_achievement_pct != null ? ` · Mức đạt TB: <strong>${d.summary.avg_achievement_pct}%</strong>` : ''}</div>
+        <div class="tbl-wrap"><table class="dq-tbl" id="dpDecisionLedgerTbl">
+          <thead><tr><th>ID / Ver</th><th>Khuyến nghị &amp; Rủi ro</th><th>Expected KPI</th><th>Approved / Owner / Due</th><th>Actual Result</th><th>Outcome / Stage</th><th>Thao tác</th></tr></thead>
+          <tbody>${items.map(it => `
+            <tr>
+              <td><code>${esc(it.decision_id)}</code><div style="font-size:10.5px;color:#64748B;">${esc(it.project_id)} · ${esc(it.dataset_version)}</div></td>
+              <td><strong>${esc(it.recommendation)}</strong><div style="font-size:11px;color:#B45309;">Rủi ro: ${esc(it.risk)}</div></td>
+              <td>${esc(it.expected_kpi_impact)}</td>
+              <td style="font-size:11.5px;">Duyệt: ${esc(it.approved_by || 'Chờ duyệt')}<br>Owner: ${esc(it.action_owner || '—')} · Hạn: ${esc(it.due_date || '—')}</td>
+              <td>${esc(it.actual_result || 'Chờ đo')}${it.achievement_pct != null ? `<div style="font-size:11px;color:#047857;font-weight:700;">Đạt ${it.achievement_pct}% (Δ=${it.variance_vs_expected})</div>` : ''}</td>
+              <td><span class="dq-pill ${it.outcome === 'ACHIEVED' || it.outcome === 'EXCEEDED' ? 'ok' : (it.outcome === 'MISSED' || it.outcome === 'REJECTED' ? 'bad' : 'warn')}">${esc(it.outcome)}</span><div style="font-size:10.5px;color:#64748B;">${esc(it.stage)}</div></td>
+              <td style="white-space:nowrap;">
+                ${it.stage === 'RECOMMENDED' ? `<button type="button" class="dp-pager-btn" onclick="dpAdvanceDecision('${esc(it.decision_id)}','APPROVE')">✓ Duyệt</button>` : ''}
+                <button type="button" class="dp-pager-btn" onclick="dpMeasureDecisionPrompt('${esc(it.decision_id)}')">📏 Đo thực tế</button>
+              </td>
+            </tr>
+          `).join('')}</tbody>
+        </table></div>
+      `;
+      if (window.DP_UI) window.DP_UI.enhanceTable('dpDecisionLedgerTbl', { pageSize: 10 });
+    } catch (err) {
+      if (window.DP_UI) window.DP_UI.renderState(box, 'error', 'Không tải được Decision Ledger', err?.message || '');
+    }
+  };
+
+  window.dpCreateDecisionLedger = async function() {
+    const rec = (document.getElementById('dpDecRecInp')?.value || '').trim();
+    if (!rec) { if (typeof toast === 'function') toast('Vui lòng nhập nội dung khuyến nghị.', 'warn'); return; }
+    const src = window.DP_SOURCE || {};
+    const pid = (src.mode === 'custom' && src.v4ProjectId) ? src.v4ProjectId : (window.V4_STATE?.projectId || 'PRJ-GALAXY-DEMO');
+    const expVal = document.getElementById('dpDecExpValInp')?.value || '';
+    const r = await fetch('/api/v4/decisions/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        project_id: pid,
+        recommendation: rec,
+        expected_value: expVal ? Number(expVal) : null,
+        expected_kpi_impact: expVal ? `+${Number(expVal).toLocaleString('vi-VN')}` : 'Cần định lượng',
+        action_owner: document.getElementById('dpDecOwnerInp')?.value || '',
+        due_date: document.getElementById('dpDecDueInp')?.value || '',
+        risk: document.getElementById('dpDecRiskInp')?.value || 'TRUNG BÌNH'
+      })
+    });
+    const d = await r.json();
+    if (!d.ok) { if (typeof toast === 'function') toast(d.error || 'Không tạo được quyết định.', 'err'); return; }
+    document.getElementById('dpDecRecInp').value = '';
+    if (typeof toast === 'function') toast(`✓ Đã tạo quyết định ${d.decision.decision_id}`, 'ok');
+    window.dpLoadDecisionLedger();
+  };
+
+  window.dpAdvanceDecision = async function(decId, action, extra = {}) {
+    const r = await fetch('/api/v4/decisions/update', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decision_id: decId, action, actor: 'Ban Quản lý', ...extra })
+    });
+    const d = await r.json();
+    if (!d.ok) { if (typeof toast === 'function') toast(d.error || 'Cập nhật thất bại.', 'err'); return; }
+    if (typeof toast === 'function') toast(`✓ ${decId} → ${d.decision.stage} (${d.decision.outcome})`, 'ok');
+    window.dpLoadDecisionLedger();
+  };
+
+  window.dpMeasureDecisionPrompt = function(decId) {
+    const valStr = prompt(`Nhập giá trị KPI thực tế đo được cho ${decId}:`);
+    if (valStr === null || valStr.trim() === '') return;
+    const num = Number(valStr);
+    window.dpAdvanceDecision(decId, 'EVALUATE', { actual_value: isNaN(num) ? null : num, actual_result: `Thực tế đo được: ${valStr.trim()}` });
+  };
+
+  window.dpLoadReport12Enterprise = async function() {
+    const box = document.getElementById('dpReport12EnterpriseBox');
+    if (!box) return;
+    const src = window.DP_SOURCE || {};
+    const pid = (src.mode === 'custom' && src.v4ProjectId) ? src.v4ProjectId : (window.V4_STATE?.projectId || 'PRJ-GALAXY-DEMO');
+    if (window.DP_UI) window.DP_UI.renderState(box, 'loading', 'Đang tổng hợp Báo cáo Chuẩn 12 Phần...', `Đọc số liệu trực tiếp từ phiên phân tích ${pid}.`);
+    try {
+      const r = await fetch('/api/v4/report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ project_id: pid })
+      });
+      const d = await r.json();
+      if (!d.ok) {
+        if (window.DP_UI) window.DP_UI.renderState(box, 'error', 'Không thể tạo báo cáo 12 phần', d.error || '');
+        return;
+      }
+      box.innerHTML = `
+        <div style="font-size:12px;color:#475569;margin-bottom:10px;">Dự án: <strong>${esc(d.project_name)}</strong> (<code>${esc(d.project_id)}</code>) · Tạo lúc: ${esc(d.generated_at)} · Đối soát SQLite: <strong>${esc(d.reconciliation_summary?.status || 'PASS')}</strong></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;">
+          ${(d.sections_12 || []).map(s => `
+            <div style="border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;background:#F8FAFC;">
+              <div style="font-weight:800;font-size:12.6px;color:#0F294A;margin-bottom:4px;">${esc(s.title)}</div>
+              <div style="font-size:11.8px;color:#334155;line-height:1.55;">${esc(s.content)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } catch (err) {
+      if (window.DP_UI) window.DP_UI.renderState(box, 'error', 'Lỗi khi tổng hợp báo cáo 12 phần', err?.message || '');
+    }
+  };
+
+  window.dpDownloadEnterpriseReport = async function(fmtType) {
+    const src = window.DP_SOURCE || {};
+    const pid = (src.mode === 'custom' && src.v4ProjectId) ? src.v4ProjectId : (window.V4_STATE?.projectId || 'PRJ-GALAXY-DEMO');
+    const url = fmtType === 'docx' ? '/api/v4/export-docx' : '/api/v4/export-excel';
+    try {
+      const r = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ project_id: pid })
+      });
+      if (!r.ok) { if (typeof toast === 'function') toast('Xuất file thất bại.', 'err'); return; }
+      const blob = await r.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `DataPilot_${pid}_12Phan.${fmtType === 'docx' ? 'docx' : 'xlsx'}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      if (typeof toast === 'function') toast(`✓ Đã xuất báo cáo 12 phần (.${fmtType}) khớp số liệu phiên hiện tại.`, 'ok');
+    } catch (err) {
+      if (typeof toast === 'function') toast('Lỗi kết nối khi xuất báo cáo.', 'err');
+    }
   };
 
   // ==================== 2. TRANG CHỦ — TÔI CẦN LÀM GÌ HÔM NAY? ====================
@@ -23575,10 +24861,16 @@ Có giao dịch bất thường nào kéo lệch thống kê mô tả không?</t
 
   window.syncWorkspaceDatasetIdentity = function() {
     syncHeaderAndChrome();
+    if (window.DP_UI && typeof window.DP_UI.syncContextBar === 'function') {
+      window.DP_UI.syncContextBar(window.state?.wsSection || 'home');
+    }
   };
 
   window.dpApplySourceMode = function() {
     syncHeaderAndChrome();
+    if (window.DP_UI && typeof window.DP_UI.syncContextBar === 'function') {
+      window.DP_UI.syncContextBar(window.state?.wsSection || 'home');
+    }
     const m = SRC.mode;
 
     // 1. HOME
@@ -26877,17 +28169,8 @@ Có giao dịch bất thường nào kéo lệch thống kê mô tả không?</t
 </script>
 
 <script>
-/* ==================== KHÓA CỨNG ĐỀ 08: chặn mọi điểm vào Đề 09 cũ ==================== */
+/* ==================== KHÓA CỨNG ĐỀ 08 & MY DATA ==================== */
 (function () {
-  function toDe08(src) {
-    try { console.warn('[DataPilot] Đề 09 đã được gỡ khỏi hệ thống (' + src + ') → chuyển sang Đề 08 Galaxy Cinema.'); } catch (e) {}
-    if (typeof window.dpActivateDe08Mode === 'function') window.dpActivateDe08Mode();
-    else if (typeof window.goWs === 'function') window.goWs('home');
-  }
-  window.enterDemoDe09Mode = function () { toDe08('enterDemoDe09Mode'); };
-  window.runDe09Quick = async function () { toDe08('runDe09Quick'); return null; };
-  window.inspectDe09Files = async function () { return null; };
-  window.backToCorporate = function () { if (typeof window.openWorkspace === 'function') window.openWorkspace('home'); toDe08('backToCorporate'); };
   window.DATAPILOT_DATASET_LOCK = { dataset_id: 'GLX-OPS-DA-08', name: 'Đề 08 — Galaxy Cinema', locked: true };
 })();
 </script>
