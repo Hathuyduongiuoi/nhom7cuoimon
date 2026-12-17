@@ -1,0 +1,360 @@
+{
+  "generated_at": "2026-12-15 13:32:45",
+  "total_raw_rows": 4971880,
+  "table_profiles": [
+    {
+      "table": "cinemas.csv",
+      "rows": 9,
+      "cols": 5,
+      "columns": [
+        "cinema_id",
+        "cinema_name",
+        "city",
+        "district",
+        "open_year"
+      ],
+      "dtypes": {
+        "cinema_id": "object",
+        "cinema_name": "object",
+        "city": "object",
+        "district": "object",
+        "open_year": "int64"
+      },
+      "pk": "cinema_id",
+      "pk_duplicates": 0,
+      "exact_duplicates": 0,
+      "total_nulls": 0,
+      "null_by_col": {},
+      "file_size_mb": 0.0
+    },
+    {
+      "table": "screens.csv",
+      "rows": 46,
+      "cols": 5,
+      "columns": [
+        "screen_id",
+        "cinema_id",
+        "screen_no",
+        "screen_type",
+        "seats"
+      ],
+      "dtypes": {
+        "screen_id": "object",
+        "cinema_id": "object",
+        "screen_no": "int64",
+        "screen_type": "object",
+        "seats": "int64"
+      },
+      "pk": "screen_id",
+      "pk_duplicates": 0,
+      "exact_duplicates": 0,
+      "total_nulls": 0,
+      "null_by_col": {},
+      "file_size_mb": 0.001
+    },
+    {
+      "table": "movies.csv",
+      "rows": 237,
+      "cols": 9,
+      "columns": [
+        "movie_id",
+        "title",
+        "genre",
+        "origin",
+        "release_date",
+        "runtime_min",
+        "age_rating",
+        "distributor",
+        "partner_title"
+      ],
+      "dtypes": {
+        "movie_id": "object",
+        "title": "object",
+        "genre": "object",
+        "origin": "object",
+        "release_date": "object",
+        "runtime_min": "int64",
+        "age_rating": "object",
+        "distributor": "object",
+        "partner_title": "int64"
+      },
+      "pk": "movie_id",
+      "pk_duplicates": 0,
+      "exact_duplicates": 0,
+      "total_nulls": 0,
+      "null_by_col": {},
+      "file_size_mb": 0.019
+    },
+    {
+      "table": "showtimes.csv",
+      "rows": 219017,
+      "cols": 8,
+      "columns": [
+        "show_id",
+        "cinema_id",
+        "screen_id",
+        "movie_id",
+        "show_start",
+        "format",
+        "base_price",
+        "seats_available"
+      ],
+      "dtypes": {
+        "show_id": "object",
+        "cinema_id": "object",
+        "screen_id": "object",
+        "movie_id": "object",
+        "show_start": "object",
+        "format": "object",
+        "base_price": "int64",
+        "seats_available": "int64"
+      },
+      "pk": "show_id",
+      "pk_duplicates": 0,
+      "exact_duplicates": 0,
+      "total_nulls": 0,
+      "null_by_col": {},
+      "file_size_mb": 12.701
+    },
+    {
+      "table": "tickets.csv",
+      "rows": 3884198,
+      "cols": 9,
+      "columns": [
+        "ticket_id",
+        "booking_id",
+        "show_id",
+        "booking_ts",
+        "channel",
+        "ticket_type",
+        "seat_type",
+        "price_paid",
+        "member_id"
+      ],
+      "dtypes": {
+        "ticket_id": "object",
+        "booking_id": "object",
+        "show_id": "object",
+        "booking_ts": "object",
+        "channel": "object",
+        "ticket_type": "object",
+        "seat_type": "object",
+        "price_paid": "int64",
+        "member_id": "object"
+      },
+      "pk": "ticket_id",
+      "pk_duplicates": 5000,
+      "exact_duplicates": 4977,
+      "total_nulls": 2331252,
+      "null_by_col": {
+        "member_id": 2331252
+      },
+      "file_size_mb": 342.888
+    },
+    {
+      "table": "concessions.csv",
+      "rows": 675756,
+      "cols": 8,
+      "columns": [
+        "concession_id",
+        "cinema_id",
+        "txn_ts",
+        "booking_id",
+        "purchase_channel",
+        "item",
+        "quantity",
+        "amount"
+      ],
+      "dtypes": {
+        "concession_id": "object",
+        "cinema_id": "object",
+        "txn_ts": "object",
+        "booking_id": "object",
+        "purchase_channel": "object",
+        "item": "object",
+        "quantity": "int64",
+        "amount": "int64"
+      },
+      "pk": "concession_id",
+      "pk_duplicates": 0,
+      "exact_duplicates": 0,
+      "total_nulls": 182492,
+      "null_by_col": {
+        "booking_id": 182492
+      },
+      "file_size_mb": 53.392
+    },
+    {
+      "table": "members.csv",
+      "rows": 160000,
+      "cols": 6,
+      "columns": [
+        "member_id",
+        "join_date",
+        "tier",
+        "gender",
+        "birth_year",
+        "home_cinema"
+      ],
+      "dtypes": {
+        "member_id": "object",
+        "join_date": "object",
+        "tier": "object",
+        "gender": "object",
+        "birth_year": "int64",
+        "home_cinema": "object"
+      },
+      "pk": "member_id",
+      "pk_duplicates": 0,
+      "exact_duplicates": 0,
+      "total_nulls": 0,
+      "null_by_col": {},
+      "file_size_mb": 6.65
+    },
+    {
+      "table": "online_reviews.csv",
+      "rows": 32617,
+      "cols": 6,
+      "columns": [
+        "review_id",
+        "cinema_id",
+        "review_date",
+        "platform",
+        "rating",
+        "review_text"
+      ],
+      "dtypes": {
+        "review_id": "object",
+        "cinema_id": "object",
+        "review_date": "object",
+        "platform": "object",
+        "rating": "int64",
+        "review_text": "object"
+      },
+      "pk": "review_id",
+      "pk_duplicates": 0,
+      "exact_duplicates": 0,
+      "total_nulls": 0,
+      "null_by_col": {},
+      "file_size_mb": 2.768
+    }
+  ],
+  "fk_integrity": [
+    {
+      "relation": "showtimes.cinema_id → cinemas.cinema_id",
+      "orphan_rows": 0,
+      "checked_rows": 219017,
+      "match_rate_pct": 100.0
+    },
+    {
+      "relation": "showtimes.screen_id → screens.screen_id",
+      "orphan_rows": 0,
+      "checked_rows": 219017,
+      "match_rate_pct": 100.0
+    },
+    {
+      "relation": "showtimes.movie_id → movies.movie_id",
+      "orphan_rows": 0,
+      "checked_rows": 219017,
+      "match_rate_pct": 100.0
+    },
+    {
+      "relation": "screens.cinema_id → cinemas.cinema_id",
+      "orphan_rows": 0,
+      "checked_rows": 46,
+      "match_rate_pct": 100.0
+    },
+    {
+      "relation": "tickets.show_id → showtimes.show_id",
+      "orphan_rows": 0,
+      "checked_rows": 3884198,
+      "match_rate_pct": 100.0
+    },
+    {
+      "relation": "tickets.member_id (non-null) → members.member_id",
+      "orphan_rows": 0,
+      "checked_rows": 1552946,
+      "match_rate_pct": 100.0
+    },
+    {
+      "relation": "concessions.cinema_id → cinemas.cinema_id",
+      "orphan_rows": 0,
+      "checked_rows": 675756,
+      "match_rate_pct": 100.0
+    },
+    {
+      "relation": "concessions.booking_id (non-null) → tickets.booking_id",
+      "orphan_rows": 0,
+      "checked_rows": 493264,
+      "match_rate_pct": 100.0
+    },
+    {
+      "relation": "members.home_cinema → cinemas.cinema_id",
+      "orphan_rows": 0,
+      "checked_rows": 160000,
+      "match_rate_pct": 100.0
+    },
+    {
+      "relation": "online_reviews.cinema_id → cinemas.cinema_id",
+      "orphan_rows": 0,
+      "checked_rows": 32617,
+      "match_rate_pct": 100.0
+    }
+  ],
+  "join_rates": {
+    "tickets_to_showtimes_pct": 100.0,
+    "tickets_with_member_id_pct": 39.98,
+    "concessions_with_booking_id_pct": 72.99,
+    "concessions_linked_rev_share_pct": 73.0
+  },
+  "overlap_audit": {
+    "total_showtimes_checked": 219017,
+    "same_screen_hard_overlaps_lt0min": 26172,
+    "tight_turnaround_0_to_15min": 30587,
+    "min_gap_min": -20.0,
+    "median_turnaround_same_day_min": 30.0,
+    "sample_overlaps": [
+      {
+        "show_id": "SH0000002",
+        "prev_show_id": "SH0000001",
+        "screen_id": "C01-S1",
+        "show_start": "2024-01-01 11:15",
+        "runtime_min": 95,
+        "gap_min": -5.0
+      },
+      {
+        "show_id": "SH0000324",
+        "prev_show_id": "SH0000323",
+        "screen_id": "C01-S1",
+        "show_start": "2024-01-02 13:30",
+        "runtime_min": 95,
+        "gap_min": -5.0
+      },
+      {
+        "show_id": "SH0000616",
+        "prev_show_id": "SH0000615",
+        "screen_id": "C01-S1",
+        "show_start": "2024-01-03 11:15",
+        "runtime_min": 140,
+        "gap_min": -5.0
+      },
+      {
+        "show_id": "SH0000617",
+        "prev_show_id": "SH0000616",
+        "screen_id": "C01-S1",
+        "show_start": "2024-01-03 13:30",
+        "runtime_min": 140,
+        "gap_min": -5.0
+      },
+      {
+        "show_id": "SH0000618",
+        "prev_show_id": "SH0000617",
+        "screen_id": "C01-S1",
+        "show_start": "2024-01-03 15:45",
+        "runtime_min": 140,
+        "gap_min": -5.0
+      }
+    ]
+  },
+  "overcapacity_after_cleaning": 0
+}

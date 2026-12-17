@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": { "api/index.py": { "maxDuration": 60, "memory": 1024 } },
+  "rewrites": [
+    { "source": "/", "destination": "/api/index?__vpath=/" },
+    { "source": "/api/:path*", "destination": "/api/index?__vpath=/api/:path*" },
+    { "source": "/assets/:path*", "destination": "/api/index?__vpath=/assets/:path*" },
+    { "source": "/de08_ket_qua/:path*", "destination": "/api/index?__vpath=/de08_ket_qua/:path*" },
+    { "source": "/robots.txt", "destination": "/api/index?__vpath=/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "/api/index?__vpath=/sitemap.xml" }
+  ]
+}

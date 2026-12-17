@@ -1,0 +1,377 @@
+{
+  "generated_at": "2026-12-15 13:32:45",
+  "data_leakage_guard": "100% features strictly lagged >= 7 days; Q4/2025 (27,495 shows) NEVER used in training, imputation, encoding, or hyperparameter selection.",
+  "train_period": "2024-01-01 → 2025-09-30",
+  "test_period_holdout": "2025-10-01 → 2025-12-31",
+  "train_shows": 191522,
+  "test_shows_q4_2025": 27495,
+  "features_numeric": [
+    "seats_clean",
+    "runtime_min",
+    "partner_title",
+    "base_price",
+    "dow",
+    "hour",
+    "month",
+    "movie_age_days",
+    "is_week1_new",
+    "is_weekend",
+    "is_holiday_vn",
+    "is_summer",
+    "is_tuesday_promo",
+    "lag7_cinema_occ_28d",
+    "lag7_cinema_slot_occ_28d",
+    "lag7_cinema_dow_occ_28d",
+    "lag7_cinema_screen_occ_28d",
+    "lag7_movie_occ_14d",
+    "lag7_movie_cinema_occ_14d",
+    "lag7_genre_occ_28d"
+  ],
+  "features_categorical": [
+    "cinema_id",
+    "screen_type",
+    "genre",
+    "origin",
+    "age_rating",
+    "format",
+    "time_slot"
+  ],
+  "rolling_cv_3fold": [
+    {
+      "fold": "Fold 1 (Val: Q1/2025)",
+      "train_n": 109673,
+      "val_n": 27008,
+      "baseline_mae_pp": 13.3,
+      "ridge_mae_pp": 9.59,
+      "hgb_mae_pp": 7.75,
+      "hgb_gain_vs_base_pct": 41.69
+    },
+    {
+      "fold": "Fold 2 (Val: Q2/2025)",
+      "train_n": 136681,
+      "val_n": 27290,
+      "baseline_mae_pp": 11.64,
+      "ridge_mae_pp": 9.23,
+      "hgb_mae_pp": 6.95,
+      "hgb_gain_vs_base_pct": 40.33
+    },
+    {
+      "fold": "Fold 3 (Val: Q3/2025)",
+      "train_n": 163971,
+      "val_n": 27551,
+      "baseline_mae_pp": 12.37,
+      "ridge_mae_pp": 9.19,
+      "hgb_mae_pp": 7.35,
+      "hgb_gain_vs_base_pct": 40.58
+    }
+  ],
+  "q4_2025_holdout_metrics": {
+    "baseline_last_week": {
+      "mae_pp": 6.87,
+      "rmse_pp": 12.3,
+      "median_ae_pp": 3.33,
+      "r2": -0.0859,
+      "tickets_mae": 10.31,
+      "tickets_rmse": 19.07
+    },
+    "ridge_regression": {
+      "mae_pp": 6.28,
+      "rmse_pp": 9.75,
+      "median_ae_pp": 3.75,
+      "r2": 0.3166,
+      "tickets_mae": 9.14,
+      "tickets_rmse": 13.98
+    },
+    "hist_gradient_boosting": {
+      "mae_pp": 4.1,
+      "rmse_pp": 7.78,
+      "median_ae_pp": 1.79,
+      "r2": 0.5654,
+      "tickets_mae": 5.63,
+      "tickets_rmse": 10.14
+    },
+    "hgb_mae_gain_vs_baseline_pct": 40.32,
+    "meets_15pct_target": true,
+    "pi80_p10_p90_coverage_pct": 74.26,
+    "pi80_avg_width_pp": 14.47
+  },
+  "q4_error_by_special_groups": {
+    "week1_new_movies": {
+      "shows": 6997,
+      "actual_occ_pct": 12.77,
+      "base_mae_pp": 8.32,
+      "hgb_mae_pp": 7.56,
+      "gain_pct": 9.11
+    },
+    "holdover_movies_ge7d": {
+      "shows": 20498,
+      "actual_occ_pct": 5.45,
+      "base_mae_pp": 6.38,
+      "hgb_mae_pp": 2.92,
+      "gain_pct": 54.21
+    },
+    "sold_out_shows": {
+      "shows": 74,
+      "actual_occ_pct": 100.0,
+      "base_mae_pp": 64.12,
+      "hgb_mae_pp": 48.83
+    },
+    "non_sold_out_shows": {
+      "shows": 27421,
+      "actual_occ_pct": 7.07,
+      "base_mae_pp": 6.72,
+      "hgb_mae_pp": 3.98
+    }
+  },
+  "q4_error_by_cinema": [
+    {
+      "cinema_name": "Galaxy Biên Hòa",
+      "shows": 2389,
+      "actual_occ_pct": 5.52,
+      "base_mae_pp": 5.26,
+      "hgb_mae_pp": 3.07,
+      "gain_pct": 41.58
+    },
+    {
+      "cinema_name": "Galaxy Bình Tân",
+      "shows": 2977,
+      "actual_occ_pct": 6.32,
+      "base_mae_pp": 5.84,
+      "hgb_mae_pp": 3.56,
+      "gain_pct": 39.09
+    },
+    {
+      "cinema_name": "Galaxy Cần Thơ",
+      "shows": 2996,
+      "actual_occ_pct": 4.81,
+      "base_mae_pp": 4.73,
+      "hgb_mae_pp": 2.88,
+      "gain_pct": 39.15
+    },
+    {
+      "cinema_name": "Galaxy Gò Vấp",
+      "shows": 2986,
+      "actual_occ_pct": 6.74,
+      "base_mae_pp": 6.88,
+      "hgb_mae_pp": 3.85,
+      "gain_pct": 44.09
+    },
+    {
+      "cinema_name": "Galaxy Long Biên",
+      "shows": 2993,
+      "actual_occ_pct": 6.9,
+      "base_mae_pp": 6.46,
+      "hgb_mae_pp": 3.99,
+      "gain_pct": 38.32
+    },
+    {
+      "cinema_name": "Galaxy Thủ Đức",
+      "shows": 3584,
+      "actual_occ_pct": 7.93,
+      "base_mae_pp": 7.7,
+      "hgb_mae_pp": 4.3,
+      "gain_pct": 44.13
+    },
+    {
+      "cinema_name": "Galaxy Trung Tâm",
+      "shows": 3582,
+      "actual_occ_pct": 11.29,
+      "base_mae_pp": 9.91,
+      "hgb_mae_pp": 6.12,
+      "gain_pct": 38.2
+    },
+    {
+      "cinema_name": "Galaxy Tân Bình",
+      "shows": 2999,
+      "actual_occ_pct": 7.9,
+      "base_mae_pp": 7.23,
+      "hgb_mae_pp": 4.48,
+      "gain_pct": 38.05
+    },
+    {
+      "cinema_name": "Galaxy Đà Nẵng",
+      "shows": 2989,
+      "actual_occ_pct": 7.17,
+      "base_mae_pp": 6.77,
+      "hgb_mae_pp": 4.03,
+      "gain_pct": 40.47
+    }
+  ],
+  "q4_error_by_genre": [
+    {
+      "genre": "Hoạt hình",
+      "shows": 4891,
+      "actual_occ_pct": 7.41,
+      "base_mae_pp": 6.96,
+      "hgb_mae_pp": 3.86,
+      "gain_pct": 44.54
+    },
+    {
+      "genre": "Hài",
+      "shows": 4093,
+      "actual_occ_pct": 6.5,
+      "base_mae_pp": 5.97,
+      "hgb_mae_pp": 3.62,
+      "gain_pct": 39.42
+    },
+    {
+      "genre": "Hành động",
+      "shows": 6065,
+      "actual_occ_pct": 7.64,
+      "base_mae_pp": 6.62,
+      "hgb_mae_pp": 4.45,
+      "gain_pct": 32.73
+    },
+    {
+      "genre": "Khoa học viễn tưởng",
+      "shows": 2430,
+      "actual_occ_pct": 7.21,
+      "base_mae_pp": 6.58,
+      "hgb_mae_pp": 4.44,
+      "gain_pct": 32.45
+    },
+    {
+      "genre": "Kinh dị",
+      "shows": 6448,
+      "actual_occ_pct": 8.35,
+      "base_mae_pp": 8.02,
+      "hgb_mae_pp": 4.37,
+      "gain_pct": 45.59
+    },
+    {
+      "genre": "Tâm lý – gia đình",
+      "shows": 1665,
+      "actual_occ_pct": 6.32,
+      "base_mae_pp": 6.88,
+      "hgb_mae_pp": 3.83,
+      "gain_pct": 44.25
+    },
+    {
+      "genre": "Tình cảm",
+      "shows": 1903,
+      "actual_occ_pct": 5.29,
+      "base_mae_pp": 5.89,
+      "hgb_mae_pp": 3.56,
+      "gain_pct": 39.59
+    }
+  ],
+  "q4_error_by_time_slot": [
+    {
+      "time_slot": "Chiều (12h–17h)",
+      "shows": 10212,
+      "actual_occ_pct": 6.52,
+      "base_mae_pp": 6.26,
+      "hgb_mae_pp": 3.75,
+      "gain_pct": 40.06
+    },
+    {
+      "time_slot": "Giờ vàng (18h–21h)",
+      "shows": 8464,
+      "actual_occ_pct": 12.52,
+      "base_mae_pp": 11.37,
+      "hgb_mae_pp": 6.59,
+      "gain_pct": 42.04
+    },
+    {
+      "time_slot": "Khuya (≥22h)",
+      "shows": 4232,
+      "actual_occ_pct": 3.38,
+      "base_mae_pp": 3.4,
+      "hgb_mae_pp": 2.19,
+      "gain_pct": 35.73
+    },
+    {
+      "time_slot": "Sáng (<12h)",
+      "shows": 4587,
+      "actual_occ_pct": 3.13,
+      "base_mae_pp": 3.16,
+      "hgb_mae_pp": 2.07,
+      "gain_pct": 34.6
+    }
+  ],
+  "censored_demand": {
+    "sold_out_shows_count": 4081,
+    "sold_out_pct_of_all_shows": 1.86,
+    "sold_out_total_seats": 477400,
+    "sold_out_by_screen_type": [
+      {
+        "screen_type": "2D",
+        "sold_out_shows": 3851,
+        "avg_seats": 112.4
+      },
+      {
+        "screen_type": "3D",
+        "sold_out_shows": 175,
+        "avg_seats": 165.4
+      },
+      {
+        "screen_type": "Màn hình lớn",
+        "sold_out_shows": 55,
+        "avg_seats": 281.1
+      }
+    ],
+    "avg_ticket_price_sold_out_vnd": 84349.0,
+    "avg_linked_cc_per_ticket_sold_out_vnd": 15585.0,
+    "avg_total_rev_per_ticket_linked_vnd": 99934.0,
+    "avg_total_rev_per_ticket_with_alloc_vnd": 105696.0,
+    "method1_matched_peer_excess_tickets": 41204,
+    "method1_matched_peer_rev_linked_bil": 4.12,
+    "method1_matched_peer_rev_alloc_bil": 4.36,
+    "method1_median_peer_excess_pct": 18.0,
+    "sensitivity_15pct_tickets": 71610,
+    "sensitivity_15pct_rev_alloc_bil": 7.57,
+    "sensitivity_21pct_tickets": 100254,
+    "sensitivity_21pct_rev_alloc_bil": 10.6,
+    "sensitivity_30pct_tickets": 143220,
+    "sensitivity_30pct_rev_alloc_bil": 15.14,
+    "booking_velocity_evidence": {
+      "early_6h_share_busy_uncensored_60_98pct": 36.72,
+      "early_6h_share_sold_out": 36.03,
+      "median_lead_hr_busy_uncensored": 1.6,
+      "median_lead_hr_sold_out": 1.35,
+      "method1_velocity_excess_tickets": 41204,
+      "method1_velocity_rev_linked_bil": 4.12,
+      "method1_velocity_rev_alloc_bil": 4.36
+    },
+    "paired_180_vs_90_room_check": {
+      "matched_pairs_over90": 143,
+      "median_excess_pct": 10.0
+    }
+  },
+  "schedule_C02_1week": {
+    "pilot_cinema": "Galaxy Tân Bình (C02)",
+    "week": "2025-10-06 → 2025-10-12",
+    "actual_shows": 226,
+    "proposed_shows": 205,
+    "trimmed_dead_late_shows": 21,
+    "room_reassignments": 178,
+    "holdover_slots_upgraded": 14,
+    "partner_shows_actual": 97,
+    "partner_shows_proposed": 97,
+    "constraints_verified": {
+      "hard_overlaps_lt25min": 0,
+      "min_turnaround_gap_min": 25.0,
+      "earliest_start": "09:00",
+      "latest_start": "22:10",
+      "operating_hours_0830_2330_ok": true,
+      "all_seats_respected": true,
+      "partner_quota_preserved": true,
+      "status": "PASS"
+    },
+    "actual_week_tickets": 3832,
+    "actual_week_occ_pct": 12.74,
+    "actual_week_sold_out_shows": 3,
+    "actual_week_rev_linked_mil": 349.14,
+    "actual_week_rev_alloc_mil": 370.94,
+    "model_baseline_room_tickets": 3962.0,
+    "model_optimized_room_tickets": 4212.0,
+    "model_optimized_occ_pct": 12.36,
+    "model_baseline_rev_alloc_mil": 379.2,
+    "model_optimized_rev_alloc_mil": 400.97,
+    "model_optimized_rev_linked_mil": 381.22,
+    "fair_reallocation_ticket_lift_pct": 6.31,
+    "fair_reallocation_rev_lift_pct": 5.74,
+    "fair_reallocation_rev_lift_mil_per_week": 21.77,
+    "note_honest_comparison": "So sánh công bằng (apples-to-apples) giữa lịch tối ưu và lịch gốc trên cùng mô hình nhu cầu 7 ngày (huấn luyện trước Q4/2025, có chiết khấu biên 85% cho suất tăng cường) — 0% rò rỉ dữ liệu, 0 vi phạm ràng buộc vận hành."
+  }
+}

@@ -1,0 +1,1430 @@
+{
+  "generated_at": "2026-12-15 13:32:45",
+  "q1_by_cinema": [
+    {
+      "cinema_id": "C01",
+      "cinema_name": "Galaxy Trung Tâm",
+      "city": "TP.HCM",
+      "shows": 28536,
+      "tickets": 615350,
+      "avg_occ_pct": 19.55,
+      "sold_out_shows": 1225,
+      "sold_out_pct": 4.29,
+      "tk_rev_bil": 48.71,
+      "linked_cc_bil": 9.45,
+      "total_rev_bil": 61.68,
+      "rev_per_show": 2161350.78
+    },
+    {
+      "cinema_id": "C02",
+      "cinema_name": "Galaxy Tân Bình",
+      "city": "TP.HCM",
+      "shows": 23809,
+      "tickets": 462941,
+      "avg_occ_pct": 14.24,
+      "sold_out_shows": 517,
+      "sold_out_pct": 2.17,
+      "tk_rev_bil": 36.79,
+      "linked_cc_bil": 7.18,
+      "total_rev_bil": 46.62,
+      "rev_per_show": 1958139.19
+    },
+    {
+      "cinema_id": "C05",
+      "cinema_name": "Galaxy Thủ Đức",
+      "city": "TP.HCM",
+      "shows": 28582,
+      "tickets": 495407,
+      "avg_occ_pct": 13.71,
+      "sold_out_shows": 548,
+      "sold_out_pct": 1.92,
+      "tk_rev_bil": 41.64,
+      "linked_cc_bil": 7.68,
+      "total_rev_bil": 52.16,
+      "rev_per_show": 1824903.02
+    },
+    {
+      "cinema_id": "C09",
+      "cinema_name": "Galaxy Long Biên",
+      "city": "Hà Nội",
+      "shows": 23826,
+      "tickets": 419503,
+      "avg_occ_pct": 12.67,
+      "sold_out_shows": 395,
+      "sold_out_pct": 1.66,
+      "tk_rev_bil": 35.83,
+      "linked_cc_bil": 6.5,
+      "total_rev_bil": 44.75,
+      "rev_per_show": 1878279.61
+    },
+    {
+      "cinema_id": "C03",
+      "cinema_name": "Galaxy Gò Vấp",
+      "city": "TP.HCM",
+      "shows": 23786,
+      "tickets": 418893,
+      "avg_occ_pct": 12.37,
+      "sold_out_shows": 373,
+      "sold_out_pct": 1.57,
+      "tk_rev_bil": 35.62,
+      "linked_cc_bil": 6.53,
+      "total_rev_bil": 44.55,
+      "rev_per_show": 1872802.49
+    },
+    {
+      "cinema_id": "C07",
+      "cinema_name": "Galaxy Đà Nẵng",
+      "city": "Đà Nẵng",
+      "shows": 23849,
+      "tickets": 385620,
+      "avg_occ_pct": 12.12,
+      "sold_out_shows": 351,
+      "sold_out_pct": 1.47,
+      "tk_rev_bil": 30.71,
+      "linked_cc_bil": 5.92,
+      "total_rev_bil": 38.84,
+      "rev_per_show": 1628562.58
+    },
+    {
+      "cinema_id": "C04",
+      "cinema_name": "Galaxy Bình Tân",
+      "city": "TP.HCM",
+      "shows": 23777,
+      "tickets": 410152,
+      "avg_occ_pct": 11.4,
+      "sold_out_shows": 297,
+      "sold_out_pct": 1.25,
+      "tk_rev_bil": 32.67,
+      "linked_cc_bil": 6.39,
+      "total_rev_bil": 41.39,
+      "rev_per_show": 1740671.11
+    },
+    {
+      "cinema_id": "C06",
+      "cinema_name": "Galaxy Biên Hòa",
+      "city": "Đồng Nai",
+      "shows": 19050,
+      "tickets": 307748,
+      "avg_occ_pct": 9.88,
+      "sold_out_shows": 185,
+      "sold_out_pct": 0.97,
+      "tk_rev_bil": 26.98,
+      "linked_cc_bil": 4.79,
+      "total_rev_bil": 33.53,
+      "rev_per_show": 1760120.16
+    },
+    {
+      "cinema_id": "C08",
+      "cinema_name": "Galaxy Cần Thơ",
+      "city": "Cần Thơ",
+      "shows": 23802,
+      "tickets": 363584,
+      "avg_occ_pct": 9.18,
+      "sold_out_shows": 190,
+      "sold_out_pct": 0.8,
+      "tk_rev_bil": 31.02,
+      "linked_cc_bil": 5.69,
+      "total_rev_bil": 38.82,
+      "rev_per_show": 1630834.55
+    }
+  ],
+  "q1_by_screen": [
+    {
+      "screen_type": "2D",
+      "shows": 152362,
+      "avg_seats": 130.0,
+      "tickets": 2982307,
+      "avg_occ_pct": 16.0,
+      "sold_out_pct": 2.53,
+      "rev_per_show_linked": 1821481.54,
+      "rev_per_show_alloc": 1933712.16
+    },
+    {
+      "screen_type": "3D",
+      "shows": 23806,
+      "avg_seats": 168.0,
+      "tickets": 398153,
+      "avg_occ_pct": 10.05,
+      "sold_out_pct": 0.74,
+      "rev_per_show_linked": 2040005.17,
+      "rev_per_show_alloc": 2136324.41
+    },
+    {
+      "screen_type": "Màn hình lớn",
+      "shows": 42849,
+      "avg_seats": 286.69,
+      "tickets": 498738,
+      "avg_occ_pct": 4.09,
+      "sold_out_pct": 0.13,
+      "rev_per_show_linked": 1260360.55,
+      "rev_per_show_alloc": 1326722.63
+    }
+  ],
+  "q1_by_dow": [
+    {
+      "dow": 0,
+      "shows": 30566,
+      "avg_tickets": 12.51,
+      "avg_occ_pct": 9.28,
+      "sold_out_pct": 0.68,
+      "rev_per_show": 1304746.58,
+      "dow_name": "Thứ 2"
+    },
+    {
+      "dow": 1,
+      "shows": 30582,
+      "avg_tickets": 17.61,
+      "avg_occ_pct": 13.05,
+      "sold_out_pct": 1.58,
+      "rev_per_show": 1254776.7,
+      "dow_name": "Thứ 3"
+    },
+    {
+      "dow": 2,
+      "shows": 30545,
+      "avg_tickets": 11.15,
+      "avg_occ_pct": 8.3,
+      "sold_out_pct": 0.58,
+      "rev_per_show": 1168509.28,
+      "dow_name": "Thứ 4"
+    },
+    {
+      "dow": 3,
+      "shows": 30210,
+      "avg_tickets": 10.45,
+      "avg_occ_pct": 7.76,
+      "sold_out_pct": 0.44,
+      "rev_per_show": 1089726.48,
+      "dow_name": "Thứ 5"
+    },
+    {
+      "dow": 4,
+      "shows": 30138,
+      "avg_tickets": 19.34,
+      "avg_occ_pct": 14.19,
+      "sold_out_pct": 2.15,
+      "rev_per_show": 2000021.7,
+      "dow_name": "Thứ 6"
+    },
+    {
+      "dow": 5,
+      "shows": 33488,
+      "avg_tickets": 26.21,
+      "avg_occ_pct": 19.13,
+      "sold_out_pct": 3.91,
+      "rev_per_show": 2975909.04,
+      "dow_name": "Thứ 7"
+    },
+    {
+      "dow": 6,
+      "shows": 33488,
+      "avg_tickets": 25.12,
+      "avg_occ_pct": 18.29,
+      "sold_out_pct": 3.35,
+      "rev_per_show": 2852640.2,
+      "dow_name": "Chủ nhật"
+    }
+  ],
+  "q1_by_time_slot": [
+    {
+      "time_slot": "Chiều (12h–17h)",
+      "shows": 81141,
+      "avg_tickets": 16.16,
+      "avg_occ_pct": 12.2,
+      "sold_out_pct": 1.12,
+      "rev_per_show": 1567333.26
+    },
+    {
+      "time_slot": "Giờ vàng (18h–21h)",
+      "shows": 67252,
+      "avg_tickets": 29.23,
+      "avg_occ_pct": 21.21,
+      "sold_out_pct": 4.33,
+      "rev_per_show": 3148125.16
+    },
+    {
+      "time_slot": "Khuya (≥22h)",
+      "shows": 33626,
+      "avg_tickets": 8.64,
+      "avg_occ_pct": 6.34,
+      "sold_out_pct": 0.56,
+      "rev_per_show": 934265.74
+    },
+    {
+      "time_slot": "Sáng (<12h)",
+      "shows": 36998,
+      "avg_tickets": 8.42,
+      "avg_occ_pct": 6.0,
+      "sold_out_pct": 0.19,
+      "rev_per_show": 865506.47
+    }
+  ],
+  "q1_by_movie_age": [
+    {
+      "age_bucket": "Tuần 1",
+      "shows": 58591,
+      "avg_tickets": 30.46,
+      "avg_occ_pct": 22.28,
+      "sold_out_pct": 4.86,
+      "rev_per_show": 3172660.22
+    },
+    {
+      "age_bucket": "Tuần 2",
+      "shows": 44378,
+      "avg_tickets": 20.36,
+      "avg_occ_pct": 15.02,
+      "sold_out_pct": 1.72,
+      "rev_per_show": 2102039.49
+    },
+    {
+      "age_bucket": "Tuần 3",
+      "shows": 33289,
+      "avg_tickets": 15.03,
+      "avg_occ_pct": 11.18,
+      "sold_out_pct": 0.82,
+      "rev_per_show": 1548151.6
+    },
+    {
+      "age_bucket": "Tuần 4",
+      "shows": 25163,
+      "avg_tickets": 11.5,
+      "avg_occ_pct": 8.53,
+      "sold_out_pct": 0.39,
+      "rev_per_show": 1187689.39
+    },
+    {
+      "age_bucket": "Tuần 5",
+      "shows": 18919,
+      "avg_tickets": 9.47,
+      "avg_occ_pct": 6.93,
+      "sold_out_pct": 0.33,
+      "rev_per_show": 986005.61
+    },
+    {
+      "age_bucket": "Tuần 6+",
+      "shows": 38677,
+      "avg_tickets": 5.74,
+      "avg_occ_pct": 4.18,
+      "sold_out_pct": 0.09,
+      "rev_per_show": 596742.21
+    }
+  ],
+  "q1_by_genre": [
+    {
+      "genre": "Kinh dị",
+      "shows": 41629,
+      "avg_tickets": 20.94,
+      "avg_occ_pct": 15.37,
+      "sold_out_pct": 2.95,
+      "rev_per_show": 2157020.3
+    },
+    {
+      "genre": "Hoạt hình",
+      "shows": 44035,
+      "avg_tickets": 18.93,
+      "avg_occ_pct": 13.79,
+      "sold_out_pct": 2.1,
+      "rev_per_show": 2014859.26
+    },
+    {
+      "genre": "Tâm lý – gia đình",
+      "shows": 21662,
+      "avg_tickets": 18.31,
+      "avg_occ_pct": 13.75,
+      "sold_out_pct": 1.75,
+      "rev_per_show": 1879809.91
+    },
+    {
+      "genre": "Tình cảm",
+      "shows": 22456,
+      "avg_tickets": 17.95,
+      "avg_occ_pct": 12.99,
+      "sold_out_pct": 1.86,
+      "rev_per_show": 1896527.41
+    },
+    {
+      "genre": "Hành động",
+      "shows": 51990,
+      "avg_tickets": 16.83,
+      "avg_occ_pct": 12.48,
+      "sold_out_pct": 1.49,
+      "rev_per_show": 1711339.96
+    },
+    {
+      "genre": "Khoa học viễn tưởng",
+      "shows": 18405,
+      "avg_tickets": 14.88,
+      "avg_occ_pct": 11.08,
+      "sold_out_pct": 1.17,
+      "rev_per_show": 1538779.44
+    },
+    {
+      "genre": "Hài",
+      "shows": 18840,
+      "avg_tickets": 11.96,
+      "avg_occ_pct": 8.6,
+      "sold_out_pct": 0.74,
+      "rev_per_show": 1231886.48
+    }
+  ],
+  "q1_by_month": [
+    {
+      "ym": "2024-01",
+      "shows": 9302,
+      "tickets": 115491,
+      "avg_occ_pct": 9.39,
+      "total_rev_bil": 12.9
+    },
+    {
+      "ym": "2024-02",
+      "shows": 8670,
+      "tickets": 288922,
+      "avg_occ_pct": 23.8,
+      "total_rev_bil": 31.58
+    },
+    {
+      "ym": "2024-03",
+      "shows": 9327,
+      "tickets": 243271,
+      "avg_occ_pct": 19.45,
+      "total_rev_bil": 26.47
+    },
+    {
+      "ym": "2024-04",
+      "shows": 9002,
+      "tickets": 163296,
+      "avg_occ_pct": 13.09,
+      "total_rev_bil": 17.86
+    },
+    {
+      "ym": "2024-05",
+      "shows": 9265,
+      "tickets": 188019,
+      "avg_occ_pct": 14.9,
+      "total_rev_bil": 20.62
+    },
+    {
+      "ym": "2024-06",
+      "shows": 9019,
+      "tickets": 255375,
+      "avg_occ_pct": 20.92,
+      "total_rev_bil": 26.49
+    },
+    {
+      "ym": "2024-07",
+      "shows": 9241,
+      "tickets": 228816,
+      "avg_occ_pct": 18.42,
+      "total_rev_bil": 23.12
+    },
+    {
+      "ym": "2024-08",
+      "shows": 9275,
+      "tickets": 146808,
+      "avg_occ_pct": 11.72,
+      "total_rev_bil": 15.18
+    },
+    {
+      "ym": "2024-09",
+      "shows": 9065,
+      "tickets": 102466,
+      "avg_occ_pct": 8.45,
+      "total_rev_bil": 10.6
+    },
+    {
+      "ym": "2024-10",
+      "shows": 9245,
+      "tickets": 102253,
+      "avg_occ_pct": 8.19,
+      "total_rev_bil": 10.42
+    },
+    {
+      "ym": "2024-11",
+      "shows": 8979,
+      "tickets": 105505,
+      "avg_occ_pct": 8.59,
+      "total_rev_bil": 10.93
+    },
+    {
+      "ym": "2024-12",
+      "shows": 9283,
+      "tickets": 202206,
+      "avg_occ_pct": 15.86,
+      "total_rev_bil": 20.65
+    },
+    {
+      "ym": "2025-01",
+      "shows": 9315,
+      "tickets": 212099,
+      "avg_occ_pct": 16.88,
+      "total_rev_bil": 22.02
+    },
+    {
+      "ym": "2025-02",
+      "shows": 8385,
+      "tickets": 133687,
+      "avg_occ_pct": 11.68,
+      "total_rev_bil": 13.44
+    },
+    {
+      "ym": "2025-03",
+      "shows": 9308,
+      "tickets": 134178,
+      "avg_occ_pct": 10.72,
+      "total_rev_bil": 13.74
+    },
+    {
+      "ym": "2025-04",
+      "shows": 9019,
+      "tickets": 201566,
+      "avg_occ_pct": 16.09,
+      "total_rev_bil": 20.54
+    },
+    {
+      "ym": "2025-05",
+      "shows": 9315,
+      "tickets": 166723,
+      "avg_occ_pct": 13.08,
+      "total_rev_bil": 17.17
+    },
+    {
+      "ym": "2025-06",
+      "shows": 8956,
+      "tickets": 113279,
+      "avg_occ_pct": 9.37,
+      "total_rev_bil": 11.39
+    },
+    {
+      "ym": "2025-07",
+      "shows": 9252,
+      "tickets": 131311,
+      "avg_occ_pct": 10.43,
+      "total_rev_bil": 13.0
+    },
+    {
+      "ym": "2025-08",
+      "shows": 9293,
+      "tickets": 176042,
+      "avg_occ_pct": 13.82,
+      "total_rev_bil": 17.92
+    },
+    {
+      "ym": "2025-09",
+      "shows": 9006,
+      "tickets": 195542,
+      "avg_occ_pct": 16.05,
+      "total_rev_bil": 18.98
+    },
+    {
+      "ym": "2025-10",
+      "shows": 9226,
+      "tickets": 123836,
+      "avg_occ_pct": 9.94,
+      "total_rev_bil": 12.47
+    },
+    {
+      "ym": "2025-11",
+      "shows": 9015,
+      "tickets": 61569,
+      "avg_occ_pct": 5.05,
+      "total_rev_bil": 6.26
+    },
+    {
+      "ym": "2025-12",
+      "shows": 9254,
+      "tickets": 86938,
+      "avg_occ_pct": 6.91,
+      "total_rev_bil": 8.56
+    }
+  ],
+  "q1_by_season_holiday": [
+    {
+      "season_period": "Tết Nguyên Đán",
+      "shows": 4845,
+      "avg_tickets": 41.01,
+      "avg_occ_pct": 28.9,
+      "sold_out_pct": 12.03,
+      "rev_per_show": 4447141.38
+    },
+    {
+      "season_period": "Lễ Quốc gia (30/4, 2/9, 1/1, Giỗ Tổ)",
+      "shows": 7656,
+      "avg_tickets": 24.64,
+      "avg_occ_pct": 17.84,
+      "sold_out_pct": 3.03,
+      "rev_per_show": 2652020.51
+    },
+    {
+      "season_period": "Nghỉ hè (T6–T8)",
+      "shows": 54070,
+      "avg_tickets": 18.86,
+      "avg_occ_pct": 13.94,
+      "sold_out_pct": 1.95,
+      "rev_per_show": 1914739.93
+    },
+    {
+      "season_period": "Ngày thường (ngoài lễ/hè)",
+      "shows": 152446,
+      "avg_tickets": 16.22,
+      "avg_occ_pct": 11.95,
+      "sold_out_pct": 1.45,
+      "rev_per_show": 1685515.34
+    }
+  ],
+  "q3_claims_deep": [
+    {
+      "id": "C1",
+      "speaker": "Trưởng nhóm Lập lịch",
+      "claim": "Phòng lớn phải ưu tiên phim đối tác; điều đó không ảnh hưởng doanh thu vì khách sẽ chọn suất khác.",
+      "verdict": "BỊ BÁC BỎ",
+      "evidence_type": "FACT + CORRELATION",
+      "test_used": "Welch t-test & Mann-Whitney U + Kiểm tra trùng thời điểm hết vé phòng nhỏ",
+      "stat": "Welch t = -35.49, p = 4.22e-267, p_Holm = 1.27e-266",
+      "key_numbers": "Phim đối tác chiếm 66.27% suất phòng lớn nhưng lấp đầy chỉ 2.86% (vs 6.5% phim không đối tác); có 3,017 suất phòng nhỏ bán hết vé đúng lúc phòng lớn cùng rạp-giờ lấp đầy <10%."
+    },
+    {
+      "id": "C2",
+      "speaker": "Quản lý Galaxy Trung Tâm",
+      "claim": "Suất 22h trở đi ngày thường vẫn nên giữ vì là dấu hiệu rạp phục vụ cả ngày.",
+      "verdict": "BỊ BÁC BỎ (về hiệu quả doanh thu; thiếu chi phí biên điện/nhân sự để chốt hòa vốn)",
+      "evidence_type": "FACT (thiếu dữ liệu chi phí biên để tính lỗ ròng chính xác)",
+      "test_used": "Welch t-test & Mann-Whitney U (suất ≥22h vs <22h ngày thường T2–T6)",
+      "stat": "Welch t = -154.32, p = 0.00e+00, p_Holm = 0.00e+00",
+      "key_numbers": "Suất ≥22h ngày thường (24,058 suất) chỉ đạt 2.66% lấp đầy (3.6 vé/suất, 352,973đ/suất vs 1,552,175đ/suất); 85.26% số suất có lấp đầy <5%."
+    },
+    {
+      "id": "C3",
+      "speaker": "Trưởng nhóm Marketing",
+      "claim": "Vé 45k thứ Ba là chương trình thành công nhất: số vé tăng, doanh thu tăng.",
+      "verdict": "ỦNG HỘ MỘT PHẦN (Vé tăng mạnh +8,23 vé/suất theo DiD, nhưng tổng DT/suất không tăng [-39k đến -55kđ/suất, p>0,22] do bắp nước/vé giảm)",
+      "evidence_type": "CAUSAL EVIDENCE (DiD có kiểm định xu hướng song song tiền can thiệp T1–T5/2024)",
+      "test_used": "Difference-in-Differences (2D Thứ 3 vs T2/4/5) + Parallel Pre-Trend Test + Kiểm tra ăn thịt T2/T4",
+      "stat": "DiD vé = +8.23 vé/suất; DiD tổng DT (alloc) = +-54,795đ/suất (z = -1.22, p_Holm = 2.23e-01); Pre-trend p = 0.7345",
+      "key_numbers": "DiD chuẩn 2D Thứ 3 vs T2/4/5 (Pre-trend p=0,7345 ĐẠT): Số vé tăng +8,23 vé/suất (p<1e-60), lấp đầy tăng +6,70 đ%; tuy nhiên DT vé đi ngang (-8.029đ, p=0,816) và bắp nước nối trực tiếp giảm -31.233đ/suất (p=0,00022; bắp nước/vé Thứ 3 giảm từ 17,825đ xuống 8,541đ), khiến tổng DT/suất đạt -39.262đ (linked, p=0,352) đến -54.795đ (alloc, p=0,223). Không có dấu hiệu ăn thịt T2/T4."
+    },
+    {
+      "id": "C4",
+      "speaker": "Trưởng nhóm Ứng dụng",
+      "claim": "Khách đặt vé online vẫn mua bắp nước như khách mua tại quầy.",
+      "verdict": "BỊ BÁC BỎ (vững ngay cả khi kiểm định độ nhạy gán 50% bắp nước không nối được cho Online)",
+      "evidence_type": "FACT + SENSITIVITY CHECK",
+      "test_used": "Chi-square test (2,113,414 đơn đặt) + Sensitivity Analysis 27,01% giao dịch không có booking_id",
+      "stat": "Chi2 = 132643.68, p = 0.00e+00, p_Holm = 0.00e+00",
+      "key_numbers": "Nối trực tiếp: Online attach 13.63% (9,042đ/vé) vs Quầy 34.9% (23,189đ/vé). Kể cả gán 50% giao dịch không nối cho Online, Online (14,316đ/vé) vẫn thấp hơn Quầy (29,467đ/vé). Kết hợp Q7: 1.056 đánh giá phàn nàn 'Không đặt trước bắp nước được trên app'."
+    },
+    {
+      "id": "C5",
+      "speaker": "Quản lý Galaxy Đà Nẵng",
+      "claim": "Đánh giá xấu năm 2025 là do vài khách khó tính, không phản ánh chất lượng rạp.",
+      "verdict": "BỊ BÁC BỎ HOÀN TOÀN",
+      "evidence_type": "FACT (Bất thường hệ thống theo thời gian & chủ đề kỹ thuật)",
+      "test_used": "Chi-square test tỷ lệ lỗi kỹ thuật giai đoạn T3–T6/2025 vs giai đoạn thường tại C07 + So sánh 9 rạp",
+      "stat": "Chi2 = 1024.7, p = 7.67e-225, p_Holm = 1.53e-224",
+      "key_numbers": "C07 là rạp duy nhất tăng vọt +36,5% tổng lượng đánh giá năm 2025 (1.623 → 2.215); riêng 4 tháng T3–T6/2025 bùng nổ 261–288 đánh giá/tháng (gấp đôi nền ~135), tỷ lệ ≤2 sao đỉnh 53,52% (T5/2025) tập trung dày đặc lỗi Máy chiếu/Màn hình mờ/Âm thanh rè (346 phản ánh tiêu cực chỉ trong 4 tháng!)."
+    },
+    {
+      "id": "C6",
+      "speaker": "Trưởng nhóm Dữ liệu",
+      "claim": "Số vé bán ra là nhu cầu thật; dự báo chỉ cần dựa vào số vé các tuần trước.",
+      "verdict": "BỊ BÁC BỎ HOÀN TOÀN",
+      "evidence_type": "FACT (Kiểm chứng trên Holdout Q4/2025 & Phân tích nhu cầu bị cắt)",
+      "test_used": "3-Fold Rolling Time-Series CV + Out-of-Sample Holdout Q4/2025 (27.495 suất) + Matched-Peer Censored Demand",
+      "stat": "HistGB MAE = 4.1 đ% vs Baseline = 6.87 đ% (cải thiện +40.32% ≥ ngưỡng 15%)",
+      "key_numbers": "4.497 suất bán hết vé (2,05%) bị cắt trần sức chứa; tốc độ đặt sớm ≥6h trước chiếu của suất hết vé đạt 36.0% vs 36.7% ở suất bận chưa hết ghế, ước tính mất ~41,204 vé (pp tốc độ đặt sớm) / 71,610–143,220 vé (độ nhạy 15%–30%). Mô hình HistGB giảm MAE Q4/2025 từ 6,87 đ% xuống 4,10 đ% (+40,32%, vượt ngưỡng 15%)."
+    },
+    {
+      "id": "C7",
+      "speaker": "Giám đốc Khối",
+      "claim": "Tôi chỉ muốn biết tuần sau nên xếp lịch thế nào để bán được nhiều hơn.",
+      "verdict": "ĐƯỢC ĐÁP ỨNG BẰNG LỊCH CHIẾU TỐI ƯU CÓ KIỂM CHỨNG RÀNG BUỘC",
+      "evidence_type": "DECISION OUTPUT (Mô phỏng kiểm chứng ràng buộc 100% PASS)",
+      "test_used": "Tối ưu phân bổ phòng dựa trên dự báo 7 ngày (không rò rỉ Q4/2025) tại Galaxy Tân Bình (C02)",
+      "stat": "100% PASS ràng buộc (0 chồng lấn <25p, 09:00–22:10, giữ nguyên 97/97 suất đối tác)",
+      "key_numbers": "Lịch tối ưu 1 tuần tại Galaxy Tân Bình (C02, 06–12/10/2025): đổi phòng 178 lượt, cắt 21 suất khuya <6 vé, nâng cấp 14 suất phim cũ yếu → tăng dự kiến +6.31% vé và +21.77 triệu VNĐ/tuần/rạp (+5.74%) trên cùng hàm dự báo không rò rỉ."
+    }
+  ],
+  "q4_room_mismatch": {
+    "large_screen_total_shows": 42849,
+    "large_screen_partner_shows": 28394,
+    "large_screen_partner_share_pct": 66.27,
+    "large_partner_avg_occ_pct": 2.86,
+    "large_nonpartner_avg_occ_pct": 6.5,
+    "large_partner_rev_per_show": 922725.0,
+    "large_nonpartner_rev_per_show": 2120297.0,
+    "large_shows_under_5pct_occ": 33446,
+    "large_shows_under_5pct_share": 78.06,
+    "simultaneous_small_soldout_while_large_lt10pct": 3017,
+    "welch_t": -35.49,
+    "welch_p": 4.223173035697984e-267,
+    "mannwhitney_p": 0.0
+  },
+  "q5_by_channel": [
+    {
+      "booking_channel": "Quầy",
+      "bookings": 965011,
+      "tickets": 1771002,
+      "attach_rate_pct": 34.9,
+      "total_cc_rev": 41067960000.0,
+      "cc_per_ticket": 23189.0
+    },
+    {
+      "booking_channel": "Ví điện tử đối tác",
+      "bookings": 231198,
+      "tickets": 423687,
+      "attach_rate_pct": 13.62,
+      "total_cc_rev": 3833624000.0,
+      "cc_per_ticket": 9048.0
+    },
+    {
+      "booking_channel": "Website",
+      "bookings": 286850,
+      "tickets": 526857,
+      "attach_rate_pct": 13.67,
+      "total_cc_rev": 4770438000.0,
+      "cc_per_ticket": 9055.0
+    },
+    {
+      "booking_channel": "Ứng dụng",
+      "bookings": 630355,
+      "tickets": 1157652,
+      "attach_rate_pct": 13.61,
+      "total_cc_rev": 10457915000.0,
+      "cc_per_ticket": 9034.0
+    }
+  ],
+  "q5_by_dow": [
+    {
+      "dow": 0,
+      "tickets": 382519,
+      "linked_cc_per_ticket": 17045.0,
+      "total_cc_per_ticket_sens": 23376.0,
+      "dow_name": "Thứ 2"
+    },
+    {
+      "dow": 1,
+      "tickets": 538489,
+      "linked_cc_per_ticket": 10276.0,
+      "total_cc_per_ticket_sens": 14100.0,
+      "dow_name": "Thứ 3"
+    },
+    {
+      "dow": 2,
+      "tickets": 340693,
+      "linked_cc_per_ticket": 17321.0,
+      "total_cc_per_ticket_sens": 23706.0,
+      "dow_name": "Thứ 4"
+    },
+    {
+      "dow": 3,
+      "tickets": 315698,
+      "linked_cc_per_ticket": 17217.0,
+      "total_cc_per_ticket_sens": 23796.0,
+      "dow_name": "Thứ 5"
+    },
+    {
+      "dow": 4,
+      "tickets": 582988,
+      "linked_cc_per_ticket": 16923.0,
+      "total_cc_per_ticket_sens": 23263.0,
+      "dow_name": "Thứ 6"
+    },
+    {
+      "dow": 5,
+      "tickets": 877618,
+      "linked_cc_per_ticket": 15637.0,
+      "total_cc_per_ticket_sens": 21362.0,
+      "dow_name": "Thứ 7"
+    },
+    {
+      "dow": 6,
+      "tickets": 841193,
+      "linked_cc_per_ticket": 15633.0,
+      "total_cc_per_ticket_sens": 21319.0,
+      "dow_name": "Chủ nhật"
+    }
+  ],
+  "q5_by_time_slot": [
+    {
+      "time_slot": "Chiều (12h–17h)",
+      "tickets": 1311211,
+      "linked_cc_per_ticket": 15926.0,
+      "total_cc_per_ticket_sens": 21663.0
+    },
+    {
+      "time_slot": "Giờ vàng (18h–21h)",
+      "tickets": 1966045,
+      "linked_cc_per_ticket": 15645.0,
+      "total_cc_per_ticket_sens": 21380.0
+    },
+    {
+      "time_slot": "Khuya (≥22h)",
+      "tickets": 290467,
+      "linked_cc_per_ticket": 11625.0,
+      "total_cc_per_ticket_sens": 17316.0
+    },
+    {
+      "time_slot": "Sáng (<12h)",
+      "tickets": 311475,
+      "linked_cc_per_ticket": 16411.0,
+      "total_cc_per_ticket_sens": 22141.0
+    }
+  ],
+  "q5_by_genre": [
+    {
+      "genre": "Hoạt hình",
+      "tickets": 833708,
+      "linked_cc_per_ticket": 18235.0,
+      "total_cc_per_ticket_sens": 24224.0
+    },
+    {
+      "genre": "Tình cảm",
+      "tickets": 403046,
+      "linked_cc_per_ticket": 15485.0,
+      "total_cc_per_ticket_sens": 21433.0
+    },
+    {
+      "genre": "Khoa học viễn tưởng",
+      "tickets": 273916,
+      "linked_cc_per_ticket": 15077.0,
+      "total_cc_per_ticket_sens": 20769.0
+    },
+    {
+      "genre": "Tâm lý – gia đình",
+      "tickets": 396648,
+      "linked_cc_per_ticket": 14871.0,
+      "total_cc_per_ticket_sens": 20632.0
+    },
+    {
+      "genre": "Kinh dị",
+      "tickets": 871653,
+      "linked_cc_per_ticket": 14734.0,
+      "total_cc_per_ticket_sens": 20390.0
+    },
+    {
+      "genre": "Hài",
+      "tickets": 225261,
+      "linked_cc_per_ticket": 14621.0,
+      "total_cc_per_ticket_sens": 20041.0
+    },
+    {
+      "genre": "Hành động",
+      "tickets": 874966,
+      "linked_cc_per_ticket": 14310.0,
+      "total_cc_per_ticket_sens": 19855.0
+    }
+  ],
+  "q5_sensitivity": {
+    "linked_concession_rev_bil": 60.13,
+    "unlinked_concession_rev_bil": 22.24,
+    "linked_share_pct": 73.0,
+    "online_attach_rate_pct": 13.63,
+    "counter_attach_rate_pct": 34.9,
+    "online_cc_per_tk_linked": 9042.0,
+    "counter_cc_per_tk_linked": 23189.0,
+    "sensitivity_if_50pct_unlinked_to_online": {
+      "online_cc_per_tk": 14316.0,
+      "counter_cc_per_tk": 29467.0,
+      "gap_still_favors_counter": true
+    },
+    "sensitivity_extreme_if_100pct_unlinked_to_online": {
+      "online_cc_per_tk": 19589.0,
+      "counter_cc_per_tk": 23189.0,
+      "gap_still_favors_counter": true
+    },
+    "chi2_stat": 132643.68,
+    "chi2_p": 0.0
+  },
+  "q6_tuesday_did": {
+    "design": "Difference-in-Differences (DiD) trên suất 2D các ngày trong tuần: Thứ 3 (nhóm can thiệp áp giá 45.000đ từ 04/06/2024) vs Thứ 2/4/5 (nhóm đối chứng).",
+    "n_2d_weekday_shows": 84799,
+    "pre_trend_parallel_test_jan_may_2024": {
+      "interaction_slope_tickets_per_month": -0.097,
+      "se": 0.286,
+      "t_stat": -0.34,
+      "p_value": 0.7345,
+      "parallel_trend_holds": true
+    },
+    "did_2d_weekdays_tickets": {
+      "tue_pre": 17.4,
+      "tue_post": 20.28,
+      "ctrl_pre": 16.91,
+      "ctrl_post": 11.56,
+      "did_effect": 8.23,
+      "se": 0.47,
+      "ci95_low": 7.31,
+      "ci95_high": 9.14,
+      "z_stat": 17.59,
+      "p_value": 0.0
+    },
+    "did_2d_weekdays_occ_pct": {
+      "tue_pre": 14.27,
+      "tue_post": 16.67,
+      "ctrl_pre": 13.83,
+      "ctrl_post": 9.52,
+      "did_effect": 6.7,
+      "se": 0.39,
+      "ci95_low": 5.93,
+      "ci95_high": 7.47,
+      "z_stat": 17.09,
+      "p_value": 0.0
+    },
+    "did_2d_weekdays_ticket_rev": {
+      "tue_pre": 1332778.62,
+      "tue_post": 921091.89,
+      "ctrl_pre": 1287464.93,
+      "ctrl_post": 883807.61,
+      "did_effect": -8029.41,
+      "se": 34575.01,
+      "ci95_low": -75796.44,
+      "ci95_high": 59737.62,
+      "z_stat": -0.23,
+      "p_value": 0.816358190299237
+    },
+    "did_2d_weekdays_linked_cc_rev": {
+      "tue_pre": 310182.61,
+      "tue_post": 173202.73,
+      "ctrl_pre": 300692.65,
+      "ctrl_post": 194945.6,
+      "did_effect": -31232.83,
+      "se": 8460.62,
+      "ci95_low": -47815.66,
+      "ci95_high": -14650.01,
+      "z_stat": -3.69,
+      "p_value": 0.00022288960039351657
+    },
+    "did_2d_weekdays_total_rev_linked": {
+      "tue_pre": 1642961.24,
+      "tue_post": 1094294.62,
+      "ctrl_pre": 1588157.58,
+      "ctrl_post": 1078753.21,
+      "did_effect": -39262.24,
+      "se": 42153.81,
+      "ci95_low": -121883.72,
+      "ci95_high": 43359.23,
+      "z_stat": -0.93,
+      "p_value": 0.35164444911989046
+    },
+    "did_2d_weekdays_total_rev_alloc": {
+      "tue_pre": 1762502.18,
+      "tue_post": 1158009.38,
+      "ctrl_pre": 1701328.8,
+      "ctrl_post": 1151630.64,
+      "did_effect": -54794.64,
+      "se": 44981.12,
+      "ci95_low": -142957.63,
+      "ci95_high": 33368.35,
+      "z_stat": -1.22,
+      "p_value": 0.2231594560518868
+    },
+    "did_all_formats_total_rev_alloc": {
+      "tue_pre": 1633311.31,
+      "tue_post": 1154237.25,
+      "ctrl_pre": 2553569.06,
+      "ctrl_post": 1763403.32,
+      "did_effect": 311091.68,
+      "se": 39500.41,
+      "ci95_low": 233670.88,
+      "ci95_high": 388512.48,
+      "z_stat": 7.88,
+      "p_value": 3.3306690738754696e-15
+    },
+    "cannibalization_mon_wed_vs_thu_fri": {
+      "tickets_did": {
+        "tue_pre": 17.49,
+        "tue_post": 12.04,
+        "ctrl_pre": 21.69,
+        "ctrl_post": 15.17,
+        "did_effect": 1.07,
+        "se": 0.43,
+        "ci95_low": 0.23,
+        "ci95_high": 1.91,
+        "z_stat": 2.49,
+        "p_value": 0.012714152219719388
+      },
+      "total_rev_did": {
+        "tue_pre": 1759921.27,
+        "tue_post": 1200372.63,
+        "ctrl_pre": 2171463.76,
+        "ctrl_post": 1497557.35,
+        "did_effect": 114357.77,
+        "se": 43884.62,
+        "ci95_low": 28343.92,
+        "ci95_high": 200371.62,
+        "z_stat": 2.61,
+        "p_value": 0.009164022829379892
+      }
+    },
+    "tue_2d_linked_cc_per_ticket_pre": 17825.0,
+    "tue_2d_linked_cc_per_ticket_post": 8541.0
+  },
+  "q7_reviews": {
+    "total_reviews": 32617,
+    "nine_cinemas_2024_vs_2025": [
+      {
+        "cinema_id": "C01",
+        "cinema_name": "Galaxy Trung Tâm",
+        "reviews_2024": 2438,
+        "reviews_2025": 2453,
+        "vol_change_pct": 0.6,
+        "rating_2024": 3.03,
+        "rating_2025": 3.08,
+        "neg_pct_2024": 44.67,
+        "neg_pct_2025": 42.89,
+        "tech_complaints_2024": 221,
+        "tech_complaints_2025": 245
+      },
+      {
+        "cinema_id": "C02",
+        "cinema_name": "Galaxy Tân Bình",
+        "reviews_2024": 1890,
+        "reviews_2025": 1958,
+        "vol_change_pct": 3.6,
+        "rating_2024": 3.04,
+        "rating_2025": 3.06,
+        "neg_pct_2024": 44.44,
+        "neg_pct_2025": 43.16,
+        "tech_complaints_2024": 174,
+        "tech_complaints_2025": 181
+      },
+      {
+        "cinema_id": "C03",
+        "cinema_name": "Galaxy Gò Vấp",
+        "reviews_2024": 1805,
+        "reviews_2025": 1708,
+        "vol_change_pct": -5.4,
+        "rating_2024": 3.01,
+        "rating_2025": 3.06,
+        "neg_pct_2024": 44.65,
+        "neg_pct_2025": 44.09,
+        "tech_complaints_2024": 184,
+        "tech_complaints_2025": 160
+      },
+      {
+        "cinema_id": "C04",
+        "cinema_name": "Galaxy Bình Tân",
+        "reviews_2024": 1696,
+        "reviews_2025": 1650,
+        "vol_change_pct": -2.7,
+        "rating_2024": 3.04,
+        "rating_2025": 3.08,
+        "neg_pct_2024": 43.81,
+        "neg_pct_2025": 41.15,
+        "tech_complaints_2024": 164,
+        "tech_complaints_2025": 144
+      },
+      {
+        "cinema_id": "C05",
+        "cinema_name": "Galaxy Thủ Đức",
+        "reviews_2024": 1788,
+        "reviews_2025": 1898,
+        "vol_change_pct": 6.2,
+        "rating_2024": 3.04,
+        "rating_2025": 3.01,
+        "neg_pct_2024": 43.51,
+        "neg_pct_2025": 43.26,
+        "tech_complaints_2024": 153,
+        "tech_complaints_2025": 156
+      },
+      {
+        "cinema_id": "C06",
+        "cinema_name": "Galaxy Biên Hòa",
+        "reviews_2024": 1474,
+        "reviews_2025": 1603,
+        "vol_change_pct": 8.8,
+        "rating_2024": 3.08,
+        "rating_2025": 3.07,
+        "neg_pct_2024": 41.38,
+        "neg_pct_2025": 42.3,
+        "tech_complaints_2024": 139,
+        "tech_complaints_2025": 156
+      },
+      {
+        "cinema_id": "C07",
+        "cinema_name": "Galaxy Đà Nẵng",
+        "reviews_2024": 1623,
+        "reviews_2025": 2215,
+        "vol_change_pct": 36.5,
+        "rating_2024": 3.05,
+        "rating_2025": 3.0,
+        "neg_pct_2024": 43.38,
+        "neg_pct_2025": 45.51,
+        "tech_complaints_2024": 145,
+        "tech_complaints_2025": 767
+      },
+      {
+        "cinema_id": "C08",
+        "cinema_name": "Galaxy Cần Thơ",
+        "reviews_2024": 1428,
+        "reviews_2025": 1458,
+        "vol_change_pct": 2.1,
+        "rating_2024": 3.02,
+        "rating_2025": 3.06,
+        "neg_pct_2024": 45.03,
+        "neg_pct_2025": 43.55,
+        "tech_complaints_2024": 127,
+        "tech_complaints_2025": 134
+      },
+      {
+        "cinema_id": "C09",
+        "cinema_name": "Galaxy Long Biên",
+        "reviews_2024": 1752,
+        "reviews_2025": 1780,
+        "vol_change_pct": 1.6,
+        "rating_2024": 3.01,
+        "rating_2025": 3.05,
+        "neg_pct_2024": 44.46,
+        "neg_pct_2025": 44.72,
+        "tech_complaints_2024": 173,
+        "tech_complaints_2025": 172
+      }
+    ],
+    "global_negative_topics": {
+      "Âm thanh / Máy chiếu / Kỹ thuật": 2055,
+      "Ứng dụng / Đặt vé online": 3397,
+      "Bắp nước / Giá cả": 7002,
+      "Vệ sinh / Ghế ngồi / Phòng": 3831,
+      "Lịch chiếu / Hết vé": 1140,
+      "Nhân viên / Dịch vụ": 1638,
+      "Nội dung phim": 1320
+    },
+    "c07_negative_topics_all": {
+      "Âm thanh / Máy chiếu / Kỹ thuật": 495,
+      "Ứng dụng / Đặt vé online": 341,
+      "Bắp nước / Giá cả": 693,
+      "Vệ sinh / Ghế ngồi / Phòng": 371,
+      "Lịch chiếu / Hết vé": 126,
+      "Nhân viên / Dịch vụ": 188,
+      "Nội dung phim": 139
+    },
+    "c07_crisis_mar_jun_2025_topics": {
+      "Âm thanh / Máy chiếu / Kỹ thuật": 346,
+      "Ứng dụng / Đặt vé online": 46,
+      "Bắp nước / Giá cả": 118,
+      "Vệ sinh / Ghế ngồi / Phòng": 64,
+      "Lịch chiếu / Hết vé": 21,
+      "Nhân viên / Dịch vụ": 43,
+      "Nội dung phim": 26
+    },
+    "c07_crisis_stats": {
+      "window": "2025-03 → 2025-06",
+      "crisis_reviews_n": 1116,
+      "crisis_avg_rating": 2.9,
+      "crisis_neg_pct": 49.55,
+      "crisis_tech_share_pct": 58.15,
+      "normal_tech_share_pct": 9.66,
+      "chi2_tech_spike": 1024.7,
+      "p_value_tech_spike": 7.669980667524736e-225,
+      "spearman_tech_vs_rel_occ_lag0": {
+        "rho": -0.679,
+        "p": 0.0003
+      },
+      "spearman_tech_vs_rel_occ_lag1": {
+        "rho": -0.546,
+        "p": 0.007
+      },
+      "spearman_tech_vs_rel_occ_lag2": {
+        "rho": -0.341,
+        "p": 0.1201
+      },
+      "spearman_neg_vs_c07_occ": {
+        "rho": -0.095,
+        "p": 0.6595
+      }
+    },
+    "c07_monthly_series": [
+      {
+        "ym": "2024-01",
+        "reviews_n": 134,
+        "avg_rating": 3.01,
+        "neg_pct": 46.27,
+        "tech_complaints": 10,
+        "c07_occ_pct": 9.15,
+        "other8_occ_pct": 9.42,
+        "c07_vs_other8_gap_pp": -0.27
+      },
+      {
+        "ym": "2024-02",
+        "reviews_n": 122,
+        "avg_rating": 2.98,
+        "neg_pct": 43.44,
+        "tech_complaints": 9,
+        "c07_occ_pct": 24.24,
+        "other8_occ_pct": 23.74,
+        "c07_vs_other8_gap_pp": 0.5
+      },
+      {
+        "ym": "2024-03",
+        "reviews_n": 161,
+        "avg_rating": 2.98,
+        "neg_pct": 44.1,
+        "tech_complaints": 13,
+        "c07_occ_pct": 18.64,
+        "other8_occ_pct": 19.55,
+        "c07_vs_other8_gap_pp": -0.91
+      },
+      {
+        "ym": "2024-04",
+        "reviews_n": 123,
+        "avg_rating": 3.08,
+        "neg_pct": 43.9,
+        "tech_complaints": 14,
+        "c07_occ_pct": 12.96,
+        "other8_occ_pct": 13.11,
+        "c07_vs_other8_gap_pp": -0.14
+      },
+      {
+        "ym": "2024-05",
+        "reviews_n": 131,
+        "avg_rating": 3.11,
+        "neg_pct": 43.51,
+        "tech_complaints": 15,
+        "c07_occ_pct": 14.1,
+        "other8_occ_pct": 14.99,
+        "c07_vs_other8_gap_pp": -0.89
+      },
+      {
+        "ym": "2024-06",
+        "reviews_n": 146,
+        "avg_rating": 2.87,
+        "neg_pct": 46.58,
+        "tech_complaints": 13,
+        "c07_occ_pct": 20.63,
+        "other8_occ_pct": 20.96,
+        "c07_vs_other8_gap_pp": -0.33
+      },
+      {
+        "ym": "2024-07",
+        "reviews_n": 129,
+        "avg_rating": 3.18,
+        "neg_pct": 40.31,
+        "tech_complaints": 16,
+        "c07_occ_pct": 17.85,
+        "other8_occ_pct": 18.49,
+        "c07_vs_other8_gap_pp": -0.64
+      },
+      {
+        "ym": "2024-08",
+        "reviews_n": 130,
+        "avg_rating": 3.02,
+        "neg_pct": 44.62,
+        "tech_complaints": 15,
+        "c07_occ_pct": 10.96,
+        "other8_occ_pct": 11.81,
+        "c07_vs_other8_gap_pp": -0.85
+      },
+      {
+        "ym": "2024-09",
+        "reviews_n": 141,
+        "avg_rating": 3.06,
+        "neg_pct": 43.97,
+        "tech_complaints": 14,
+        "c07_occ_pct": 8.03,
+        "other8_occ_pct": 8.5,
+        "c07_vs_other8_gap_pp": -0.47
+      },
+      {
+        "ym": "2024-10",
+        "reviews_n": 137,
+        "avg_rating": 3.18,
+        "neg_pct": 38.69,
+        "tech_complaints": 8,
+        "c07_occ_pct": 7.7,
+        "other8_occ_pct": 8.26,
+        "c07_vs_other8_gap_pp": -0.55
+      },
+      {
+        "ym": "2024-11",
+        "reviews_n": 141,
+        "avg_rating": 2.96,
+        "neg_pct": 46.1,
+        "tech_complaints": 10,
+        "c07_occ_pct": 8.2,
+        "other8_occ_pct": 8.64,
+        "c07_vs_other8_gap_pp": -0.44
+      },
+      {
+        "ym": "2024-12",
+        "reviews_n": 128,
+        "avg_rating": 3.26,
+        "neg_pct": 38.28,
+        "tech_complaints": 8,
+        "c07_occ_pct": 16.07,
+        "other8_occ_pct": 15.84,
+        "c07_vs_other8_gap_pp": 0.23
+      },
+      {
+        "ym": "2025-01",
+        "reviews_n": 127,
+        "avg_rating": 2.91,
+        "neg_pct": 49.61,
+        "tech_complaints": 15,
+        "c07_occ_pct": 15.63,
+        "other8_occ_pct": 17.03,
+        "c07_vs_other8_gap_pp": -1.4
+      },
+      {
+        "ym": "2025-02",
+        "reviews_n": 156,
+        "avg_rating": 3.24,
+        "neg_pct": 33.33,
+        "tech_complaints": 15,
+        "c07_occ_pct": 10.73,
+        "other8_occ_pct": 11.8,
+        "c07_vs_other8_gap_pp": -1.07
+      },
+      {
+        "ym": "2025-03",
+        "reviews_n": 283,
+        "avg_rating": 2.85,
+        "neg_pct": 49.82,
+        "tech_complaints": 169,
+        "c07_occ_pct": 7.93,
+        "other8_occ_pct": 11.06,
+        "c07_vs_other8_gap_pp": -3.12
+      },
+      {
+        "ym": "2025-04",
+        "reviews_n": 288,
+        "avg_rating": 2.81,
+        "neg_pct": 52.43,
+        "tech_complaints": 165,
+        "c07_occ_pct": 11.75,
+        "other8_occ_pct": 16.62,
+        "c07_vs_other8_gap_pp": -4.87
+      },
+      {
+        "ym": "2025-05",
+        "reviews_n": 284,
+        "avg_rating": 2.86,
+        "neg_pct": 53.52,
+        "tech_complaints": 169,
+        "c07_occ_pct": 9.43,
+        "other8_occ_pct": 13.53,
+        "c07_vs_other8_gap_pp": -4.1
+      },
+      {
+        "ym": "2025-06",
+        "reviews_n": 261,
+        "avg_rating": 3.1,
+        "neg_pct": 41.76,
+        "tech_complaints": 146,
+        "c07_occ_pct": 7.63,
+        "other8_occ_pct": 9.59,
+        "c07_vs_other8_gap_pp": -1.96
+      },
+      {
+        "ym": "2025-07",
+        "reviews_n": 145,
+        "avg_rating": 3.12,
+        "neg_pct": 39.31,
+        "tech_complaints": 20,
+        "c07_occ_pct": 9.68,
+        "other8_occ_pct": 10.52,
+        "c07_vs_other8_gap_pp": -0.84
+      },
+      {
+        "ym": "2025-08",
+        "reviews_n": 135,
+        "avg_rating": 3.24,
+        "neg_pct": 37.04,
+        "tech_complaints": 18,
+        "c07_occ_pct": 13.35,
+        "other8_occ_pct": 13.87,
+        "c07_vs_other8_gap_pp": -0.52
+      },
+      {
+        "ym": "2025-09",
+        "reviews_n": 128,
+        "avg_rating": 3.14,
+        "neg_pct": 41.41,
+        "tech_complaints": 12,
+        "c07_occ_pct": 15.04,
+        "other8_occ_pct": 16.17,
+        "c07_vs_other8_gap_pp": -1.14
+      },
+      {
+        "ym": "2025-10",
+        "reviews_n": 130,
+        "avg_rating": 3.05,
+        "neg_pct": 45.38,
+        "tech_complaints": 12,
+        "c07_occ_pct": 9.57,
+        "other8_occ_pct": 9.98,
+        "c07_vs_other8_gap_pp": -0.42
+      },
+      {
+        "ym": "2025-11",
+        "reviews_n": 135,
+        "avg_rating": 3.07,
+        "neg_pct": 40.74,
+        "tech_complaints": 11,
+        "c07_occ_pct": 4.67,
+        "other8_occ_pct": 5.1,
+        "c07_vs_other8_gap_pp": -0.42
+      },
+      {
+        "ym": "2025-12",
+        "reviews_n": 143,
+        "avg_rating": 2.98,
+        "neg_pct": 46.15,
+        "tech_complaints": 15,
+        "c07_occ_pct": 7.18,
+        "other8_occ_pct": 6.87,
+        "c07_vs_other8_gap_pp": 0.31
+      }
+    ],
+    "classifier_audit": {
+      "method": "Rule-based Vietnamese Lexicon Classifier (7 chủ đề nghiệp vụ)",
+      "audited_sample_size": 225,
+      "primary_topic_accuracy_pct": 87.56,
+      "multilabel_precision_pct": 85.13,
+      "multilabel_recall_pct": 100.0,
+      "multilabel_f1_pct": 91.97,
+      "known_limitation": "Câu ghép chứa vừa lời khen vừa lời chê (VD: 'Bắp ngon... App lỗi thanh toán') gây dương tính giả nhẹ ở chế độ đa nhãn trên chủ đề Bắp nước; khắc phục trong triển khai thực tế bằng mô hình phân tích cảm xúc theo mệnh đề (ABSA)."
+    }
+  },
+  "sqlite_crosscheck": [
+    {
+      "kpi": "Tổng suất chiếu (2024–2025)",
+      "python": 219017,
+      "sqlite": 219017,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Tổng vé bán ra (đã khử trùng)",
+      "python": 3879198,
+      "sqlite": 3879198,
+      "diff": 0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Tổng doanh thu vé (VNĐ)",
+      "python": 319964185000.0,
+      "sqlite": 319964185000.0,
+      "diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Tổng doanh thu bắp nước sạch (VNĐ)",
+      "python": 82366144000.0,
+      "sqlite": 82366144000.0,
+      "diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Tỷ lệ lấp đầy trung bình (%)",
+      "python": 13.0205,
+      "sqlite": 13.0205,
+      "diff": 0.0,
+      "status": "PASS"
+    },
+    {
+      "kpi": "Số suất bán hết vé (100% ghế)",
+      "python": 4081,
+      "sqlite": 4081,
+      "diff": 0,
+      "status": "PASS"
+    }
+  ]
+}
