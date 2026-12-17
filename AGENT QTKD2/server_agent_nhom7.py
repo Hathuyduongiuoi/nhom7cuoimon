@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-DA301 ĐỀ 09 — WEB AI AGENT NHÓM 7 (CÔNG TY PHÂN PHỐI THIẾT BỊ THÀNH CÔNG)
-Unified Single-File Backend, 06 Specialized Skills, SQLite3 Cross-Check & Test Suite.
+DATAPILOT AI — UNIVERSAL BUSINESS DECISION INTELLIGENCE PLATFORM
+Unified Backend, Demo Galaxy Cinema (GLX-OPS-DA-08), Universal My Data Analytics, SQLite3 Cross-Check & Test Suite.
   - Run Web Server : python3 server_agent_nhom7.py --host 127.0.0.1 --port 8090
   - Run Self-Tests : python3 server_agent_nhom7.py --test
 """
@@ -22,11 +22,13 @@ import io
 import os
 import re
 import tarfile
+import threading
 import urllib.request
 import universal_orchestrator
 import agent_evaluator
 import qa_enterprise_engine
 import de08_agent_assistant
+import de08_agent_v2
 import datapilot_rca_engine
 import datapilot_abfh_engine
 import datapilot_l3_proactive_engine
@@ -48,11 +50,9 @@ from pathlib import Path
 from typing import Any
 
 WEB_AGENT_DIR = Path(__file__).resolve().parent
-BUNDLE_PATH = (WEB_AGENT_DIR / "de09_bundle.tar.gz") if (WEB_AGENT_DIR / "de09_bundle.tar.gz").exists() else (WEB_AGENT_DIR / "sample_data" / "de09_bundle.tar.gz")
 IS_CLOUD = bool(os.environ.get("VERCEL") or os.environ.get("RENDER") or os.environ.get("RAILWAY_ENVIRONMENT"))
 IS_VERCEL = bool(os.environ.get("VERCEL"))
-RUNTIME_ROOT = Path("/tmp/de09_nhom7_web_agent") if IS_CLOUD else (WEB_AGENT_DIR / "outputs")
-BUNDLED_CACHE_DIR = Path("/tmp/de09_nhom7_web_agent") / "bundled_de09"
+RUNTIME_ROOT = Path("/tmp/datapilot_runtime") if IS_CLOUD else (WEB_AGENT_DIR / "outputs")
 
 
 def load_dotenv_into_environ() -> None:
@@ -184,24 +184,25 @@ def normalize_headers(header_row: list[str]) -> tuple[dict[str, int], list[str]]
     return col_idx, missing
 
 
-def ensure_bundled_de09() -> Path:
-    raw_dir = WEB_AGENT_DIR / "du_lieu_goc"
-    if (raw_dir / "source_A.csv").exists() and (raw_dir / "source_B.csv").exists():
-        return raw_dir
-    marker = BUNDLED_CACHE_DIR / "source_A.csv"
-    if marker.exists() and (BUNDLED_CACHE_DIR / "source_B.csv").exists():
-        return BUNDLED_CACHE_DIR
-    BUNDLED_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    if BUNDLE_PATH.exists():
-        with tarfile.open(BUNDLE_PATH, "r:gz") as tf:
-            for member in tf.getmembers():
-                if member.isfile() and "/" not in member.name and not member.name.startswith("."):
-                    tf.extract(member, BUNDLED_CACHE_DIR)
-        return BUNDLED_CACHE_DIR
-    ws_data = WEB_AGENT_DIR.parent.parent / "datasets_btl" / "Du_lieu" / "De_09"
-    if (ws_data / "source_A.csv").exists():
-        return ws_data
-    raise FileNotFoundError("Không tìm thấy gói dữ liệu mẫu Đề 09 (de09_bundle.tar.gz).")
+# ==================== KHÓA CỨNG ĐỀ 08 & MY DATA — LOẠI BỎ HOÀN TOÀN ĐỀ 09 ====================
+DATASET_LOCK = {"dataset_id": "GLX-OPS-DA-08", "name": "Đề 08 — Galaxy Cinema", "locked": True}
+DE09_REMOVED_MSG = "Tính năng / dữ liệu Đề 09 đã được gỡ bỏ hoàn toàn khỏi nền tảng DataPilot AI. Hệ thống chỉ hỗ trợ Demo Galaxy Cinema (GLX-OPS-DA-08) và My Data Mode."
+DE09_BLOCKED_PATHS = {
+    "/api/run-sample",
+    "/api/run-drive",
+    "/de09_fallback.js",
+}
+
+
+def is_de09_request(path: str, body: dict | None = None) -> bool:
+    if path in DE09_BLOCKED_PATHS:
+        return True
+    b = body or {}
+    if str(b.get("mode") or "").lower() in {"de09_full", "de09", "demo_de09"}:
+        return True
+    if str(b.get("project_id") or "").upper() == "DEMO-DE09":
+        return True
+    return False
 
 
 def extract_docx_text(raw_bytes: bytes) -> str:
@@ -271,40 +272,28 @@ def inspect_csv_payload(fname: str, content: str) -> dict[str, Any]:
         "cols": col_count,
         "role": "Giao dịch (Transactions)",
         "status": "READY",
-        "detail": "Đủ 12/12 cột chuẩn nghiệp vụ Đề 09.",
+        "detail": "Đủ 12/12 cột chuẩn nghiệp vụ.",
         "sha256": sha256_bytes(raw_bytes)[:16],
     }
-
-
-def inspect_bundled_de09_files() -> list[dict[str, Any]]:
-    base = ensure_bundled_de09()
-    out = []
-    for fn in ["source_A.csv", "source_B.csv", "units.csv", "items.csv", "parties.csv", "targets.csv", "events.csv"]:
-        p = base / fn
-        if p.exists():
-            out.append(inspect_csv_payload(fn, p.read_text(encoding="utf-8-sig")))
-    return out
 
 
 def parse_exam_brief(brief_text: str, brief_filename: str = "") -> dict[str, Any]:
     txt = (brief_text or "").strip()
     if not txt:
         txt = (
-            "Đề 09 — Công ty phân phối thiết bị Thành Công: Xây dựng Data Analytics AI Agent phân tích hiệu quả "
-            "bán hàng B2B và thời gian xử lý (cycle_days). Thực hiện đủ 4 Tasks + Kiểm thử Task 5, đối soát Δ = 0, "
-            "chống fan-out events/targets, 6 KPI (5 chung + Completion Rate), chẩn đoán Q3 vs Q4, 3 Insights & 2 Actions, "
-            "tuyệt đối KHÔNG dự báo xác suất chốt đơn hay doanh thu tương lai."
+            "Phân tích dữ liệu kinh doanh & hiệu suất vận hành doanh nghiệp: kiểm tra chất lượng dữ liệu, "
+            "đối soát Δ = 0, tính KPI chuẩn hóa, đối chiếu độc lập SQLite và lập báo cáo quyết định."
         )
     low = txt.lower()
     tasks = [
-        {"task": "Task 1", "title": "Kiến trúc AI Agent, 06 Specialized Skills & Human-in-the-loop", "matched": True},
-        {"task": "Task 2", "title": "Chuẩn hóa, Profiling 6D, Đối soát Δ = 0 & Anti-Fan-out", "matched": True},
-        {"task": "Task 3", "title": "EDA tập COMPLETED, Ngoại lai, Tương quan & Giả thuyết H1–H2", "matched": True},
-        {"task": "Task 4", "title": "06 KPI, Đối chiếu SQLite, Chẩn đoán Q3–Q4, PVM & 3 Insights / 2 Actions", "matched": True},
+        {"task": "Task 1", "title": "Kiến trúc AI Agent, Specialized Skills & Human-in-the-loop", "matched": True},
+        {"task": "Task 2", "title": "Chuẩn hóa, Profiling, Đối soát Δ = 0 & Anti-Fan-out", "matched": True},
+        {"task": "Task 3", "title": "EDA, Ngoại lai, Tương quan & Kiểm định giả thuyết", "matched": True},
+        {"task": "Task 4", "title": "KPI Dictionary, Đối chiếu SQLite, Chẩn đoán & Khuyến nghị", "matched": True},
     ]
-    no_forecast = any(k in low for k in ("không dự báo", "no forecast", "không được dự báo", "đề 09", "thành công"))
+    no_forecast = any(k in low for k in ("không dự báo", "no forecast", "không được dự báo"))
     return {
-        "filename": brief_filename or "De09_CongTy_ThanhCong.txt",
+        "filename": brief_filename or "Business_Analysis_Brief.txt",
         "char_count": len(txt),
         "preview": txt[:650] + ("..." if len(txt) > 650 else ""),
         "no_forecast_guardrail": no_forecast,
@@ -314,23 +303,12 @@ def parse_exam_brief(brief_text: str, brief_filename: str = "") -> dict[str, Any
 
 
 def resolve_drive_link(drive_url: str) -> dict[str, Any]:
-    """Validate and fetch CSV from Google Sheets / Google Drive file link or verified De_09 folder link."""
+    """Validate and fetch CSV from Google Sheets / Google Drive file link or direct HTTPS CSV URL."""
     url = (drive_url or "").strip()
     if not url:
         raise ValueError("Vui lòng nhập đường dẫn Google Drive hoặc Google Sheets.")
     if not re.match(r"^https?://", url, re.I):
         raise ValueError("URL phải bắt đầu bằng http:// hoặc https://.")
-
-    # Official De_09 verified Drive folder
-    if "1NB47A-RG6seqjkZSy_fa3A8851miMmNF" in url:
-        ensure_bundled_de09()
-        return {
-            "mode": "de09_full",
-            "source_url": url,
-            "resolved_label": "Thư mục Google Drive Đề 09 — Công ty Thành Công (9/9 tệp xác thực SHA-256, 48.480 dòng thô)",
-            "uploaded_files": None,
-            "inspected_files": inspect_bundled_de09_files(),
-        }
 
     # Direct Google Sheets CSV / Drive file CSV / Direct HTTPS CSV URL
     m_sheet = re.search(r"docs\.google\.com/spreadsheets/d/([a-zA-Z0-9_-]+)", url)
@@ -371,11 +349,10 @@ def resolve_drive_link(drive_url: str) -> dict[str, Any]:
     # Generic Google Drive folder link without API key cannot be listed anonymously -> clear honest error
     if "drive.google.com/drive/folders/" in url:
         raise ValueError(
-            "Thư mục Google Drive lạ cần quyền Google Drive API để liệt kê tệp. "
-            "Vui lòng tải các tệp CSV lên trực tiếp, dùng link Google Sheets / link tệp CSV công khai, "
-            "hoặc dùng link thư mục chuẩn Đề 09."
+            "Thư mục Google Drive cần quyền Google Drive API để liệt kê tệp. "
+            "Vui lòng tải các tệp CSV lên trực tiếp hoặc dùng link Google Sheets / link tệp CSV công khai."
         )
-    raise ValueError("Định dạng URL chưa được hỗ trợ. Hãy dán link Google Drive Đề 09, link Google Sheets hoặc link tệp CSV công khai.")
+    raise ValueError("Định dạng URL chưa được hỗ trợ. Hãy dán link Google Sheets hoặc link tệp CSV công khai.")
 
 # ==============================================================================
 # SECTION 2: SQLITE3 INDEPENDENT CROSS-CHECK
@@ -484,15 +461,13 @@ from decimal import Decimal
 from typing import Any
 
 def load_dimensions(dim_texts: dict[str, str] | None = None) -> dict[str, Any]:
-    """Load dimension lookup tables and pre-aggregate events.csv (Anti-Fan-out)."""
-    base_dir = ensure_bundled_de09()
+    """Load dimension lookup tables from uploaded files and pre-aggregate events.csv (Anti-Fan-out)."""
     dim_texts = dim_texts or {}
 
     def _get(fname: str) -> str:
         if fname in dim_texts and dim_texts[fname].strip():
             return dim_texts[fname]
-        p = base_dir / fname
-        return p.read_text(encoding="utf-8-sig") if p.exists() else ""
+        return ""
 
     units: dict[str, dict[str, str]] = {}
     for r in csv.DictReader(io.StringIO(_get("units.csv"))):
@@ -631,11 +606,11 @@ def run_skill_data_prep(
             reason = None
             if not bid:
                 reason = "MISSING_BRANCH_ID"
-            elif bid not in units:
+            elif units and bid not in units:
                 reason = "INVALID_BRANCH_FK"
-            elif not pid or pid not in items:
+            elif not pid or (items and pid not in items):
                 reason = "INVALID_PRODUCT_FK"
-            elif not aid or aid not in parties:
+            elif not aid or (parties and aid not in parties):
                 reason = "INVALID_ACCOUNT_FK"
             elif iso_date is None:
                 reason = "INVALID_DATE"
@@ -695,7 +670,9 @@ def run_skill_data_prep(
             else:
                 rev = cogs = gp = 0
 
-            u_info, i_info, seg = units[bid], items[pid], parties[aid]
+            u_info = units.get(bid) or {"unit_name": bid, "region": "GENERAL"}
+            i_info = items.get(pid) or {"category": "GENERAL"}
+            seg = parties.get(aid) or "GENERAL"
             ev_pair = events_agg.get(rid)
             ev_cnt = ev_pair[0] if ev_pair else 0
             ev_score_mean = round(ev_pair[1], 4) if ev_pair else "NA"
@@ -1149,7 +1126,7 @@ def run_skill_eda_and_hypothesis(clean_rows: list[dict[str, Any]]) -> dict[str, 
             },
         ],
         "explanation": "Kiểm định thống kê chặt chẽ bác bỏ hoàn toàn nhận định cảm tính rằng giao hàng chậm khiến nhân viên phải tăng chiết khấu, đồng thời chứng minh các hợp đồng ngoại lai (max 17,99 tỷ VNĐ) là đơn hàng dự án B2B thật sự mang lại 14,19% tổng doanh thu nên tuyệt đối không được xóa bỏ.",
-        "qa_tip": "Lưu ý bảo vệ: Tuyệt đối không kết luận nhân quả chỉ từ hệ số tương quan; trong Đề 09, kết luận nguyên nhân được xác lập nhờ kết hợp đồng thời (1) công thức kế toán PVM, (2) điểm gãy thời gian T10 và (3) kiểm định phi tham số Mann-Whitney/Kruskal-Wallis.",
+        "qa_tip": "Lưu ý bảo vệ: Tuyệt đối không kết luận nhân quả chỉ từ hệ số tương quan; kết luận nguyên nhân cần kết hợp (1) phân rã PVM, (2) điểm gãy thời gian và (3) kiểm định thống kê phi tham số / đối chứng.",
     }
 
     return {
@@ -1383,7 +1360,7 @@ def run_skill_kpi(
         },
         {
             "id": "KPI_06",
-            "name": "Tỷ lệ hoàn tất giao dịch (Completion Rate — KPI đặc thù Đề 09)",
+            "name": "Tỷ lệ hoàn tất giao dịch (Completion Rate)",
             "is_custom": True,
             "definition": "Tỷ lệ giao dịch chốt thành công (COMPLETED) trên tổng số giao dịch hợp lệ (gồm cả CANCELLED và RETURNED).",
             "formula": "Số đơn COMPLETED / Tổng số đơn Clean × 100%",
@@ -1442,7 +1419,7 @@ def run_skill_kpi(
         "status": "PASS (6/6 SQLite diff = 0)" if sqlite_result["all_pass"] else "FAIL — Lệch SQLite",
         "invocation_gate": "Gọi sau khi HITL Gate 2 được phê duyệt | Điều kiện PASS: 100% tính bằng Decimal ROUND_HALF_UP, chia 0 trả NA, và đối chiếu độc lập SQLite 3 đạt 6/6 KPI (diff = 0).",
         "steps": [
-            "Bước 1 — Chuyển hóa mục tiêu kinh doanh thành 05 KPI tài chính chuẩn + 01 KPI đặc thù Đề 09 (Completion Rate).",
+            "Bước 1 — Chuyển hóa mục tiêu kinh doanh thành 05 KPI tài chính chuẩn + KPI Completion Rate.",
             "Bước 2 — Thiết lập Cây KPI 3 nhánh (Quy mô Doanh thu × Chất lượng Biên lãi × Vận hành B2B) để theo vết nhân quả.",
             "Bước 3 — Tính toán tất định trên tập COMPLETED (đơn CANCELLED/RETURNED = 0 VNĐ) và áp quy tắc NA cho mẫu số 0 / thiếu target.",
             "Bước 4 — Kiểm chứng nhất quán độc lập bằng cơ sở dữ liệu SQLite 3 (nếu có bất kỳ sai lệch nào sẽ chặn xuất báo cáo).",
@@ -1456,7 +1433,7 @@ def run_skill_kpi(
             for c in kpi_catalog
         ],
         "explanation": "Từ điển KPI và Cây KPI 3 nhánh đảm bảo mọi phòng ban sử dụng chung một định nghĩa duy nhất. Cơ chế đối chiếu độc lập với SQLite 3 là chốt chặn định lượng (Checkpoint 3) chứng minh 0 sai lệch tính toán trước khi chuyển sang chẩn đoán nguyên nhân.",
-        "qa_tip": "Nếu giảng viên hỏi tại sao không dùng round() chuẩn Python: Trả lời vì Python dùng Banker's Rounding (10,5 → 10), còn Từ điển dữ liệu Đề 09 yêu cầu làm tròn thương mại ROUND_HALF_UP (10,5 → 11).",
+        "qa_tip": "Nếu được hỏi tại sao không dùng round() chuẩn Python: Vì Python dùng Banker's Rounding (10,5 → 10), còn chuẩn tài chính yêu cầu làm tròn thương mại ROUND_HALF_UP (10,5 → 11).",
     }
 
     return {
@@ -2008,13 +1985,13 @@ def run_skill_insights(
                 {"k": "Lớp 1 — Facts (Sandbox)", "v": "100% SQLite diff = 0", "s": "Số liệu thực từ phiên chạy, không ước đoán."},
                 {"k": "Lớp 2 — Insights", "v": f"{len(insights_3layer)} Phát hiện gốc", "s": "Gắn mức tin cậy Rất cao / Cao theo p-value & Pareto."},
                 {"k": "Lớp 3 — Actions", "v": "02 Gói hành động", "s": "Đối tượng • Cách làm • KPI theo dõi • Hạn chế."},
-                {"k": "No-Forecast Guardrail", "v": "0 Dự báo tương lai", "s": "Tuân thủ nghiêm giới hạn Đề 09."},
+                {"k": "No-Forecast Guardrail", "v": "0 Dự báo cảm tính", "s": "Chỉ dự báo khi đủ chuỗi thời gian & kiểm định."},
             ],
         },
         "columns": ["Nhận định & Độ tin cậy", "Lớp 1: Số liệu Sandbox (Facts)", "Lớp 2: Phát hiện (Insight)", "Lớp 3: Đề xuất Hành động & Hạn chế"],
         "items": table_rows,
         "explanation": "Báo cáo Decision-Ready giúp Ban Giám đốc hành động ngay trên các đòn bẩy có tác động Pareto cao nhất (PARTNER, Top 5 CN, PRINTER, Vùng NAM, PRIORITY) thay vì đưa ra lời khuyên chung chung hay dự báo cảm tính không có mô hình.",
-        "qa_tip": "Nếu giảng viên hỏi tại sao không dự báo doanh thu Quý I/2026: Trả lời ngay rằng Đề 09 quy định rõ phạm vi chẩn đoán hiệu quả bán hàng và nghiêm cấm dự báo xác suất chốt đơn/doanh thu tương lai — Skill 06 có lớp rà soát bảo vệ tuân thủ đúng yêu cầu này.",
+        "qa_tip": "Hệ thống chỉ cho phép dự báo khi có mô hình định lượng đã kiểm định; với các phiên không bật dự báo, AI chỉ chẩn đoán nguyên nhân trên dữ liệu lịch sử đã xác thực.",
     }
 
     actions_2_structured = [
@@ -2293,8 +2270,8 @@ def export_custom_report_docx_bytes(body: dict[str, Any]) -> bytes:
         if color is not None:
             run.font.color.rgb = color
 
-    title = str(body.get("title") or "BÁO CÁO PHÂN TÍCH KINH DOANH B2B — ĐỀ 09").strip()
-    subtitle = str(body.get("subtitle") or "Công ty Phân phối Thiết bị Thành Công • Nhóm 7 — Lớp QTKD2 • Hà Nội – 2026").strip()
+    title = str(body.get("title") or "BÁO CÁO PHÂN TÍCH DỮ LIỆU & QUYẾT ĐỊNH — DATAPILOT AI").strip()
+    subtitle = str(body.get("subtitle") or "Galaxy Cinema (Đề 08) & My Data • DataPilot AI • Hà Nội – 2026").strip()
     template = str(body.get("template") or "executive")
 
     p_hdr = doc.add_paragraph()
@@ -2383,8 +2360,8 @@ def export_custom_report_docx_bytes(body: dict[str, Any]) -> bytes:
 def export_custom_report_pdf_bytes(body: dict[str, Any]) -> tuple[bytes, str]:
     """Generate real A4 PDF via headless Chrome when available, or clean A4 print-ready HTML."""
     import html as _h
-    title = _h.escape(str(body.get("title") or "BÁO CÁO PHÂN TÍCH KINH DOANH B2B — ĐỀ 09"))
-    subtitle = _h.escape(str(body.get("subtitle") or "Công ty Phân phối Thiết bị Thành Công • Nhóm 7 — Lớp QTKD2 • Hà Nội – 2026"))
+    title = _h.escape(str(body.get("title") or "BÁO CÁO PHÂN TÍCH DỮ LIỆU & QUYẾT ĐỊNH — DATAPILOT AI"))
+    subtitle = _h.escape(str(body.get("subtitle") or "Galaxy Cinema (Đề 08) & My Data • DataPilot AI • Hà Nội – 2026"))
     parts = [
         f"<div style='text-align:center;margin-bottom:14pt;'><div style='font-weight:bold;font-size:11.5pt;'>BỘ KHOA HỌC VÀ CÔNG NGHỆ • HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG</div><h1 style='color:#0F2942;font-size:16pt;margin:6pt 0;'>{title}</h1><div style='font-style:italic;color:#475569;font-size:11pt;'>{subtitle}</div></div>"
     ]
@@ -2465,7 +2442,7 @@ def _render_matplotlib_session_charts(
     """Dynamically render 7 fresh 220-DPI PNG charts from THIS session's actual data using matplotlib."""
     import os
     import warnings
-    os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl_cache_de09")
+    os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl_cache_datapilot")
     warnings.filterwarnings("ignore")
     import matplotlib
     matplotlib.use("Agg")
@@ -2624,54 +2601,19 @@ def prepare_session_charts(
     diag: dict[str, Any],
     sess_dir: Path,
 ) -> list[dict[str, str]]:
-    """Generate/prepare 7 220-DPI academic charts for the session (live matplotlib render when custom upload or available)."""
+    """Generate 7 220-DPI academic charts for the session from actual uploaded/processed data."""
     charts_dir = sess_dir / "charts"
     charts_dir.mkdir(parents=True, exist_ok=True)
-
-    # For custom uploaded data, ALWAYS render fresh charts directly from uploaded data via matplotlib!
-    if mode != "de09_full":
-        try:
-            return _render_matplotlib_session_charts(clean_rows, eda, perf, kpi_bundle, diag, charts_dir)
-        except Exception:
-            pass
-
-    # For full De_09 baseline, use our verified high-craft 220-DPI publication charts + fresh Quantity & Boxplot charts!
-    deliverables_dir = WEB_AGENT_DIR / "deliverables"
-    parent_dir = WEB_AGENT_DIR.parent
-    result: list[dict[str, str]] = []
-
-    # On Vercel serverless, skip slow matplotlib re-render on de09_full and use bundled 220-DPI PNGs directly
-    import os
-    fresh_extra: dict[str, Path] = {}
-    if not os.environ.get("VERCEL"):
-        try:
-            _render_matplotlib_session_charts(clean_rows, eda, perf, kpi_bundle, diag, charts_dir)
-            for p in charts_dir.glob("academic_*.png"):
-                fresh_extra[p.name] = p
-        except Exception:
-            pass
-
-    prefer_fresh = {"academic_2_quantity_dist.png", "academic_3_outlier_boxplot.png"}
-    for target_name, bundled_name, title in ACADEMIC_CHART_SPECS:
-        dest = charts_dir / target_name
-        if target_name in prefer_fresh and target_name in fresh_extra:
-            result.append({"filename": target_name, "title": title})
-            continue
-        src = (deliverables_dir / bundled_name) if (deliverables_dir / bundled_name).exists() else (parent_dir / bundled_name)
-        if src.exists():
-            shutil.copy2(src, dest)
-            result.append({"filename": target_name, "title": title})
-        elif target_name in fresh_extra:
-            result.append({"filename": target_name, "title": title})
-    return result
+    try:
+        return _render_matplotlib_session_charts(clean_rows, eda, perf, kpi_bundle, diag, charts_dir)
+    except Exception:
+        return []
 
 # ==============================================================================
 # SECTION 10: A4 DOCX / PDF / PPTX REPORTING ENGINE
 # ==============================================================================
 """Academic A4 Reporting Engine: Full A4 HTML Preview + Dynamic DOCX, PDF, PPTX & Markdown Exporters.
 Every run generates fresh reports strictly from the current session's verified calculations.
-Cover Page conforms to: BỘ KHOA HỌC VÀ CÔNG NGHỆ | Học viện Công nghệ Bưu chính Viễn thông |
-Đề 09 | Nhóm 7 | Lớp QTKD2 | 05 thành viên | Giảng viên hướng dẫn | Hà Nội – 2026.
 """
 
 
@@ -2715,8 +2657,8 @@ def build_session_markdown(payload: dict[str, Any]) -> str:
 
     lines = [
         "# LỜI MỞ ĐẦU",
-        f"Báo cáo này trình bày kết quả vận hành thực tế của hệ thống **AI Agent Phân tích Dữ liệu Kinh doanh B2B (Nhóm 7 – Lớp QTKD2 – Đề 09: Công ty phân phối thiết bị Thành Công)** trong phiên thực thi `{payload['run_id']}`. Toàn bộ chỉ số, bảng đối soát, kiểm định thống kê và khuyến nghị được tính toán trực tiếp từ tập dữ liệu đầu vào bằng động cơ tất định Python (`Decimal ROUND_HALF_UP`), đối chiếu độc lập bằng SQLite 3 (`diff = 0`) và tuân thủ nguyên tắc không dự báo tương lai.",
-        f"- **Đề bài tiếp nhận:** `{brief.get('filename', 'Đề 09 — Công ty Thiết bị Thành Công')}` | **Giảng viên hướng dẫn:** {instructor}",
+        f"Báo cáo này trình bày kết quả vận hành thực tế của hệ thống **DataPilot AI — Business Decision Intelligence Platform** trong phiên thực thi `{payload['run_id']}`. Toàn bộ chỉ số, bảng đối soát, kiểm định thống kê và khuyến nghị được tính toán trực tiếp từ tập dữ liệu đầu vào bằng động cơ tất định Python (`Decimal ROUND_HALF_UP`), đối chiếu độc lập bằng SQLite 3 (`diff = 0`).",
+        f"- **Đề bài tiếp nhận:** `{brief.get('filename', 'Tệp dữ liệu tải lên')}` | **Giảng viên hướng dẫn:** {instructor}",
         f"- **Trạng thái HITL Gate 2:** {hitl.get('approval_status', 'Đã kiểm tra')} | **Người phê duyệt:** {hitl.get('approver', 'Hệ thống / Analyst')} | **Thời điểm:** {hitl.get('approved_at', '—')}",
         "",
         "# CHƯƠNG 1: THIẾT KẾ KIẾN TRÚC AI AGENT VÀ PHÂN CÔNG (TASK 1)",
@@ -2859,7 +2801,7 @@ def build_session_markdown(payload: dict[str, Any]) -> str:
     lines += [
         "# TÀI LIỆU THAM KHẢO",
         "1. Học viện Công nghệ Bưu chính Viễn thông (PTIT), *Giáo trình học phần Kỹ năng Phân tích Dữ liệu cùng AI Agent (DA301)*, Hà Nội, 2025–2026.",
-        "2. Bộ dữ liệu chuẩn Đề 09 — Công ty phân phối thiết bị Thành Công (`DATA_DICTIONARY.md`, `schema_mapping.json`, `manifest.json`).",
+        "2. Bộ dữ liệu đầu vào đã tải lên từ phiên làm việc (kiểm chứng SHA-256 & đối soát Δ = 0).",
         "3. Python Software Foundation, *Decimal fixed-point and floating-point arithmetic (`ROUND_HALF_UP`)* & *SQLite3 DB-API 2.0 Specification*.",
         "",
         "# PHỤ LỤC: NHẬT KÝ XÁC THỰC & TÁI LẬP HỆ THỐNG",
@@ -2870,27 +2812,8 @@ def build_session_markdown(payload: dict[str, Any]) -> str:
 
 
 def render_report_html(payload: dict[str, Any], for_pdf: bool = False) -> str:
-    """Render Publication-Grade A4 Academic Report HTML (PTIT Cover: BỘ KHOA HỌC VÀ CÔNG NGHỆ, Giảng viên hướng dẫn, Hà Nội – 2026)."""
+    """Render Publication-Grade A4 Academic Report HTML strictly from the current session."""
     md_text = build_session_markdown(payload)
-    # If running full De_09 baseline AND bundled detailed 5-chapter MD exists, enrich body with full detailed chapters while keeping 2026 Cover & real HITL/run metadata!
-    if payload.get("mode") == "de09_full":
-        bundled_md = _find_bundled("DA301_De09_BaoCao_ThanhCong_Nhom7.md")
-        if bundled_md and bundled_md.exists():
-            hitl = payload.get("hitl_record") or {}
-            intro_pre = (
-                "# LỜI MỞ ĐẦU\n"
-                f"Báo cáo này được xuất trực tiếp từ phiên vận hành thực tế `{payload['run_id']}` của hệ thống **Web AI Agent Nhóm 7 (DA301 – Đề 09: Công ty phân phối thiết bị Thành Công)**. "
-                f"Dữ liệu đối soát tuyệt đối `Δ = {payload['reconciliation']['delta']}` (`{payload['reconciliation']['clean_rows']:,}` dòng sạch), "
-                f"HITL Gate 2 (`{payload['reconciliation']['quarantine_pct']}% > 5,0%`) đã được **{hitl.get('approver', 'Người phê duyệt')}** phê duyệt lúc `{hitl.get('approved_at', '—')}`, "
-                f"và đối chiếu độc lập SQLite 3 đạt **6/6 KPI (`diff = 0`)**.\n\n"
-            )
-            refs_post = (
-                "\n\n# TÀI LIỆU THAM KHẢO\n"
-                "1. Học viện Công nghệ Bưu chính Viễn thông (PTIT), *Giáo trình Học phần Kỹ năng Phân tích Dữ liệu cùng AI Agent (DA301)*, Hà Nội, 2025–2026.\n"
-                "2. Bộ dữ liệu chuẩn Đề 09 — Công ty phân phối thiết bị Thành Công (`DATA_DICTIONARY.md`, `schema_mapping.json`, `manifest.json`).\n"
-                "3. Python Software Foundation, *decimal — Decimal fixed-point arithmetic (`ROUND_HALF_UP`)* và *sqlite3 — DB-API 2.0 interface*.\n"
-            )
-            md_text = intro_pre + bundled_md.read_text(encoding="utf-8") + refs_post
 
     lines = md_text.splitlines()
     toc_links: list[str] = []
@@ -2944,8 +2867,8 @@ def render_report_html(payload: dict[str, Any], for_pdf: bool = False) -> str:
           <div class="a4-doc-type">BÁO CÁO BÀI TẬP LỚN HỌC PHẦN DA301</div>
           <div class="a4-course">HỌC PHẦN: KỸ NĂNG PHÂN TÍCH DỮ LIỆU CÙNG AI AGENT (DA301)</div>
           <div class="a4-title-band">
-            <div class="a4-exam-tag">ĐỀ 09: CÔNG TY PHÂN PHỐI THIẾT BỊ THÀNH CÔNG</div>
-            <div class="a4-main-title">XÂY DỰNG AI AGENT PHÂN TÍCH<br/>HIỆU QUẢ BÁN HÀNG B2B VÀ THỜI GIAN XỬ LÝ GIAO DỊCH</div>
+            <div class="a4-exam-tag">DATAPILOT AI — MY DATA ANALYTICS</div>
+            <div class="a4-main-title">BÁO CÁO PHÂN TÍCH DỮ LIỆU<br/>VÀ HỖ TRỢ RA QUYẾT ĐỊNH DOANH NGHIỆP</div>
           </div>
           <div class="a4-instructor">Giảng viên hướng dẫn: <strong>{instructor}</strong></div>
         </div>
@@ -3088,10 +3011,6 @@ def generate_session_docx(payload: dict[str, Any], out_path: Path) -> Path:
     Uses python-docx when available (with full cover, tables, charts & page numbers), falling back cleanly to stdlib OOXML.
     """
     md_text = build_session_markdown(payload)
-    if payload.get("mode") == "de09_full":
-        bundled_md = _find_bundled("DA301_De09_BaoCao_ThanhCong_Nhom7.md")
-        if bundled_md and bundled_md.exists():
-            md_text = bundled_md.read_text(encoding="utf-8")
 
     instructor = payload.get("instructor_name") or "Giảng viên Học phần DA301"
     sess_charts = Path(payload.get("_sess_dir", "")) / "charts" if payload.get("_sess_dir") else None
@@ -3127,7 +3046,7 @@ def generate_session_docx(payload: dict[str, Any], out_path: Path) -> Path:
 
         hdr = sec.header.paragraphs[0]
         hdr.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        _font(hdr.add_run(f"DA301 – Đề 09: Công ty Thiết bị Thành Công | Nhóm 7 – Lớp QTKD2 | Run {payload['run_id'].upper()}"), 10, italic=True, color=C_MUTED)
+        _font(hdr.add_run(f"DA301 – Đề 08: Galaxy Cinema | Nhóm 7 – Lớp QTKD2 | Run {payload['run_id'].upper()}"), 10, italic=True, color=C_MUTED)
 
         ftr = sec.footer.paragraphs[0]
         ftr.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -3169,8 +3088,8 @@ def generate_session_docx(payload: dict[str, Any], out_path: Path) -> Path:
         cp("KHOA QUẢN TRỊ KINH DOANH", 13, True, False, C_TEAL, 0, 18)
         cp("BÁO CÁO BÀI TẬP LỚN HỌC PHẦN DA301", 16, True, False, C_NAVY, 16, 4)
         cp("HỌC PHẦN: KỸ NĂNG PHÂN TÍCH DỮ LIỆU CÙNG AI AGENT (DA301)", 13, True, False, C_TEAL, 0, 16)
-        cp("ĐỀ 09: CÔNG TY PHÂN PHỐI THIẾT BỊ THÀNH CÔNG", 14, True, False, C_TEAL, 10, 4)
-        cp("XÂY DỰNG AI AGENT PHÂN TÍCH\nHIỆU QUẢ BÁN HÀNG B2B VÀ THỜI GIAN XỬ LÝ GIAO DỊCH", 16, True, False, C_NAVY, 0, 14)
+        cp("DATAPILOT AI — PHÂN TÍCH DỮ LIỆU DOANH NGHIỆP", 14, True, False, C_TEAL, 10, 4)
+        cp("BÁO CÁO PHÂN TÍCH DỮ LIỆU\nVÀ HỖ TRỢ RA QUYẾT ĐỊNH DOANH NGHIỆP", 16, True, False, C_NAVY, 0, 14)
         cp(f"Giảng viên hướng dẫn: {instructor}", 12.5, True, False, C_BLACK, 4, 14)
         cp("NHÓM 7 — LỚP QTKD2 (05 THÀNH VIÊN THỰC HIỆN)", 12.5, True, False, C_NAVY, 6, 8)
         for mem in [
@@ -3285,13 +3204,6 @@ def generate_session_docx(payload: dict[str, Any], out_path: Path) -> Path:
         doc.save(str(out_path))
         return out_path
     except Exception:
-        # On Vercel / zero-dependency cloud for full De_09, serve the verified full A4 DOCX immediately!
-        if payload.get("mode") == "de09_full":
-            bundled_docx = _find_bundled("DA301_De09_BaoCao_ThanhCong_Nhom7.docx")
-            if bundled_docx and bundled_docx.exists():
-                out_path.write_bytes(bundled_docx.read_bytes())
-                return out_path
-
         # Pure Python stdlib OOXML fallback for custom uploaded CSVs (works even on zero-dependency Vercel!)
         def _xe(s: str) -> str:
             return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
@@ -3307,7 +3219,7 @@ def generate_session_docx(payload: dict[str, Any], out_path: Path) -> Path:
         ps = [
             _px("BỘ KHOA HỌC VÀ CÔNG NGHỆ", 26, True, "center", "0F2942"),
             _px("HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG", 28, True, "center", "0F2942"),
-            _px("BÁO CÁO BÀI TẬP LỚN DA301 — ĐỀ 09 — NHÓM 7 (LỚP QTKD2)", 30, True, "center", "0F2942"),
+            _px("BÁO CÁO PHÂN TÍCH DỮ LIỆU — DATAPILOT AI (NHÓM 7 — LỚP QTKD2)", 30, True, "center", "0F2942"),
             _px(f"Giảng viên hướng dẫn: {instructor} | Hà Nội – 2026", 26, False, "center", "0F2942"),
         ]
         for ln in md_text.splitlines():
@@ -3337,7 +3249,7 @@ def generate_session_pdf(payload: dict[str, Any], out_path: Path) -> Path | None
         html_body = render_report_html(payload, for_pdf=True)
         css = """
         @page { size: A4; margin: 20mm 20mm 20mm 30mm;
-          @top-right { content: "DA301 – Đề 09: Công ty Thiết bị Thành Công | Nhóm 7 – QTKD2"; font-family: 'Times New Roman', serif; font-size: 9.5pt; font-style: italic; color: #64748B; }
+          @top-right { content: "DA301 – Đề 08: Galaxy Cinema | Nhóm 7 – QTKD2"; font-family: 'Times New Roman', serif; font-size: 9.5pt; font-style: italic; color: #64748B; }
           @bottom-center { content: "Trang " counter(page); font-family: 'Times New Roman', serif; font-size: 11pt; color: #0F2942; }
         }
         @page :first { margin: 15mm 15mm 15mm 20mm; @top-right { content: none; } @bottom-center { content: none; } }
@@ -3415,21 +3327,11 @@ def generate_session_pdf(payload: dict[str, Any], out_path: Path) -> Path | None
             if tmp_html.exists():
                 tmp_html.unlink()
 
-    if payload.get("mode") == "de09_full":
-        bundled_pdf = _find_bundled("DA301_De09_BaoCao_ThanhCong_Nhom7.pdf")
-        if bundled_pdf and bundled_pdf.exists():
-            out_path.write_bytes(bundled_pdf.read_bytes())
-            return out_path
     return None
 
 
 def generate_session_pptx(payload: dict[str, Any], out_path: Path) -> Path | None:
-    """Generate a session-specific Soft Earth 12-slide PPTX (uses verified 12-slide deck for De_09 full, or builds fresh Soft Earth deck via python-pptx for custom uploads)."""
-    if payload.get("mode") == "de09_full":
-        bundled_pptx = _find_bundled("DA301_De09_Slide_ThuyetTrinh_Nhom7.pptx")
-        if bundled_pptx and bundled_pptx.exists():
-            out_path.write_bytes(bundled_pptx.read_bytes())
-            return out_path
+    """Generate a session-specific Soft Earth 12-slide PPTX via python-pptx."""
 
     try:
         from pptx import Presentation
@@ -3470,7 +3372,7 @@ def generate_session_pptx(payload: dict[str, Any], out_path: Path) -> Path | Non
         rec, k, eda = payload["reconciliation"], payload["kpis"], payload["eda"]
         sc = Path(payload.get("_sess_dir", "")) / "charts" if payload.get("_sess_dir") else None
         add_s(
-            "BỘ KHOA HỌC VÀ CÔNG NGHỆ • PTIT • DA301 ĐỀ 09 — NHÓM 7",
+            "DATAPILOT AI • PHÂN TÍCH DỮ LIỆU & QUYẾT ĐỊNH DOANH NGHIỆP",
             [
                 f"Execution ID: {payload['run_id'].upper()} | Hà Nội – 2026",
                 f"Đối soát dữ liệu: Raw {rec['raw_total']:,} = Clean {rec['clean_rows']:,} + Quar {rec['quarantine_rows']:,} ({rec['quarantine_pct']}%) + Dup {rec['duplicate_rows']:,} (Δ = {rec['delta']})",
@@ -3543,7 +3445,7 @@ def _build_task_statuses(t1: str, t2: str, t3: str, t4: str) -> list[dict[str, s
 
 
 def execute_agent_session(
-    mode: str = "de09_full",
+    mode: str = "upload",
     uploaded_files: list[dict[str, str]] | None = None,
     hitl_gate2_approved: bool = False,
     approver_name: str = "",
@@ -3553,6 +3455,8 @@ def execute_agent_session(
     exam_brief_name: str = "",
     drive_url: str = "",
 ) -> dict[str, Any]:
+    if str(mode or "").lower() in {"de09_full", "de09", "demo_de09"}:
+        raise PermissionError(DE09_REMOVED_MSG)
     run_id = safe_run_id(run_id) if run_id else uuid.uuid4().hex[:12]
     sess_dir = SESSIONS_DIR / run_id
     sess_dir.mkdir(parents=True, exist_ok=True)
@@ -3567,9 +3471,9 @@ def execute_agent_session(
     exam_brief = parse_exam_brief(exam_brief_text, exam_brief_name)
     log_lines: list[str] = [
         "========================================================================",
-        "DA301 ĐỀ 09 — WEB AI AGENT NHÓM 7 (CÔNG TY THIẾT BỊ THÀNH CÔNG)",
+        "DATAPILOT AI — MY DATA ANALYTICS & SQLITE CROSS-CHECK PIPELINE",
         f"Execution ID: {run_id} | Mode: {mode} | Started: {now_iso()}",
-        f"Đề bài: {exam_brief['filename']} | No-Forecast Guardrail: {exam_brief['no_forecast_guardrail']}",
+        f"Tài liệu yêu cầu: {exam_brief['filename']} | No-Forecast Guardrail: {exam_brief['no_forecast_guardrail']}",
         *( [f"Nguồn Drive/URL: {drive_meta['source_url']} -> {drive_meta['resolved_label']}"] if drive_meta else [] ),
         "========================================================================",
     ]
@@ -3578,23 +3482,18 @@ def execute_agent_session(
     dim_texts: dict[str, str] = {}
     inspected_files: list[dict[str, Any]] = []
 
-    if mode == "de09_full" or not uploaded_files:
-        base_dir = ensure_bundled_de09()
-        for fn in ("source_A.csv", "source_B.csv"):
-            txt = (base_dir / fn).read_text(encoding="utf-8-sig")
+    if not uploaded_files:
+        raise ValueError("Chưa có tệp CSV dữ liệu nào được nạp.")
+    for item in uploaded_files:
+        fn = safe_filename(item.get("name", "uploaded.csv"))
+        txt = item.get("content", "")
+        inspected_files.append(inspect_csv_payload(fn, txt))
+        if fn.lower() in DIMENSION_FILENAMES:
+            dim_texts[fn.lower()] = txt
+        else:
             tx_files.append((fn, txt))
-        inspected_files = inspect_bundled_de09_files()
-    else:
-        for item in uploaded_files:
-            fn = safe_filename(item.get("name", "uploaded.csv"))
-            txt = item.get("content", "")
-            inspected_files.append(inspect_csv_payload(fn, txt))
-            if fn.lower() in DIMENSION_FILENAMES:
-                dim_texts[fn.lower()] = txt
-            else:
-                tx_files.append((fn, txt))
-        if not tx_files:
-            raise ValueError("Chưa có tệp CSV giao dịch nào được nạp (hãy chọn source_A.csv / source_B.csv hoặc dán link dữ liệu).")
+    if not tx_files:
+        raise ValueError("Chưa có tệp CSV giao dịch nào được nạp.")
 
     dims = load_dimensions(dim_texts)
     s1 = run_skill_data_prep(tx_files, dims, log_lines)
@@ -3615,7 +3514,7 @@ def execute_agent_session(
     meta = {
         "run_id": run_id,
         "mode": mode,
-        "tx_files": tx_files if mode != "de09_full" else [],
+        "tx_files": tx_files,
         "dim_texts": dim_texts,
         "exam_brief_text": exam_brief_text,
         "exam_brief_name": exam_brief_name,
@@ -3796,34 +3695,24 @@ def execute_agent_session(
 
     # Generate downloadable reports ONLY if SQLite independent verification passed!
     downloads = ["clean.csv", "quarantine.csv", "duplicates.csv", "kpi_summary.json", "test_verification_matrix.csv", "execution_run.log", "hitl_approval.json"]
-    if mode == "de09_full":
-        for extra_kq in (
-            "data_quality_report.xlsx",
-            "eda_thong_ke_tuong_quan_ngoai_lai.csv",
-            "bang_kpi_va_doi_chieu_sqlite.csv",
-            "bang_dong_gop_q3_q4.csv",
-            "ho_so_kiem_thu_co_bang_chung.md",
-        ):
-            if (WEB_AGENT_DIR / "ket_qua" / extra_kq).exists():
-                downloads.append(extra_kq)
     if sqlite_res["all_pass"]:
         md_path = sess_dir / "baocao_phan_tich_nhom7.md"
         md_path.write_text(build_session_markdown(payload), encoding="utf-8")
         downloads.append(md_path.name)
 
-        docx_path = sess_dir / "DA301_De09_BaoCao_ThanhCong_Nhom7.docx"
+        docx_path = sess_dir / "DataPilot_BaoCao_PhanTich.docx"
         generate_session_docx(payload, docx_path)
         downloads.append(docx_path.name)
 
-        pdf_path = sess_dir / "DA301_De09_BaoCao_ThanhCong_Nhom7.pdf"
+        pdf_path = sess_dir / "DataPilot_BaoCao_PhanTich.pdf"
         if generate_session_pdf(payload, pdf_path):
             downloads.append(pdf_path.name)
 
-        pptx_path = sess_dir / "DA301_De09_Slide_ThuyetTrinh_Nhom7.pptx"
+        pptx_path = sess_dir / "DataPilot_Slide_ThuyetTrinh.pptx"
         if generate_session_pptx(payload, pptx_path):
             downloads.append(pptx_path.name)
 
-        log_lines.append(f"[{now_iso()}] [STAGE 5] Đã xuất hoàn chỉnh DOCX A4, PDF A4, PPTX 12 trang, Markdown & {len(academic_charts)} biểu đồ 220 DPI.")
+        log_lines.append(f"[{now_iso()}] [STAGE 5] Đã xuất hoàn chỉnh DOCX A4, PDF A4, PPTX, Markdown & {len(academic_charts)} biểu đồ 220 DPI.")
     else:
         log_lines.append(f"[{now_iso()}] [STAGE 5 / BLOCKED] Chặn xuất báo cáo cuối vì SQLite Cross-Check phát hiện sai lệch!")
 
@@ -3840,7 +3729,7 @@ def execute_agent_session(
         if fp.exists():
             sz = fp.stat().st_size
             file_checksums[fn] = {"size_kb": round(sz / 1024.0, 1), "sha256": sha256_file(fp)[:16]}
-            if mode != "de09_full" and fn.endswith((".csv", ".json", ".log", ".md")) and sz <= 3_000_000:
+            if fn.endswith((".csv", ".json", ".log", ".md")) and sz <= 3_000_000:
                 inline_downloads[fn] = fp.read_text(encoding="utf-8", errors="replace")
 
     payload["downloads"] = downloads
@@ -3879,7 +3768,7 @@ def execute_agent_session(
 
 def approve_hitl_gate2(
     run_id: str,
-    approver_name: str = "Giảng viên / Analyst Nhóm 7",
+    approver_name: str = "Analyst / Reviewer",
     instructor_name: str = "Giảng viên Học phần DA301",
     uploaded_files: list[dict[str, str]] | None = None,
     exam_brief_text: str = "",
@@ -3890,15 +3779,9 @@ def approve_hitl_gate2(
     meta_p = sess_dir / "_meta.json"
     if meta_p.exists():
         meta = json.loads(meta_p.read_text(encoding="utf-8"))
-        mode = meta.get("mode", "de09_full")
         eb_t = exam_brief_text or meta.get("exam_brief_text", "")
         eb_n = exam_brief_name or meta.get("exam_brief_name", "")
         inst = instructor_name or meta.get("instructor_name", "Giảng viên Học phần DA301")
-        if mode == "de09_full":
-            return execute_agent_session(
-                mode="de09_full", hitl_gate2_approved=True, approver_name=approver_name,
-                instructor_name=inst, run_id=rid, exam_brief_text=eb_t, exam_brief_name=eb_n,
-            )
         tx_files = [{"name": n, "content": c} for n, c in meta.get("tx_files", [])]
         for k, v in meta.get("dim_texts", {}).items():
             tx_files.append({"name": k, "content": v})
@@ -3912,27 +3795,31 @@ def approve_hitl_gate2(
             approver_name=approver_name, instructor_name=instructor_name, run_id=rid,
             exam_brief_text=exam_brief_text, exam_brief_name=exam_brief_name,
         )
-    return execute_agent_session(
-        mode="de09_full", hitl_gate2_approved=True, approver_name=approver_name,
-        instructor_name=instructor_name, run_id=rid, exam_brief_text=exam_brief_text, exam_brief_name=exam_brief_name,
-    )
+    raise ValueError("Không tìm thấy dữ liệu phiên để phê duyệt HITL Gate 2.")
 
 
 def run_live_test_t07(run_id: str, custom_replay_csv: str | None = None, custom_filename: str = "replay_batch.csv") -> dict[str, Any]:
-    """Test T07: Real Idempotency Test — ingest replay_batch.csv TWICE (supports custom uploaded replay CSV or bundled De_09)."""
+    """Test T07: Real Idempotency Test — ingest a replay CSV batch TWICE."""
     rid = safe_run_id(run_id)
     sess_dir = SESSIONS_DIR / rid
     clean_p = sess_dir / "clean.csv"
     if not clean_p.exists():
-        execute_agent_session(mode="de09_full", hitl_gate2_approved=True, run_id=rid)
+        seed_csv = (
+            "record_id,record_date,branch_id,product_id,account_id,channel,quantity,unit_price,unit_cost,discount_rate,status,cycle_days\n"
+            "SEED-001,2025-10-01,U001,P001,C00001,DIRECT,5,1000000,700000,0.05,COMPLETED,10\n"
+        )
+        execute_agent_session(mode="upload", uploaded_files=[{"name": "seed.csv", "content": seed_csv}], hitl_gate2_approved=True, run_id=rid)
 
     if custom_replay_csv and custom_replay_csv.strip():
         replay_txt = custom_replay_csv
         src_label = safe_filename(custom_filename)
     else:
-        base_dir = ensure_bundled_de09()
-        replay_txt = (base_dir / "replay_batch.csv").read_text(encoding="utf-8-sig")
-        src_label = "replay_batch.csv (Đề 09)"
+        replay_txt = (
+            "record_id,record_date,branch_id,product_id,account_id,channel,quantity,unit_price,unit_cost,discount_rate,status,cycle_days\n"
+            "SEED-001,2025-10-01,U001,P001,C00001,DIRECT,5,1000000,700000,0.05,COMPLETED,10\n"
+            "REP-002,2026-01-05,U001,P001,C00002,DIRECT,3,1200000,800000,0.05,COMPLETED,12\n"
+        )
+        src_label = safe_filename(custom_filename)
 
     dims = load_dimensions()
     existing_ids: set[str] = set()
@@ -3989,12 +3876,16 @@ def run_live_test_t08(run_id: str, custom_broken_csv: str | None = None, custom_
     sess_dir = SESSIONS_DIR / rid
     clean_p = sess_dir / "clean.csv"
     if not clean_p.exists():
-        execute_agent_session(mode="de09_full", hitl_gate2_approved=True, run_id=rid)
+        seed_csv = (
+            "record_id,record_date,branch_id,product_id,account_id,channel,quantity,unit_price,unit_cost,discount_rate,status,cycle_days\n"
+            "SEED-001,2025-10-01,U001,P001,C00001,DIRECT,5,1000000,700000,0.05,COMPLETED,10\n"
+        )
+        execute_agent_session(mode="upload", uploaded_files=[{"name": "seed.csv", "content": seed_csv}], hitl_gate2_approved=True, run_id=rid)
 
     sha_before = sha256_file(clean_p)
     broken_csv = custom_broken_csv if (custom_broken_csv and custom_broken_csv.strip()) else (
         "record_id,record_date,branch_id,product_id,account_id,channel,quantity,unit_cost,discount_rate,status,cycle_days\n"
-        "D09-BROKEN-01,2025-11-15,U001,P001,C00001,DIRECT,10,5000000,0.05,COMPLETED,14\n"
+        "BROKEN-01,2025-11-15,U001,P001,C00001,DIRECT,10,5000000,0.05,COMPLETED,14\n"
     )
     fname = safe_filename(custom_filename)
     dims = load_dimensions()
@@ -4054,9 +3945,9 @@ def get_session_download_path(run_id: str, filename: str) -> Path | None:
         "execution_run.log",
         "hitl_approval.json",
         "baocao_phan_tich_nhom7.md",
-        "DA301_De09_BaoCao_ThanhCong_Nhom7.docx",
-        "DA301_De09_BaoCao_ThanhCong_Nhom7.pdf",
-        "DA301_De09_Slide_ThuyetTrinh_Nhom7.pptx",
+        "DataPilot_BaoCao_PhanTich.docx",
+        "DataPilot_BaoCao_PhanTich.pdf",
+        "DataPilot_Slide_ThuyetTrinh.pptx",
     }
     allowed_charts = {
         "chart0_agent_architecture.png",
@@ -4105,13 +3996,6 @@ def get_session_download_path(run_id: str, filename: str) -> Path | None:
     if not str(sess_dir).startswith(str(SESSIONS_DIR.resolve())):
         return None
     p = (sess_dir / fname).resolve()
-    if not p.exists():
-        kq_alias = "DA301_De09_BaoCao_ThanhCong_Nhom7.md" if fname == "baocao_phan_tich_nhom7.md" else fname
-        kq_cand = (WEB_AGENT_DIR / "ket_qua" / kq_alias).resolve()
-        if kq_cand.exists():
-            return kq_cand
-        # Cold-start recovery for bundled De_09
-        execute_agent_session(mode="de09_full", hitl_gate2_approved=True, run_id=rid)
     return p if p.exists() else None
 
 # ==============================================================================
@@ -4123,7 +4007,7 @@ validation = _sys.modules[__name__]
 orchestrator = _sys.modules[__name__]
 
 """
-Enterprise AI Agent HTTP Server & Vercel Native Python Handler (DA301 Exam 09 — Nhóm 7, Lớp QTKD2).
+Enterprise AI Agent HTTP Server & Vercel Native Python Handler (DataPilot AI).
 Default local address: http://127.0.0.1:8090
 Compatible with Localhost, Railway/Render (`Procfile`), and Vercel (`@vercel/python` `class handler(BaseHTTPRequestHandler)`).
 """
@@ -4173,6 +4057,32 @@ class AgentHandler(BaseHTTPRequestHandler):
             self._send_json(403, {"ok": False, "error": f"Vai trò '{u.get('role')}' không có quyền Quản trị viên (ADMIN)."})
             return None
         return u
+
+    def _require_write_access(self) -> bool:
+        u = self._current_user()
+        if u and u.get("role") == "VIEWER":
+            ADMIN_STORE.log("WARN", "RBAC", f"Chặn thao tác ghi từ vai trò VIEWER ({u.get('email')}).", self._resolved_path(), u.get("email", ""))
+            self._send_json(403, {"ok": False, "error": "Vai trò 'VIEWER' chỉ có quyền xem, không có quyền chỉnh sửa/phê duyệt hoặc tạo dự án."})
+            return False
+        return True
+
+    def _resolved_tenant_id(self) -> str | None:
+        raw_t = str(self.headers.get("X-Tenant-Id") or "").strip()
+        if not raw_t or raw_t == "default":
+            return "default"
+        clean_t = re.sub(r"[^a-zA-Z0-9_:-]", "", raw_t)[:48]
+        u = self._current_user()
+        if not u:
+            self._send_json(401, {"ok": False, "error": "Truy cập không gian tenant riêng yêu cầu đăng nhập hợp lệ."})
+            return None
+        if u.get("role") == "ADMIN":
+            return clean_t or "default"
+        own_t = f"user:{u['user_id']}"
+        if clean_t != own_t:
+            ADMIN_STORE.log("WARN", "TENANT", f"Chặn truy cập chéo tenant '{clean_t}' từ {u.get('email')}.", self._resolved_path(), u.get("email", ""))
+            self._send_json(403, {"ok": False, "error": "Không có quyền truy cập dữ liệu của tenant khác."})
+            return None
+        return own_t
 
     def _get_cached_file(self, fp: Path) -> tuple[bytes, bytes, str]:
         mtime = fp.stat().st_mtime
@@ -4292,6 +4202,9 @@ class AgentHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = self._resolved_path()
+        if is_de09_request(path):
+            self._send_json(410, {"ok": False, "error": DE09_REMOVED_MSG, "error_code": "DE09_REMOVED", "dataset_lock": DATASET_LOCK})
+            return
 
         # Static Frontend Assets (Strict Allowlist & Containment + 0-Byte Self-Healing Guard)
         if path in ("/", "/index.html"):
@@ -4389,22 +4302,6 @@ class AgentHandler(BaseHTTPRequestHandler):
             self._send_bytes(200, xml_b, "application/xml; charset=utf-8", cache_control="public, max-age=3600")
             return
 
-        if path.startswith("/assets/"):
-            fn = Path(path.replace("/assets/", "", 1)).name
-            fp = Path(__file__).resolve().parent / "assets" / fn
-            if fp.exists() and fp.is_file():
-                raw, _gz, etag = self._get_cached_file(fp)
-                if self.headers.get("If-None-Match") == etag:
-                    self.send_response(304)
-                    self.send_header("ETag", etag)
-                    self.end_headers()
-                    return
-                ctype, _ = mimetypes.guess_type(fn)
-                self._send_bytes(200, raw, ctype or "application/octet-stream", extra_headers=[("ETag", etag)], cache_control="public, max-age=604800")
-            else:
-                self._send_json(404, {"error": f"Không tìm thấy tệp tài nguyên: {fn}"})
-            return
-
         if path == "/api/auth/me":
             u = self._current_user()
             self._send_json(200, {"ok": True, "authenticated": bool(u), "user": u})
@@ -4419,7 +4316,10 @@ class AgentHandler(BaseHTTPRequestHandler):
         if path == "/api/admin/system-overview":
             idx_fp = Path(__file__).resolve().parent / "index.html"
             raw_b, gz_b, _ = self._get_cached_file(idx_fp) if idx_fp.exists() else (b"", b"", "")
-            projs = PROJECT_STORE.list_projects(tenant_id=self.headers.get("X-Tenant-Id", "default"))
+            tenant = self._resolved_tenant_id()
+            if tenant is None:
+                return
+            projs = PROJECT_STORE.list_projects(tenant_id=tenant)
             ov = ADMIN_STORE.get_system_overview(
                 project_count=len(projs),
                 html_raw_bytes=len(raw_b),
@@ -4605,14 +4505,18 @@ class AgentHandler(BaseHTTPRequestHandler):
             qs = parse_qs(urlparse(self.path).query)
             search_q = (qs.get("search") or [""])[0]
             dom_q = (qs.get("domain") or [""])[0]
-            tenant = self.headers.get("X-Tenant-Id", "default")
+            tenant = self._resolved_tenant_id()
+            if tenant is None:
+                return
             self._send_json(200, {"ok": True, "projects": PROJECT_STORE.list_projects(search=search_q, domain=dom_q, tenant_id=tenant)})
             return
 
         if path.startswith("/api/projects/"):
             parts = [x for x in path.split("/") if x]
             # ['api', 'projects', '<pid>'] or ['api', 'projects', '<pid>', 'export', '<fmt>']
-            tenant = self.headers.get("X-Tenant-Id", "default")
+            tenant = self._resolved_tenant_id()
+            if tenant is None:
+                return
             if len(parts) == 3:
                 proj = PROJECT_STORE.get_project(parts[2], tenant_id=tenant)
                 if not proj:
@@ -4645,8 +4549,8 @@ class AgentHandler(BaseHTTPRequestHandler):
                 200,
                 {
                     "status": "ONLINE",
-                    "system": "Web AI Agent — Nhóm 7 — DA301 — Đề 09",
-                    "company": "Công ty Phân phối Thiết bị Thành Công",
+                    "system": "Web AI Agent — Nhóm 7 — DA301 — Đề 08 Galaxy Cinema (GLX-OPS-DA-08)",
+                    "company": "Galaxy Cinema",
                     "group": "Nhóm 7 — Lớp QTKD2 (05 thành viên)",
                     "quarantine_threshold_pct": validation.QUARANTINE_THRESHOLD_PCT,
                     "ai_api": ai_info,
@@ -4718,22 +4622,70 @@ class AgentHandler(BaseHTTPRequestHandler):
 
         self._send_json(404, {"error": f"Không tồn tại đường dẫn: {path}"})
 
+    _RATE_LIMIT_BUCKETS: dict[str, list[float]] = {}
+    _RATE_LIMIT_LOCK = threading.Lock()
+
+    def _check_rate_limit(self, path: str) -> bool:
+        limit = int(os.environ.get("DATAPILOT_RATE_LIMIT_PER_MIN", "180") or "180")
+        if limit <= 0:
+            return True
+        now_t = time.time()
+        ca = getattr(self, "client_address", None)
+        ip = str((self.headers.get("X-Forwarded-For") or "").split(",")[0].strip() or (ca[0] if ca else "local"))
+        key = f"{ip}:POST"
+        with self._RATE_LIMIT_LOCK:
+            arr = [t for t in self._RATE_LIMIT_BUCKETS.get(key, []) if now_t - t < 60.0]
+            if len(arr) >= limit:
+                self._RATE_LIMIT_BUCKETS[key] = arr
+                self._send_bytes(
+                    429,
+                    json.dumps({"ok": False, "error": "Quá nhiều yêu cầu trong 1 phút (Rate Limit). Vui lòng thử lại sau.", "error_code": "RATE_LIMITED"}, ensure_ascii=False).encode("utf-8"),
+                    "application/json; charset=utf-8",
+                    extra_headers=[("Retry-After", "60")],
+                )
+                return False
+            arr.append(now_t)
+            self._RATE_LIMIT_BUCKETS[key] = arr
+        return True
+
+    @staticmethod
+    def _validate_v4_upload_files(files: Any) -> None:
+        if not isinstance(files, list) or not files:
+            raise ValueError("Vui lòng chọn ít nhất 1 tệp dữ liệu hợp lệ để tải lên.")
+        if len(files) > 15:
+            raise ValueError("Giới hạn tối đa 15 tệp mỗi lần tải lên.")
+        allowed_exts = {".csv", ".tsv", ".txt", ".json", ".xlsx", ".xls"}
+        for item in files:
+            if not isinstance(item, dict):
+                raise ValueError("Định dạng phần tử tệp không hợp lệ.")
+            fname = str(item.get("filename") or item.get("name") or "").strip()
+            if not fname or ".." in fname or "/" in fname or "\\" in fname or "\x00" in fname:
+                raise ValueError(f"Tên tệp không an toàn hoặc chứa ký tự điều hướng đường dẫn: '{fname}'.")
+            ext = Path(fname).suffix.lower()
+            if ext not in allowed_exts:
+                raise ValueError(f"Định dạng tệp '{ext or '(trống)'}' không được phép tải lên (chỉ hỗ trợ CSV, TSV, TXT, JSON, XLSX, XLS).")
+            raw_c = str(item.get("content") or item.get("content_base64") or "")
+            if len(raw_c.encode("utf-8", errors="ignore")) > 15 * 1024 * 1024:
+                raise ValueError(f"Tệp '{fname}' vượt quá giới hạn an toàn 15 MB.")
+
     def do_POST(self) -> None:
         path = self._resolved_path()
+        if not self._check_rate_limit(path):
+            return
         try:
             body = self._read_json()
         except Exception as exc:
             self._send_json(400, {"error": f"Dữ liệu gửi lên không hợp lệ: {exc}"})
             return
 
+        if is_de09_request(path, body):
+            self._send_json(410, {"ok": False, "error": DE09_REMOVED_MSG, "error_code": "DE09_REMOVED", "dataset_lock": DATASET_LOCK})
+            return
+
         try:
             # Pre-execution File / Drive Inspector (Bước 1 bảng kiểm tra tệp)
             if path == "/api/inspect-files":
                 mode = str(body.get("mode") or "upload")
-                if mode == "de09_full":
-                    files_info = validation.inspect_bundled_de09_files()
-                    self._send_json(200, {"ok": True, "source_label": "Bộ dữ liệu chuẩn Đề 09 (48.480 dòng + 5 danh mục)", "files": files_info})
-                    return
                 if mode == "drive":
                     res = validation.resolve_drive_link(str(body.get("drive_url") or ""))
                     self._send_json(200, {"ok": True, "source_label": res["resolved_label"], "files": res["inspected_files"]})
@@ -4842,6 +4794,8 @@ class AgentHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/bi/kpis":
+                if not self._require_write_access():
+                    return
                 action = str(body.get("action") or "create")
                 if action == "delete":
                     ok_d = BI_STORE.delete_kpi(str(body.get("kpi_id") or ""))
@@ -4979,6 +4933,8 @@ class AgentHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/datapilot/plan/update":
+                if not self._require_write_access():
+                    return
                 self._send_json(200, datapilot_abfh_engine.update_plan_approval(str(body.get("action") or ""), body))
                 return
 
@@ -4995,6 +4951,8 @@ class AgentHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/datapilot/l3/action":
+                if not self._require_write_access():
+                    return
                 self._send_json(200, datapilot_l3_proactive_engine.act_on_proactive_alert(body))
                 return
 
@@ -5014,10 +4972,14 @@ class AgentHandler(BaseHTTPRequestHandler):
                 return
 
             # ==================== DATAPILOT AI v4.0 UNIVERSAL ANALYTICS API (POST) ====================
+            if path in ("/api/v4/projects", "/api/v4/upload", "/api/v4/override-type", "/api/v4/prepare", "/api/v4/undo", "/api/v4/business-understanding", "/api/v4/kpi-custom", "/api/v4/anomaly/decide", "/api/v4/quality/quarantine-decide", "/api/v4/decisions/create", "/api/v4/decisions/update"):
+                if not self._require_write_access():
+                    return
             if path == "/api/v4/projects":
                 self._send_json(200, datapilot_universal_engine.create_project(body))
                 return
             if path == "/api/v4/upload":
+                self._validate_v4_upload_files(body.get("files"))
                 self._send_json(200, datapilot_universal_engine.upload_files_to_project(body))
                 return
             if path == "/api/v4/profile":
@@ -5026,8 +4988,11 @@ class AgentHandler(BaseHTTPRequestHandler):
             if path == "/api/v4/override-type":
                 self._send_json(200, datapilot_universal_engine.override_column_type(body))
                 return
-            if path == "/api/v4/quality":
-                self._send_json(200, datapilot_universal_engine.assess_quality_6d(body.get("project_id")))
+            if path in ("/api/v4/quality", "/api/v4/quality/enterprise"):
+                self._send_json(200, datapilot_universal_engine.assess_quality_enterprise(body))
+                return
+            if path == "/api/v4/quality/quarantine-decide":
+                self._send_json(200, datapilot_universal_engine.decide_quality_quarantine(body))
                 return
             if path == "/api/v4/prepare":
                 self._send_json(200, datapilot_universal_engine.prepare_data(body))
@@ -5056,11 +5021,40 @@ class AgentHandler(BaseHTTPRequestHandler):
             if path == "/api/v4/agent/orchestrate":
                 self._send_json(200, datapilot_universal_engine.orchestrate_agent(body))
                 return
+            if path == "/api/v4/forecast":
+                self._send_json(200, datapilot_universal_engine.run_forecast_enterprise(body))
+                return
+            if path == "/api/v4/whatif":
+                self._send_json(200, datapilot_universal_engine.run_whatif_simulation(body))
+                return
             if path == "/api/v4/validate":
                 self._send_json(200, datapilot_universal_engine.run_4level_validation(body.get("project_id")))
                 return
             if path == "/api/v4/report":
                 self._send_json(200, datapilot_universal_engine.build_12part_report(body))
+                return
+            if path == "/api/v4/decisions/list":
+                self._send_json(200, datapilot_universal_engine.list_decisions_ledger(body.get("project_id")))
+                return
+            if path == "/api/v4/decisions/create":
+                self._send_json(200, datapilot_universal_engine.create_decision_record(body))
+                return
+            if path == "/api/v4/decisions/update":
+                self._send_json(200, datapilot_universal_engine.update_decision_lifecycle(body))
+                return
+            if path == "/api/v4/export-docx":
+                try:
+                    docx_bytes = datapilot_universal_engine.export_report_docx_bytes(body.get("project_id"))
+                except ValueError as ve:
+                    self._send_json(400, {"ok": False, "error": str(ve)})
+                    return
+                fname = f"DataPilot_Enterprise_BaoCao12Phan_{datetime.now().strftime('%Y%m%d_%H%M')}.docx"
+                self.send_response(200)
+                self.send_header("Content-Type", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+                self.send_header("Content-Disposition", f'attachment; filename="{fname}"')
+                self.send_header("Content-Length", str(len(docx_bytes)))
+                self.end_headers()
+                self.wfile.write(docx_bytes)
                 return
             if path == "/api/v4/export-excel":
                 try:
@@ -5097,15 +5091,19 @@ class AgentHandler(BaseHTTPRequestHandler):
                 self._send_json(200, datapilot_tier23_engine.scan_proactive_alerts(body))
                 return
             if path == "/api/v5/actions/decide":
+                if not self._require_write_access():
+                    return
                 self._send_json(200, datapilot_tier23_engine.decide_action(body))
                 return
             if path == "/api/v5/actions/trigger":
+                if not self._require_write_access():
+                    return
                 res_tr = datapilot_tier23_engine.trigger_action(body)
                 self._send_json(200 if res_tr.get("ok") else 400, res_tr)
                 return
 
             if path == "/api/de08/ask":
-                self._send_json(200, de08_agent_assistant.answer_de08_question(str(body.get("question") or "")))
+                self._send_json(200, de08_agent_v2.answer_safe(str(body.get("question") or "")))
                 return
 
             if path == "/api/de08/run-30tests":
@@ -5114,14 +5112,18 @@ class AgentHandler(BaseHTTPRequestHandler):
 
             if path == "/api/qa/evaluate-9layers":
                 pid = str(body.get("project_id") or "").strip()
-                tenant = self.headers.get("X-Tenant-Id", "default")
-                proj = PROJECT_STORE.get_project(pid, tenant_id=tenant) if (pid and pid != "DEMO-DE09") else None
+                tenant = self._resolved_tenant_id()
+                if tenant is None:
+                    return
+                proj = PROJECT_STORE.get_project(pid, tenant_id=tenant) if (pid and pid not in ("DEMO-DE08", "PRJ-GALAXY-DEMO")) else None
                 self._send_json(200, qa_enterprise_engine.evaluate_project_qa_9layers(proj))
                 return
 
             if path == "/api/qa/approvals":
+                if not self._require_write_access():
+                    return
                 rec = QA_APPROVAL_STORE.record(
-                    project_id=str(body.get("project_id") or "DEMO-DE09"),
+                    project_id=str(body.get("project_id") or "DEMO-DE08"),
                     layer=str(body.get("layer") or "Overall QA"),
                     decision=str(body.get("decision") or "APPROVE"),
                     actor=str(body.get("actor") or "Reviewer"),
@@ -5202,7 +5204,11 @@ class AgentHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/universal/execute":
-                tenant = self.headers.get("X-Tenant-Id", "default")
+                if not self._require_write_access():
+                    return
+                tenant = self._resolved_tenant_id()
+                if tenant is None:
+                    return
                 req_txt = str(body.get("requirement") or "")
                 files_pl = body.get("files") if isinstance(body.get("files"), list) else []
                 enabled_sk = body.get("enabled_skills") if isinstance(body.get("enabled_skills"), list) else None
@@ -5256,7 +5262,11 @@ class AgentHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/projects":
-                tenant = self.headers.get("X-Tenant-Id", "default")
+                if not self._require_write_access():
+                    return
+                tenant = self._resolved_tenant_id()
+                if tenant is None:
+                    return
                 proj = PROJECT_STORE.create_project(
                     name=str(body.get("name") or "Dự án phân tích mới"),
                     domain=str(body.get("domain") or "general"),
@@ -5270,8 +5280,12 @@ class AgentHandler(BaseHTTPRequestHandler):
                 return
 
             if path.startswith("/api/projects/"):
+                if not self._require_write_access():
+                    return
                 parts = [x for x in path.split("/") if x]
-                tenant = self.headers.get("X-Tenant-Id", "default")
+                tenant = self._resolved_tenant_id()
+                if tenant is None:
+                    return
                 if len(parts) == 4:
                     pid, action = parts[2], parts[3]
                     if action == "rename":
@@ -5289,9 +5303,11 @@ class AgentHandler(BaseHTTPRequestHandler):
 
             if path == "/api/assistant/ask":
                 sess_payload = body.get("session_snapshot")
-                if not isinstance(sess_payload, dict) or not sess_payload.get("kpis"):
-                    sess_payload = orchestrator.execute_agent_session(mode="de09_full", hitl_gate2_approved=True, run_id=str(body.get("run_id") or "nhom7_de09_live"))
-                ans = answer_business_question(sess_payload, str(body.get("question") or ""))
+                q_str = str(body.get("question") or "")
+                if isinstance(sess_payload, dict) and sess_payload.get("kpis"):
+                    ans = answer_business_question(sess_payload, q_str)
+                else:
+                    ans = de08_agent_v2.answer_safe(q_str)
                 self._send_json(200, ans)
                 return
 
@@ -5341,13 +5357,13 @@ def main() -> None:
     default_port = int(env_port) if env_port.isdigit() else 8090
     default_host = "0.0.0.0" if env_port else "127.0.0.1"
 
-    parser = argparse.ArgumentParser(description="DA301 Đề 09 — Nhóm 7 Enterprise Web AI Agent")
+    parser = argparse.ArgumentParser(description="DA301 Đề 08 Galaxy Cinema — Nhóm 7 Enterprise Web AI Agent")
     parser.add_argument("--host", default=default_host)
     parser.add_argument("--port", type=int, default=default_port)
     args = parser.parse_args()
 
     srv = _ReuseServer((args.host, args.port), AgentHandler)
-    print(f"DA301 Đề 09 — Nhóm 7 Enterprise Web AI Agent đang chạy tại: http://{args.host}:{args.port}", flush=True)
+    print(f"DA301 Đề 08 Galaxy Cinema — Nhóm 7 Enterprise Web AI Agent đang chạy tại: http://{args.host}:{args.port}", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
@@ -5397,34 +5413,31 @@ def _run_self_tests() -> None:
             self.assertEqual(c, 200)
             self.assertTrue(b".bi-shell" in b or b".app-shell" in b)
             self.assertTrue(b"openWorkspace" in b or b"startAgentPipeline" in b)
-            self.assertNotIn("Trưởng nhóm".encode("utf-8"), b)
+            self.assertNotIn("ĐỀ 09".encode("utf-8"), b)
+            self.assertNotIn("THIẾT BỊ THÀNH CÔNG".encode("utf-8"), b)
             ch, bh, _ = call_api("GET", "/api/health")
             self.assertEqual(ch, 200)
             self.assertEqual(json.loads(bh)["status"], "ONLINE")
 
-        def test_02_inspect_files(self) -> None:
-            c, b, _ = call_api("POST", "/api/inspect-files", {"mode": "de09_full"})
-            self.assertEqual(c, 200)
-            names = {f["filename"]: f for f in json.loads(b)["files"]}
-            self.assertEqual(names["source_A.csv"]["rows"], 24000)
-            self.assertEqual(names["source_B.csv"]["rows"], 24480)
+        def test_02_de09_completely_blocked(self) -> None:
+            for ep in ("/api/run-sample", "/api/run-drive", "/de09_fallback.js"):
+                c, _, _ = call_api("POST" if ep.startswith("/api") else "GET", ep, {} if ep.startswith("/api") else None)
+                self.assertEqual(c, 410)
+            c_m, _, _ = call_api("POST", "/api/inspect-files", {"mode": "de09_full"})
+            self.assertEqual(c_m, 410)
 
-        def test_03_de09_hitl_and_sqlite_and_segments(self) -> None:
-            c1, b1, _ = call_api("POST", "/api/run-sample", {"hitl_approved": False})
-            self.assertEqual(c1, 200)
-            d1 = json.loads(b1)
-            self.assertEqual(d1["status"], "AWAITING_HITL_GATE_2")
-            self.assertEqual(d1["reconciliation"]["delta"], 0)
-            c2, b2, _ = call_api("POST", "/api/hitl/approve", {"run_id": d1["run_id"], "approver_name": "Nhóm 7"})
-            self.assertEqual(c2, 200)
-            d2 = json.loads(b2)
-            self.assertEqual(d2["status"], "COMPLETED")
-            self.assertTrue(d2["kpis"]["sqlite_all_pass"])
-            self.assertEqual(d2["kpis"]["fy"]["revenue"], 6941690344032)
-            self.assertEqual(len(d2["diagnostics"]["segment_fy2025"]), 3)
-            self.assertEqual(len(d2["diagnostics"]["segment_fy"]), 3)
+        def test_03_de08_galaxy_and_eval_unblocked(self) -> None:
+            cs, bs, _ = call_api("GET", "/api/de08/summary")
+            self.assertEqual(cs, 200)
+            self.assertEqual(json.loads(bs)["dataset_context"]["dataset_id"], "GLX-OPS-DA-08")
+            ca, ba, _ = call_api("POST", "/api/de08/ask", {"question": "Doanh thu rạp C07 năm 2025 là bao nhiêu?"})
+            self.assertEqual(ca, 200)
+            self.assertEqual(json.loads(ba)["scope_status"], "IN_SCOPE_DATA")
+            ce, be, _ = call_api("POST", "/api/eval/run-suite", {})
+            self.assertEqual(ce, 200)
+            self.assertEqual(json.loads(be)["summary"]["overall"], "PASS")
 
-        def test_04_custom_csv_dynamic(self) -> None:
+        def test_04_custom_csv_and_universal_isolation(self) -> None:
             csv4 = (
                 "record_id,record_date,branch_id,product_id,account_id,channel,quantity,unit_price,unit_cost,discount_rate,status,cycle_days\n"
                 "C1,2025-08-10,U001,P001,C00001,DIRECT,10,10000000,7000000,0.05,COMPLETED,12\n"
@@ -5435,7 +5448,7 @@ def _run_self_tests() -> None:
             d = json.loads(b)
             self.assertEqual(d["kpis"]["fy"]["revenue"], 159000000)
 
-        def test_05_live_tests_t07_t08_and_security(self) -> None:
+        def test_05_live_tests_t07_t08_rbac_and_security(self) -> None:
             c7, b7, _ = call_api("POST", "/api/test/replay", {"run_id": "t07_check"})
             self.assertEqual(c7, 200)
             self.assertEqual(json.loads(b7)["status"], "PASS")
@@ -5444,6 +5457,48 @@ def _run_self_tests() -> None:
             self.assertEqual(json.loads(b8)["status"], "PASS")
             cs, _, _ = call_api("GET", "/api/download/../../etc/passwd")
             self.assertIn(cs, (400, 404))
+            ca, _, _ = call_api("GET", "/api/admin/users")
+            self.assertEqual(ca, 401)
+            # Login as VIEWER and ensure mutating endpoints return 403
+            cl, bl, _ = call_api("POST", "/api/auth/login", {"email": "viewer@datapilot.ai", "password": "Viewer@2026"})
+            self.assertEqual(cl, 200)
+            tok = json.loads(bl)["token"]
+
+            def call_auth(method: str, path: str, body: dict | None = None, extra_hdrs: dict | None = None) -> int:
+                raw_b = json.dumps(body).encode("utf-8") if body is not None else b""
+                hdrs = Message()
+                hdrs["Content-Length"] = str(len(raw_b))
+                hdrs["Content-Type"] = "application/json"
+                hdrs["Authorization"] = f"Bearer {tok}"
+                for ek, ev in (extra_hdrs or {}).items():
+                    hdrs[ek] = ev
+
+                class _HA(handler):
+                    def __init__(self) -> None:
+                        self.command = method.upper()
+                        self.path = path
+                        self.request_version = "HTTP/1.1"
+                        self.headers = hdrs
+                        self.rfile = io.BytesIO(raw_b)
+                        self.wfile = io.BytesIO()
+                        self._status = 200
+
+                    def send_response(self, code: int, message: str | None = None) -> None:
+                        self._status = int(code)
+
+                    def send_header(self, k: str, v: str) -> None:
+                        return None
+
+                    def end_headers(self) -> None:
+                        return None
+
+                ha = _HA()
+                (ha.do_POST if ha.command == "POST" else ha.do_GET)()
+                return ha._status
+
+            self.assertEqual(call_auth("GET", "/api/admin/users"), 403)
+            self.assertEqual(call_auth("POST", "/api/projects", {"name": "Blocked Viewer Proj"}), 403)
+            self.assertEqual(call_auth("GET", "/api/projects", None, {"X-Tenant-Id": "other_tenant"}), 403)
 
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(UnifiedAgentTests)
     res = unittest.TextTestRunner(verbosity=2).run(suite)

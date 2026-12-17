@@ -1,57 +1,52 @@
 {
   "agent_name": "Web AI Agent Phân tích Dữ liệu — Nhóm 7 (Lớp QTKD2)",
   "course": "DA301 — Kỹ năng Phân tích Dữ liệu cùng AI Agent",
-  "exam_topic": "Đề 09 — Công ty Phân phối Thiết bị Thành Công",
+  "exam_topic": "Đề 08 — Galaxy Cinema (GLX-OPS-DA-08): Lấp đầy suất chiếu, Xếp lịch, Bắp nước & Trải nghiệm khán giả",
   "institution": "Bộ Khoa học và Công nghệ — Học viện Công nghệ Bưu chính Viễn thông",
   "year": 2026,
-  "raw_data_directory": "du_lieu_goc/ (Read-only, giữ nguyên 100% dữ liệu gốc)",
-  "output_directory": "ket_qua/ (Lưu tách biệt toàn bộ kết quả xử lý, bảng phân tích, biểu đồ, nhật ký & báo cáo)",
+  "raw_data_directory": "de08_ket_qua/ (artifact đã kiểm chứng: galaxy_cinema_agg.db, de08_summary.json, bg3/bg4/bg5) — chỉ đọc",
+  "output_directory": "de08_ket_qua/ và du_lieu_du_phong/ (bản chụp JSON sinh từ backend để dự phòng khi API lỗi)",
   "deterministic_engine": {
     "currency_rounding": "Python Decimal ROUND_HALF_UP (làm tròn VNĐ đến hàng đồng)",
     "independent_crosscheck": "SQLite 3 in-memory SQL engine (yêu cầu 6/6 KPI diff = 0)",
-    "anti_fanout_join": "Gộp events.csv theo record_id về 1 dòng trước khi left join; đối soát targets.csv ở mức (month, branch_id)",
-    "no_forecast_guardrail": true
+    "no_forecast_guardrail": false,
+    "forecast_scope": "Chỉ dự báo lấp đầy 7 ngày (HGB-v2, holdout Q4/2025) theo yêu cầu Đề 08"
   },
   "hitl_checkpoints": [
     {
-      "gate": "HITL Gate 1 — Input Schema Check",
-      "condition": "Đủ 12 cột chuẩn sau schema_mapping.json; ngắt mạch nếu thiếu cột bắt buộc"
+      "gate": "HITL — Phê duyệt chất lượng dữ liệu (Kiểm định 9 lớp)",
+      "condition": "Reviewer duyệt/ghi đè có lý do tại /api/qa/approvals trước khi xuất báo cáo"
     },
     {
-      "gate": "HITL Gate 2 — Quarantine Threshold",
-      "threshold_pct": 5.0,
-      "actual_de09_pct": 5.94,
-      "action": "Tự động dừng chờ con người rà soát 6 nhóm lỗi trước khi chạy KPI"
-    },
-    {
-      "gate": "HITL Gate 3 — Control Total & Output Audit",
-      "condition": "SQLite 6/6 diff = 0, cộng tính 4 chiều = 100% ΔLNG, 0 nội dung dự báo"
+      "gate": "HITL — Phê duyệt đề xuất vận hành (PA-01..PA-03)",
+      "condition": "Đề xuất lịch chiếu C02 chỉ triển khai sau khi quản lý phê duyệt (/api/datapilot/l3/action)"
     }
   ],
   "skills": [
     {
-      "id": "skill_1_data_prep",
-      "file": "skills/skill_1_data_prep.py",
-      "owner": "Lê Thị Quỳnh Anh",
-      "purpose": "Chuẩn hóa cột A/B, tách clean/quarantine/duplicates có lưu vết & đối soát Δ = 0"
+      "id": "de08_pipeline",
+      "file": "de08_galaxy_pipeline.py",
+      "purpose": "Làm sạch 8 bảng CSV Đề 08, tổng hợp galaxy_cinema_agg.db, dự báo HGB-v2 (chạy offline)"
     },
     {
-      "id": "skill_2_eda",
-      "file": "skills/skill_2_eda.py",
-      "owner": "Trần Gia Bảo",
-      "purpose": "Thống kê mô tả COMPLETED, 4 biểu đồ EDA, tương quan Pearson/Spearman, thanh tra ngoại lai & giả thuyết H1–H2"
+      "id": "de08_agent_assistant",
+      "file": "de08_agent_assistant.py",
+      "purpose": "AI Agent Bước 5: phân loại câu hỏi 4 nhóm, truy vấn SQLite thật, schema trả lời chuẩn"
     },
     {
-      "id": "skill_3_kpi",
-      "file": "skills/skill_3_kpi.py",
-      "owner": "Hà Thuỳ Dương (B25DTQT115)",
-      "purpose": "Tính 06 KPI chuẩn công thức Decimal ROUND_HALF_UP & đối chiếu độc lập SQLite 3 (diff = 0)"
+      "id": "datapilot_abfh_engine",
+      "file": "datapilot_abfh_engine.py",
+      "purpose": "Q1–Q8, dashboard vận hành, full-bundle"
     },
     {
-      "id": "skill_4_diagnostics",
-      "file": "skills/skill_4_diagnostics.py",
-      "owner": "Hoàng Kim Huệ",
-      "purpose": "Phân rã đóng góp Q3–Q4 qua 4 chiều + Chi nhánh, PVM, kiểm định H1–H2, 3 Insights & 2 Hành động (đủ 4 mục)"
+      "id": "datapilot_l3_proactive_engine",
+      "file": "datapilot_l3_proactive_engine.py",
+      "purpose": "Cảnh báo chủ động, MILP lịch chiếu C02"
     }
-  ]
+  ],
+  "dataset_lock": {
+    "dataset_id": "GLX-OPS-DA-08",
+    "locked": true,
+    "note": "Đề 09 đã gỡ khỏi hệ thống; mọi KPI, SQL, báo cáo và AI Agent chỉ dùng Đề 08."
+  }
 }

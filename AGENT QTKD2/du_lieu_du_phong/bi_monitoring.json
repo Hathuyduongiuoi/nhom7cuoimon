@@ -1,0 +1,1 @@
+{"ok":true,"metrics":{"total_runs":0,"success_rate_pct":100.0,"error_rate_pct":0.0,"avg_execution_ms":0.0,"data_processing_rps":0,"total_rows_processed":0,"total_tokens_used":0,"total_api_cost_usd":0.0,"test_pass_rate_pct":100.0,"engine_mode":"Local Deterministic Python + SQLite3 ($0 API Cost)"},"recent_logs":[]}

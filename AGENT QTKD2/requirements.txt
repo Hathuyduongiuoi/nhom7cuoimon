@@ -1,3 +1,9 @@
 typing-extensions==4.12.2
 openpyxl==3.1.5
 python-docx==1.1.2
+# Bắt buộc: datapilot_l3_proactive_engine.py & datapilot_tier23_engine.py import numpy/scipy ngay khi khởi động.
+# Thiếu 2 gói này thì api/index.py crash lúc import → mọi /api/* trên Vercel lỗi 500.
+numpy==2.2.6
+scipy==1.15.3
+# Xuất slide .pptx (server_agent_nhom7.py import khi cần)
+python-pptx==1.0.2
