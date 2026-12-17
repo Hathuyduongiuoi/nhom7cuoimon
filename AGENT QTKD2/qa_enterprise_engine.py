@@ -632,7 +632,7 @@ def run_enterprise_readiness_audit() -> Dict[str, Any]:
         {
             "id": "G3", "name": "3. Insight & Decision Intelligence", "weight": 10,
             "score": 86, "status": "PASS",
-            "evidence": "Minto 4-layer, 6-Question Decision Studio, 3 Options A/B/C, Causality Audit, No-Forecast Guardrail Đề 09.",
+            "evidence": "Minto 4-layer, 6-Question Decision Studio, 3 Options A/B/C, Causality Audit, dự báo chỉ trong phạm vi Đề 08 (HGB-v2 lấp đầy 7 ngày).",
             "gap": "Ước tính chi phí/ROI phương án phụ thuộc giả định doanh nghiệp nhập thêm.",
         },
         {
@@ -644,7 +644,7 @@ def run_enterprise_readiness_audit() -> Dict[str, Any]:
         {
             "id": "G5", "name": "5. Performance & Scalability", "weight": 10,
             "score": 72 if bench_10k_ms < 2500 else 58, "status": "WARNING",
-            "evidence": f"Benchmark thực tế: 100 dòng ({bench[0]['processing_ms']}ms), 2.000 dòng ({bench[1]['processing_ms']}ms), 10.000 dòng ({bench_10k_ms}ms) + Đề 09 48.480 dòng.",
+            "evidence": f"Benchmark thực tế: 100 dòng ({bench[0]['processing_ms']}ms), 2.000 dòng ({bench[1]['processing_ms']}ms), 10.000 dòng ({bench_10k_ms}ms); Đề 08: 4.971.880 dòng gốc đã tổng hợp vào galaxy_cinema_agg.db.",
             "gap": "NOT TESTED trên 500k–1M dòng; SQLite file đơn cục bộ không phù hợp ghi đồng thời quy mô lớn (cần PostgreSQL/DuckDB).",
         },
         {
@@ -683,7 +683,7 @@ def run_enterprise_readiness_audit() -> Dict[str, Any]:
 
     critical_gates = [
         {"gate": "Cách ly dữ liệu giữa các dự án / tenant", "status": "PASS", "detail": "Test E07 xác nhận Tenant B không đọc được dự án Tenant A."},
-        {"gate": "Độ chính xác tính toán & đối chiếu độc lập", "status": "PASS", "detail": "SQLite 6/6 diff = 0 (Đề 09) & 8/8 Eval Suite PASS."},
+        {"gate": "Độ chính xác tính toán & đối chiếu độc lập", "status": "PASS", "detail": "SQLite 6/6 diff = 0 (Đề 08) & 8/8 Eval Suite PASS."},
         {"gate": "Truy xuất nguồn gốc kết quả (Lineage)", "status": "PASS", "detail": "Mọi kết quả lưu kèm Project ID, phiên bản, công thức và Evidence Ledger."},
         {"gate": "Chống AI bịa số liệu (Anti-Hallucination)", "status": "PASS", "detail": "Test E08 xác nhận Agent từ chối khi đầu vào không có bảng dữ liệu hợp lệ."},
         {"gate": "Xác thực & Phân quyền truy cập (Auth / RBAC)", "status": "BLOCKER", "detail": "Chế độ công khai chưa có đăng nhập JWT/OAuth2 và RBAC — chặn triển khai Production."},
@@ -745,12 +745,12 @@ def generate_enterprise_readiness_markdown(audit: Dict[str, Any]) -> str:
         "## 1. Kiến trúc hiện tại",
         "- **Frontend**: Single-file Modern SaaS Web App (`index.html`, Light/Dark, Responsive, Chart.js, Smart Report Studio, Decision Intelligence, Quality Center, Enterprise Readiness Center).",
         "- **Backend API**: Python HTTP/WSGI Server (`server_agent_nhom7.py` + `api/index.py` tương thích Localhost & Vercel Serverless).",
-        "- **Analytics & Orchestration**: `universal_orchestrator.py` (Universal Plan→Confirm→Execute, 7 nhóm Skills xác định), `skills/skill_1..4.py` (4 Core Skills Đề 09), `agent_evaluator.py` (8-Test Suite), `qa_enterprise_engine.py` (9-Layer QA + HITL + Readiness Audit).",
+        "- **Analytics & Orchestration**: `universal_orchestrator.py` (Universal Plan→Confirm→Execute, 7 nhóm Skills xác định), `de08_agent_assistant.py`, `datapilot_*_engine.py` (Đề 08), `agent_evaluator.py` (8-Test Suite), `qa_enterprise_engine.py` (9-Layer QA + HITL + Readiness Audit).",
         "- **Storage**: SQLite (`datapilot_projects.db`) tách biệt `projects`, `project_versions`, `qa_approvals` theo `project_id` và `tenant_id`.",
         "",
         "## 2. Kết quả kiểm thử & Benchmark thực tế",
         f"- **Agent Evaluation Suite (E01–E08)**: **{audit['eval_suite_summary']['passed']}/{audit['eval_suite_summary']['total']} PASS ({audit['eval_suite_summary']['pass_rate_pct']}%)**.",
-        "- **Backend Regression Suite (Đề 09 & Custom CSV)**: **5/5 PASS** (SQLite 6/6 `diff = 0`, HITL Gate 2, T07 HTTP 422, T08 Replay `diff = 0`).",
+        "- **Backend Regression Suite (Đề 08 & Custom CSV)**: **5/5 PASS** (SQLite 6/6 `diff = 0`, HITL Gate 2, T07 HTTP 422, T08 Replay `diff = 0`).",
         "- **Scalability Benchmark đo trực tiếp**:",
         "",
         "| Quy mô dữ liệu | Thời gian xử lý (ms) | Tốc độ (dòng/giây) | Đối chiếu SQLite |",

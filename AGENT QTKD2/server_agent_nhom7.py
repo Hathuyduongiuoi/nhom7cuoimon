@@ -27,6 +27,7 @@ import universal_orchestrator
 import agent_evaluator
 import qa_enterprise_engine
 import de08_agent_assistant
+import de08_agent_v2
 import datapilot_rca_engine
 import datapilot_abfh_engine
 import datapilot_l3_proactive_engine
@@ -184,7 +185,30 @@ def normalize_headers(header_row: list[str]) -> tuple[dict[str, int], list[str]]
     return col_idx, missing
 
 
+# ==================== KHÓA CỨNG ĐỀ 08 — ĐỀ 09 ĐÃ GỠ KHỎI HỆ THỐNG ====================
+DATASET_LOCK = {"dataset_id": "GLX-OPS-DA-08", "name": "Đề 08 — Galaxy Cinema", "locked": True}
+DE09_REMOVED_MSG = "Đề 09 (Công ty Thiết bị B2B) đã được gỡ khỏi hệ thống. DataPilot AI chỉ phục vụ Đề 08 — Galaxy Cinema (GLX-OPS-DA-08)."
+DE09_BLOCKED_PATHS = {
+    "/api/run-sample", "/api/run-drive", "/api/upload-run", "/api/hitl/approve",
+    "/api/test/replay", "/api/test/missing-col", "/api/eval/run-suite", "/api/eval/check-expectation",
+    "/de09_fallback.js",
+}
+
+
+def is_de09_request(path: str, body: dict | None = None) -> bool:
+    if path in DE09_BLOCKED_PATHS:
+        return True
+    b = body or {}
+    if str(b.get("mode") or "").lower() in {"de09_full", "de09", "demo_de09"}:
+        return True
+    return False
+
+
 def ensure_bundled_de09() -> Path:
+    raise PermissionError(DE09_REMOVED_MSG)
+
+
+def _legacy_ensure_bundled_de09_removed() -> Path:  # giữ chữ ký cũ để tham chiếu, không còn được gọi
     raw_dir = WEB_AGENT_DIR / "du_lieu_goc"
     if (raw_dir / "source_A.csv").exists() and (raw_dir / "source_B.csv").exists():
         return raw_dir
@@ -323,7 +347,7 @@ def resolve_drive_link(drive_url: str) -> dict[str, Any]:
 
     # Official De_09 verified Drive folder
     if "1NB47A-RG6seqjkZSy_fa3A8851miMmNF" in url:
-        ensure_bundled_de09()
+        raise PermissionError(DE09_REMOVED_MSG)
         return {
             "mode": "de09_full",
             "source_url": url,
@@ -2294,7 +2318,7 @@ def export_custom_report_docx_bytes(body: dict[str, Any]) -> bytes:
             run.font.color.rgb = color
 
     title = str(body.get("title") or "BÁO CÁO PHÂN TÍCH KINH DOANH B2B — ĐỀ 09").strip()
-    subtitle = str(body.get("subtitle") or "Công ty Phân phối Thiết bị Thành Công • Nhóm 7 — Lớp QTKD2 • Hà Nội – 2026").strip()
+    subtitle = str(body.get("subtitle") or "Galaxy Cinema (Đề 08) • Nhóm 7 — Lớp QTKD2 • Hà Nội – 2026").strip()
     template = str(body.get("template") or "executive")
 
     p_hdr = doc.add_paragraph()
@@ -2384,7 +2408,7 @@ def export_custom_report_pdf_bytes(body: dict[str, Any]) -> tuple[bytes, str]:
     """Generate real A4 PDF via headless Chrome when available, or clean A4 print-ready HTML."""
     import html as _h
     title = _h.escape(str(body.get("title") or "BÁO CÁO PHÂN TÍCH KINH DOANH B2B — ĐỀ 09"))
-    subtitle = _h.escape(str(body.get("subtitle") or "Công ty Phân phối Thiết bị Thành Công • Nhóm 7 — Lớp QTKD2 • Hà Nội – 2026"))
+    subtitle = _h.escape(str(body.get("subtitle") or "Galaxy Cinema (Đề 08) • Nhóm 7 — Lớp QTKD2 • Hà Nội – 2026"))
     parts = [
         f"<div style='text-align:center;margin-bottom:14pt;'><div style='font-weight:bold;font-size:11.5pt;'>BỘ KHOA HỌC VÀ CÔNG NGHỆ • HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG</div><h1 style='color:#0F2942;font-size:16pt;margin:6pt 0;'>{title}</h1><div style='font-style:italic;color:#475569;font-size:11pt;'>{subtitle}</div></div>"
     ]
@@ -2716,7 +2740,7 @@ def build_session_markdown(payload: dict[str, Any]) -> str:
     lines = [
         "# LỜI MỞ ĐẦU",
         f"Báo cáo này trình bày kết quả vận hành thực tế của hệ thống **AI Agent Phân tích Dữ liệu Kinh doanh B2B (Nhóm 7 – Lớp QTKD2 – Đề 09: Công ty phân phối thiết bị Thành Công)** trong phiên thực thi `{payload['run_id']}`. Toàn bộ chỉ số, bảng đối soát, kiểm định thống kê và khuyến nghị được tính toán trực tiếp từ tập dữ liệu đầu vào bằng động cơ tất định Python (`Decimal ROUND_HALF_UP`), đối chiếu độc lập bằng SQLite 3 (`diff = 0`) và tuân thủ nguyên tắc không dự báo tương lai.",
-        f"- **Đề bài tiếp nhận:** `{brief.get('filename', 'Đề 09 — Công ty Thiết bị Thành Công')}` | **Giảng viên hướng dẫn:** {instructor}",
+        f"- **Đề bài tiếp nhận:** `{brief.get('filename', 'Tệp dữ liệu tải lên')}` | **Giảng viên hướng dẫn:** {instructor}",
         f"- **Trạng thái HITL Gate 2:** {hitl.get('approval_status', 'Đã kiểm tra')} | **Người phê duyệt:** {hitl.get('approver', 'Hệ thống / Analyst')} | **Thời điểm:** {hitl.get('approved_at', '—')}",
         "",
         "# CHƯƠNG 1: THIẾT KẾ KIẾN TRÚC AI AGENT VÀ PHÂN CÔNG (TASK 1)",
@@ -3127,7 +3151,7 @@ def generate_session_docx(payload: dict[str, Any], out_path: Path) -> Path:
 
         hdr = sec.header.paragraphs[0]
         hdr.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        _font(hdr.add_run(f"DA301 – Đề 09: Công ty Thiết bị Thành Công | Nhóm 7 – Lớp QTKD2 | Run {payload['run_id'].upper()}"), 10, italic=True, color=C_MUTED)
+        _font(hdr.add_run(f"DA301 – Đề 08: Galaxy Cinema | Nhóm 7 – Lớp QTKD2 | Run {payload['run_id'].upper()}"), 10, italic=True, color=C_MUTED)
 
         ftr = sec.footer.paragraphs[0]
         ftr.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -3337,7 +3361,7 @@ def generate_session_pdf(payload: dict[str, Any], out_path: Path) -> Path | None
         html_body = render_report_html(payload, for_pdf=True)
         css = """
         @page { size: A4; margin: 20mm 20mm 20mm 30mm;
-          @top-right { content: "DA301 – Đề 09: Công ty Thiết bị Thành Công | Nhóm 7 – QTKD2"; font-family: 'Times New Roman', serif; font-size: 9.5pt; font-style: italic; color: #64748B; }
+          @top-right { content: "DA301 – Đề 08: Galaxy Cinema | Nhóm 7 – QTKD2"; font-family: 'Times New Roman', serif; font-size: 9.5pt; font-style: italic; color: #64748B; }
           @bottom-center { content: "Trang " counter(page); font-family: 'Times New Roman', serif; font-size: 11pt; color: #0F2942; }
         }
         @page :first { margin: 15mm 15mm 15mm 20mm; @top-right { content: none; } @bottom-center { content: none; } }
@@ -4292,6 +4316,9 @@ class AgentHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = self._resolved_path()
+        if is_de09_request(path):
+            self._send_json(410, {"ok": False, "error": DE09_REMOVED_MSG, "error_code": "DE09_REMOVED", "dataset_lock": DATASET_LOCK})
+            return
 
         # Static Frontend Assets (Strict Allowlist & Containment + 0-Byte Self-Healing Guard)
         if path in ("/", "/index.html"):
@@ -4645,8 +4672,8 @@ class AgentHandler(BaseHTTPRequestHandler):
                 200,
                 {
                     "status": "ONLINE",
-                    "system": "Web AI Agent — Nhóm 7 — DA301 — Đề 09",
-                    "company": "Công ty Phân phối Thiết bị Thành Công",
+                    "system": "Web AI Agent — Nhóm 7 — DA301 — Đề 08 Galaxy Cinema (GLX-OPS-DA-08)",
+                    "company": "Galaxy Cinema",
                     "group": "Nhóm 7 — Lớp QTKD2 (05 thành viên)",
                     "quarantine_threshold_pct": validation.QUARANTINE_THRESHOLD_PCT,
                     "ai_api": ai_info,
@@ -4724,6 +4751,10 @@ class AgentHandler(BaseHTTPRequestHandler):
             body = self._read_json()
         except Exception as exc:
             self._send_json(400, {"error": f"Dữ liệu gửi lên không hợp lệ: {exc}"})
+            return
+
+        if is_de09_request(path, body):
+            self._send_json(410, {"ok": False, "error": DE09_REMOVED_MSG, "error_code": "DE09_REMOVED", "dataset_lock": DATASET_LOCK})
             return
 
         try:
@@ -5105,7 +5136,7 @@ class AgentHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/de08/ask":
-                self._send_json(200, de08_agent_assistant.answer_de08_question(str(body.get("question") or "")))
+                self._send_json(200, de08_agent_v2.answer_safe(str(body.get("question") or "")))
                 return
 
             if path == "/api/de08/run-30tests":
@@ -5341,13 +5372,13 @@ def main() -> None:
     default_port = int(env_port) if env_port.isdigit() else 8090
     default_host = "0.0.0.0" if env_port else "127.0.0.1"
 
-    parser = argparse.ArgumentParser(description="DA301 Đề 09 — Nhóm 7 Enterprise Web AI Agent")
+    parser = argparse.ArgumentParser(description="DA301 Đề 08 Galaxy Cinema — Nhóm 7 Enterprise Web AI Agent")
     parser.add_argument("--host", default=default_host)
     parser.add_argument("--port", type=int, default=default_port)
     args = parser.parse_args()
 
     srv = _ReuseServer((args.host, args.port), AgentHandler)
-    print(f"DA301 Đề 09 — Nhóm 7 Enterprise Web AI Agent đang chạy tại: http://{args.host}:{args.port}", flush=True)
+    print(f"DA301 Đề 08 Galaxy Cinema — Nhóm 7 Enterprise Web AI Agent đang chạy tại: http://{args.host}:{args.port}", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
